@@ -1,32 +1,47 @@
-/* ROBATY Moments — موسيقى خلفية هادئة (تجريبية) */
+/* ROBATY Moments — موسيقى خلفية هادئة: 3 مقاطع بترتيب يدور في كل زيارة */
 (function () {
     'use strict';
 
     var button = document.getElementById('momentsMusicBtn');
     if (!button) return;
 
-    var STORAGE_KEY = 'robaty_moments_music_off';
-    var TARGET_VOLUME = 0.28;
+    // ── لائحة المقاطع (لتغيير الموسيقى لاحقاً: بدّل الأسماء هنا واستعمل أسماء ملفات جديدة) ──
+    var TRACKS = [
+        'moments-music.mp3',
+        'moments-music-2.mp3',
+        'moments-music-3.mp3'
+    ];
+
+    var OFF_KEY = 'robaty_moments_music_off';     // المستخدمة أوقفتها
+    var START_KEY = 'robaty_moments_music_start'; // رقم مقطع البداية في الزيارة القادمة
+    var TARGET_VOLUME = 0.35;
     var FADE_MS = 1500;
 
-    var audio = new Audio('moments-music.mp3');
-    audio.loop = true;
-    audio.preload = 'auto';
-    audio.volume = 0;
-
-    var userPaused = readStored();   // المستخدمة أوقفتها بنفسها (محفوظ بين الزيارات)
-    var wasPlayingBeforeHide = false;
-    var fadeTimer = null;
-
-    function readStored() {
-        try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
+    function readStored(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
     }
-    function writeStored(off) {
+    function writeStored(key, value) {
         try {
-            if (off) localStorage.setItem(STORAGE_KEY, '1');
-            else localStorage.removeItem(STORAGE_KEY);
+            if (value === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
         } catch (e) { /* التخزين غير متاح: لا مشكلة */ }
     }
+
+    // ── ترتيب الدوران: زيارة 1 → (1,2,3)، زيارة 2 → (2,3,1)، زيارة 3 → (3,1,2)... ──
+    var stored = parseInt(readStored(START_KEY), 10);
+    var current = (isNaN(stored) || stored < 0) ? 0 : stored % TRACKS.length;
+    writeStored(START_KEY, String((current + 1) % TRACKS.length));
+
+    var audio = new Audio();
+    audio.loop = false;                 // نكرر اللائحة كلها بدل المقطع الواحد
+    audio.preload = 'auto';
+    audio.volume = 0;
+    audio.src = TRACKS[current];
+
+    var userPaused = readStored(OFF_KEY) === '1';
+    var wasPlayingBeforeHide = false;
+    var fadeTimer = null;
+    var consecutiveErrors = 0;
 
     function updateButton(isPlaying) {
         button.classList.toggle('is-playing', isPlaying);
@@ -58,11 +73,39 @@
         var p;
         try { p = audio.play(); } catch (e) { return Promise.resolve(false); }
         if (!p || !p.then) return Promise.resolve(true);
-        return p.then(function () { fadeIn(); return true; },
-                      function () { return false; });
+        return p.then(function () {
+            if (audio.volume < TARGET_VOLUME && !fadeTimer) fadeIn();
+            return true;
+        }, function () { return false; });
     }
 
-    // ── أول تفاعل: نستخدم الأحداث التي تعدّها المتصفحات "تفاعلاً" (خصوصاً iPhone) ──
+    // ── الانتقال للمقطع التالي (عند نهاية المقطع أو عند فشل تحميله) ──
+    function playNext() {
+        current = (current + 1) % TRACKS.length;
+        audio.src = TRACKS[current];
+        audio.volume = TARGET_VOLUME;   // المقاطع تبدأ بتدرّج صوتي قصير مدمج فيها
+        if (!userPaused) {
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () { /* المتصفح رفض: يبقى الزر للمستخدمة */ });
+        }
+    }
+
+    audio.addEventListener('ended', function () {
+        consecutiveErrors = 0;
+        playNext();
+    });
+    audio.addEventListener('playing', function () { consecutiveErrors = 0; });
+    audio.addEventListener('error', function () {
+        updateButton(false);
+        consecutiveErrors += 1;
+        console.warn('Robaty Moments music: could not load ' + TRACKS[current]);
+        // نجرب المقطع الموالي، وإذا فشلت كلها نتوقف بدون حلقة لا نهائية
+        if (consecutiveErrors < TRACKS.length) playNext();
+    });
+    audio.addEventListener('play', function () { updateButton(true); });
+    audio.addEventListener('pause', function () { updateButton(false); });
+
+    // ── أول تفاعل: الأحداث التي تعدّها المتصفحات "تفاعلاً" (خصوصاً iPhone) ──
     var EVENTS = ['click', 'touchend', 'pointerup', 'keydown'];
     var trying = false;
 
@@ -89,20 +132,13 @@
     button.addEventListener('click', function () {
         if (!audio.paused) {
             userPaused = true;
-            writeStored(true);
+            writeStored(OFF_KEY, '1');
             audio.pause();
             return;
         }
         userPaused = false;
-        writeStored(false);
+        writeStored(OFF_KEY, null);
         startMusic();
-    });
-
-    audio.addEventListener('play', function () { updateButton(true); });
-    audio.addEventListener('pause', function () { updateButton(false); });
-    audio.addEventListener('error', function () {
-        updateButton(false);
-        console.warn('Robaty Moments music could not be loaded. Check moments-music.mp3.');
     });
 
     // عند الذهاب للخلفية تتوقف، وعند العودة تستأنف فقط إن كانت تعمل قبلها
