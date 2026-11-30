@@ -2,8 +2,7 @@
 (function () {
     'use strict';
 
-    var button = document.getElementById('momentsMusicBtn');
-    if (!button) return;
+    var BTN_SELECTOR = '.moments-music-btn';   // زر الصوت فوق كل صورة (كلها كتتحكم فنفس الموسيقى)
 
     // ── لائحة المقاطع (لتغيير الموسيقى لاحقاً: بدّل الأسماء هنا واستعمل أسماء ملفات جديدة) ──
     var TRACKS = [
@@ -44,15 +43,19 @@
     var consecutiveErrors = 0;
 
     function updateButton(isPlaying) {
-        button.classList.toggle('is-playing', isPlaying);
-        button.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
         var label = isPlaying ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى';
-        button.setAttribute('aria-label', label);
-        button.title = label;
-        var icon = button.querySelector('i');
-        if (icon) {
-            icon.classList.toggle('fa-music', !isPlaying);
-            icon.classList.toggle('fa-pause', isPlaying);
+        var buttons = document.querySelectorAll(BTN_SELECTOR);
+        for (var i = 0; i < buttons.length; i++) {
+            var b = buttons[i];
+            b.classList.toggle('is-playing', isPlaying);
+            b.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+            b.setAttribute('aria-label', label);
+            b.title = label;
+            var icon = b.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-volume-high', isPlaying);
+                icon.classList.toggle('fa-volume-xmark', !isPlaying);
+            }
         }
     }
 
@@ -116,7 +119,7 @@
     function onInteraction(event) {
         if (trying) return;
         // الضغط على زر الموسيقى يعالجه مستمع الزر نفسه
-        if (event.target && event.target.closest && event.target.closest('#momentsMusicBtn')) return;
+        if (event.target && event.target.closest && event.target.closest(BTN_SELECTOR)) return;
         if (userPaused) { removeListeners(); return; }
         trying = true;
         startMusic().then(function (ok) {
@@ -129,7 +132,12 @@
         document.addEventListener(n, onInteraction, { capture: true, passive: true });
     });
 
-    button.addEventListener('click', function () {
+    // ضغطة على أي زر صوت: نعالجها هنا ونمنعها من الوصول لباقي عناصر الصورة (مثل الإعجاب)
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest || !target.closest(BTN_SELECTOR)) return;
+        event.preventDefault();
+        event.stopPropagation();
         if (!audio.paused) {
             userPaused = true;
             writeStored(OFF_KEY, '1');
@@ -139,7 +147,14 @@
         userPaused = false;
         writeStored(OFF_KEY, null);
         startMusic();
-    });
+    }, true);
+
+    // الصور كتتزاد فالصفحة: نحافظو على حالة الأزرار الجديدة
+    var feed = document.getElementById('momentsFeed');
+    if (feed && window.MutationObserver) {
+        new MutationObserver(function () { updateButton(!audio.paused); })
+            .observe(feed, { childList: true, subtree: true });
+    }
 
     // عند الذهاب للخلفية تتوقف، وعند العودة تستأنف فقط إن كانت تعمل قبلها
     document.addEventListener('visibilitychange', function () {

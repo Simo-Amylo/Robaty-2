@@ -86,11 +86,6 @@
                         <span class="ticker-viewport" id="tickerViewport" aria-hidden="true"></span>
                     </a>
                 </div>
-                <button class="moments-music-btn" id="momentsMusicBtn" type="button"
-                        aria-label="تشغيل الموسيقى" aria-pressed="false"
-                        title="تشغيل الموسيقى">
-                    <i class="fa-solid fa-music" aria-hidden="true"></i>
-                </button>
                 <a class="moments-settings-btn" href="settings.html" aria-label="الإعدادات">
                     <i class="fa-solid fa-gear"></i>
                 </a>
@@ -268,7 +263,7 @@
 <script src="i18n.js?v=7"></script>
 <script src="moments-data.js"></script>
 <script src="moments-button-glow.js"></script>
-<script src="moments-music.js?v=3"></script>
+<script src="moments-music.js?v=4"></script>
 <script src="contest-btn.js"></script>
 <script src="contest-slider.js"></script>
 <script>
@@ -319,6 +314,7 @@
 
                 '<div class="post-image-container">' +
                     '<img src="' + esc(p.image) + '" alt="' + place + '" class="post-main-img">' +
+                    '<button class="moments-music-btn" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>' +
                 '</div>' +
 
                 '<div class="post-actions-bar">' +

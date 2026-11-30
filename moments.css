@@ -2028,31 +2028,42 @@ body {
 }
 
 
-/* موسيقى خلفية Moments */
+/* موسيقى خلفية Moments: زر الصوت فوق الصورة (بحال إنستغرام) */
 .moments-music-btn {
-    flex: 0 0 34px;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 3;
     width: 34px;
     height: 34px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--gold-border);
+    padding: 0;
+    border: 0;
     border-radius: 50%;
-    background: rgba(229, 179, 92, 0.08);
-    color: var(--gold);
+    background: rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    color: #fff;
     font-size: 14px;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    transition: background 0.2s ease;
 }
 
-.moments-music-btn.is-playing {
-    color: #fff0c7;
-    background: rgba(229, 179, 92, 0.2);
-    box-shadow: 0 0 10px rgba(229, 179, 92, 0.32);
+/* منطقة لمس أوسع من الدائرة */
+.moments-music-btn::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+}
+
+.moments-music-btn:active {
+    background: rgba(0, 0, 0, 0.75);
 }
 
 .moments-music-btn:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
