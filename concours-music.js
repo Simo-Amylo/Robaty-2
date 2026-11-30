@@ -1,15 +1,27 @@
-/* ROBATY تحدي سفيرة التراث — مقدمة ترحيبية مرة واحدة ثم موسيقى هادئة في حلقة */
+/* ROBATY تحدي سفيرة التراث — ترحيب بلغات متعددة + موسيقى هادئة
+ * - أول مقطع: بلغة المستخدمة، كاملاً (الرنة + الترحيب + الموسيقى)
+ * - المقاطع التالية: بلغات أخرى، تبدأ بعد الرنة (SKIP_SECONDS) فلا تتكرر
+ * - الصوت ينخفض قليلاً أثناء السؤال ويعود بعد ظهور الجواب
+ */
 (function () {
     'use strict';
 
     var BTN_SELECTOR = '.c-music-btn';
 
-    var INTRO = 'concours-intro.mp3';          // تُشغَّل مرة واحدة عند فتح الشاشة
-    var MUSIC = ['concours-music.mp3'];        // لتغيير الموسيقى لاحقاً: بدّل الاسم هنا (واستعمل اسماً جديداً للملف)
+    // مقطع لكل لغة (رمز اللغة هو نفسه المخزَّن في robaty_lang). لإضافة لغة: أضف سطراً هنا + ملف mp3.
+    var CLIPS = {
+        ar: 'concours-music-ar.mp3',
+        fr: 'concours-music-fr.mp3'
+    };
+    var FALLBACK_LANG = 'ar';      // إذا لم يتوفر مقطع للغة المستخدمة بعد
+    var SKIP_SECONDS = 4.3;        // مدة الرنة التي لا تتكرر عند الانتقال بين المقاطع
 
-    var OFF_KEY = 'robaty_moments_music_off';  // نفس مفتاح Moments: اختيار المستخدمة مشترك بين الشاشتين
-    var TARGET_VOLUME = 0.30;
-    var FADE_MS = 1200;
+    var OFF_KEY = 'robaty_moments_music_off';   // نفس مفتاح Moments: اختيار المستخدمة مشترك
+    var ROT_KEY = 'robaty_concours_music_rot';  // يدوّر ترتيب اللغات بعد الأولى في كل زيارة
+
+    var VOLUME = 0.30;        // المستوى العادي
+    var DUCK_VOLUME = 0.18;   // أثناء السؤال
+    var DUCK_MS = 500;        // مدة النزول والعودة
 
     function readStored(key) {
         try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -21,17 +33,74 @@
         } catch (e) { /* التخزين غير متاح: لا مشكلة */ }
     }
 
+    // ── ترتيب المقاطع: لغة المستخدمة أولاً، ثم باقي اللغات بترتيب يدور ──
+    function userLang() {
+        var l = readStored('robaty_lang') || document.documentElement.lang || FALLBACK_LANG;
+        l = String(l).toLowerCase().split('-')[0];
+        return CLIPS[l] ? l : FALLBACK_LANG;
+    }
+    function buildPlaylist() {
+        var first = userLang();
+        var others = Object.keys(CLIPS).filter(function (k) { return k !== first; });
+        var rot = parseInt(readStored(ROT_KEY), 10);
+        rot = isNaN(rot) || rot < 0 ? 0 : rot;
+        writeStored(ROT_KEY, String(rot + 1));
+        if (others.length) {
+            var r = rot % others.length;
+            others = others.slice(r).concat(others.slice(0, r));
+        }
+        return [first].concat(others).map(function (k) { return CLIPS[k]; });
+    }
+
+    var PLAYLIST = buildPlaylist();
+    var index = 0;
+
     var audio = new Audio();
     audio.preload = 'auto';
-    audio.volume = 0;
-    audio.src = INTRO;
+    audio.loop = false;
 
-    var inIntro = true;
-    var musicIndex = 0;
     var userPaused = readStored(OFF_KEY) === '1';
     var wasPlayingBeforeHide = false;
-    var fadeTimer = null;
+    var ducked = false;
+    var rampTimer = null;
     var errors = 0;
+
+    function targetVolume() { return ducked ? DUCK_VOLUME : VOLUME; }
+
+    // ── تغيير مستوى الصوت بنعومة ──
+    function rampTo(target, ms) {
+        clearInterval(rampTimer);
+        var from = audio.volume, steps = Math.max(1, Math.round(ms / 40)), i = 0;
+        rampTimer = setInterval(function () {
+            i++;
+            audio.volume = Math.max(0, Math.min(1, from + (target - from) * (i / steps)));
+            if (i >= steps) clearInterval(rampTimer);
+        }, 40);
+    }
+
+    // ── تحميل مقطع: الأول من البداية، والبقية بعد الرنة ──
+    function loadClip(i) {
+        index = i;
+        audio.src = PLAYLIST[i];
+        if (i > 0 || audioHasPlayedOnce) {
+            var onMeta = function () {
+                audio.removeEventListener('loadedmetadata', onMeta);
+                try { audio.currentTime = SKIP_SECONDS; } catch (e) { /* يبدأ من الصفر */ }
+            };
+            audio.addEventListener('loadedmetadata', onMeta);
+        }
+    }
+    var audioHasPlayedOnce = false;   // بعد أن يدور الدور على اللائحة كلها لا نعيد الرنة أبداً
+
+    function playNext() {
+        audioHasPlayedOnce = true;
+        loadClip((index + 1) % PLAYLIST.length);
+        audio.volume = 0;
+        if (!userPaused) {
+            var p = audio.play();
+            if (p && p.then) p.then(function () { rampTo(targetVolume(), 600); }, function () {});
+        }
+    }
 
     function updateButton(isPlaying) {
         var label = isPlaying ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى';
@@ -50,43 +119,14 @@
         }
     }
 
-    function fadeIn() {
-        clearInterval(fadeTimer);
-        audio.volume = 0;
-        var step = TARGET_VOLUME / (FADE_MS / 50);
-        fadeTimer = setInterval(function () {
-            var v = audio.volume + step;
-            if (v >= TARGET_VOLUME) { audio.volume = TARGET_VOLUME; clearInterval(fadeTimer); fadeTimer = null; }
-            else audio.volume = v;
-        }, 50);
-    }
-
     // يعيد Promise: true إذا بدأ التشغيل فعلاً، false إذا رفضه المتصفح
     function startMusic() {
         if (userPaused) return Promise.resolve(false);
+        audio.volume = targetVolume();   // المقطع الأول يبدأ بمستواه مباشرة حتى لا يضيع أول الرنة
         var p;
         try { p = audio.play(); } catch (e) { return Promise.resolve(false); }
         if (!p || !p.then) return Promise.resolve(true);
-        return p.then(function () {
-            if (audio.volume < TARGET_VOLUME && !fadeTimer) fadeIn();
-            return true;
-        }, function () { return false; });
-    }
-
-    function loadMusic() {
-        inIntro = false;
-        audio.loop = (MUSIC.length === 1);   // مقطع واحد: حلقة بلا فراغ
-        audio.src = MUSIC[musicIndex];
-        audio.volume = TARGET_VOLUME;
-    }
-    function playNext() {
-        if (inIntro) musicIndex = 0;
-        else musicIndex = (musicIndex + 1) % MUSIC.length;
-        loadMusic();
-        if (!userPaused) {
-            var p = audio.play();
-            if (p && p.catch) p.catch(function () { /* المتصفح رفض: يبقى الزر للمستخدمة */ });
-        }
+        return p.then(function () { return true; }, function () { return false; });
     }
 
     audio.addEventListener('ended', function () { errors = 0; playNext(); });
@@ -95,12 +135,14 @@
         updateButton(false);
         errors += 1;
         console.warn('Robaty concours music: could not load ' + audio.src);
-        if (errors < 2) playNext();   // إذا فشلت المقدمة ننتقل للموسيقى، وإذا فشلت الموسيقى نتوقف
+        if (errors < PLAYLIST.length) playNext();   // نجرب اللغة التالية، وإذا فشلت كلها نتوقف
     });
     audio.addEventListener('play', function () { updateButton(true); });
     audio.addEventListener('pause', function () { updateButton(false); });
 
-    // ── المحاولة الأولى عند فتح الشاشة، وإن رفضها المتصفح ننتظر أول تفاعل ──
+    loadClip(0);
+
+    // ── أول تفاعل، إن رفض المتصفح التشغيل التلقائي ──
     var EVENTS = ['click', 'touchend', 'pointerup', 'keydown'];
     var trying = false;
 
@@ -123,7 +165,7 @@
         document.addEventListener(n, onInteraction, { capture: true, passive: true });
     });
 
-    // ضغطة زر الصوت: نعالجها هنا ولا نتركها تصل لعناصر الشاشة الأخرى
+    // ── زر الصوت ──
     document.addEventListener('click', function (event) {
         var target = event.target;
         if (!target || !target.closest || !target.closest(BTN_SELECTOR)) return;
@@ -139,6 +181,23 @@
         writeStored(OFF_KEY, null);
         startMusic();
     }, true);
+
+    // ── خفض الصوت أثناء السؤال ──
+    // السؤال يكون "جارياً" عندما تكون أزرار الأجوبة مفعّلة (concours.js يعطّلها عند ظهور الجواب)
+    var opts = document.getElementById('cOpts');
+    function questionActive() {
+        var b = opts && opts.children && opts.children[0];
+        return !!b && !b.disabled;
+    }
+    function syncDuck() {
+        var want = questionActive();
+        if (want === ducked) return;
+        ducked = want;
+        if (!audio.paused) rampTo(targetVolume(), DUCK_MS);
+    }
+    if (opts && window.MutationObserver) {
+        new MutationObserver(syncDuck).observe(opts, { attributes: true, attributeFilter: ['disabled'], subtree: true });
+    }
 
     // عند الذهاب للخلفية تتوقف، وعند العودة تستأنف فقط إن كانت تعمل قبلها
     document.addEventListener('visibilitychange', function () {
