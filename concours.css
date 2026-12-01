@@ -90,3 +90,13 @@
 .c-music-btn::after{content:"";position:absolute;inset:-5px}
 .c-music-btn:active{background:rgba(0,0,0,.8)}
 .c-music-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* عرض صور التراث داخل المستطيل 16/9 قبل بدء السؤال */
+.c-show{position:absolute;inset:0;z-index:0;pointer-events:none}
+.c-show-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition-property:opacity;transition-timing-function:ease-in-out}
+.c-show-img.on{opacity:1}
+.c-show::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,.62))}
+.c-show ~ *{position:relative;z-index:2}
+.c-show ~ .c-res-h,.c-show ~ .c-hint{text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.c-show ~ .c-hint{opacity:1}
+@media (prefers-reduced-motion:reduce){.c-show-img{transition:none}}

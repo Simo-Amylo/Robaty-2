@@ -212,10 +212,10 @@
             box.appendChild(sp); (function (nd) { setTimeout(function () { if (nd.parentNode) nd.parentNode.removeChild(nd); }, 1300); })(sp);
         }
     }
-    function stageClear() { stage.innerHTML = ''; stage.style.backgroundImage = ''; }
+    function stageClear() { if (window.RobatyStageShow) window.RobatyStageShow.stop(); stage.innerHTML = ''; stage.style.backgroundImage = ''; }
     function stageIdle() {
         stageClear();
-        stage.appendChild(el('div', 'c-ico', '🎯'));
+        if (window.RobatyStageShow) window.RobatyStageShow.start(stage);
         stage.appendChild(el('p', 'c-res-h', 'تحدي سفيرة التراث'));
         stage.appendChild(el('p', 'c-hint', 'اضغطي على الزر للبدء'));
     }
