@@ -85,8 +85,8 @@
 .c-enter{display:block;width:100%;height:38px;padding:0 10px;font-weight:700;font-size:.95rem}
 .c-name-err{margin:6px 0 0;min-height:1.2em;font-size:.8rem;color:#ff8a7a!important}
 
-/* موسيقى التحدي: زر الصوت على صورة Robaty (نفس شكل زر Moments) */
-.c-music-btn{position:absolute;inset-inline-start:2px;bottom:2px;z-index:4;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;border:0;border-radius:50%;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s ease}
-.c-music-btn::after{content:"";position:absolute;inset:-8px}
+/* موسيقى التحدي: زر الصوت تحت صورة Robaty (يلمس الإطار الذهبي فقط) */
+.c-music-btn{position:absolute;inset-inline-start:-2px;bottom:-16px;z-index:4;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;border:0;border-radius:50%;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s ease}
+.c-music-btn::after{content:"";position:absolute;inset:-5px}
 .c-music-btn:active{background:rgba(0,0,0,.8)}
 .c-music-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}

@@ -11,10 +11,13 @@
     // مقطع لكل لغة (رمز اللغة هو نفسه المخزَّن في robaty_lang). لإضافة لغة: أضف سطراً هنا + ملف mp3.
     var CLIPS = {
         ar: 'concours-music-ar.mp3',
-        fr: 'concours-music-fr.mp3'
+        fr: 'concours-music-fr.mp3',
+        en: 'concours-music-en.mp3',
+        es: 'concours-music-es.mp3',
+        ru: 'concours-music-ru.mp3'
     };
-    var FALLBACK_LANG = 'ar';      // إذا لم يتوفر مقطع للغة المستخدمة بعد
-    var SKIP_SECONDS = 4.3;        // مدة الرنة التي لا تتكرر عند الانتقال بين المقاطع
+    var FALLBACK_LANG = 'ar';      // إذا لم يتوفر مقطع للغة المستخدمة
+    var SKIP_SECONDS = 5.4;        // مدة الرنة (متساوية في المقاطع الخمسة): لا تتكرر عند الانتقال بين المقاطع
 
     var OFF_KEY = 'robaty_moments_music_off';   // نفس مفتاح Moments: اختيار المستخدمة مشترك
     var ROT_KEY = 'robaty_concours_music_rot';  // يدوّر ترتيب اللغات بعد الأولى في كل زيارة
@@ -98,7 +101,7 @@
         audio.volume = 0;
         if (!userPaused) {
             var p = audio.play();
-            if (p && p.then) p.then(function () { rampTo(targetVolume(), 600); }, function () {});
+            if (p && p.then) p.then(function () { rampTo(targetVolume(), 80); }, function () {});   // تدرّج قصير جداً حتى لا يضيع أول حرف من الترحيب
         }
     }
 
