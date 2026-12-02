@@ -213,6 +213,49 @@
     function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     var mainBtn = $('cMain');
 
+    /* ---------- الزر الرئيسي: نفس شكل زر Moments (heritage-live-btn) + خلفيات التراث ----------
+       الخلفية السوداء بالنقوش الذهبية (dark) ترافق كل الجمل؛ الخلفيات الملونة ترافق اسم نوع السؤال.
+       لتغيير الخلفية: عدّلي BG_RULES (حسب id أو اسم النوع) أو أضيفي الحقل "bg" للنوع فـ questions.json. */
+    var BG_IMG = { dark: 'heritage-dark.webp', pottery: 'heritage-pottery.webp', ornaments: 'heritage-ornaments.webp', brass: 'heritage-brass.webp', carpet: 'heritage-carpet.webp' };
+    var BG_GOLD = 'carpet';                                   /* الخلفية الذهبية: الشخصيات المغربية الناجحات */
+    var BG_COLORED = ['pottery', 'ornaments', 'brass'];       /* الخلفيات الملونة (توزيع احتياطي بالتناوب) */
+    var BG_RULES = [
+        [/person|figure|famous|wom[ae]n|شخصي|نساء|ناجح/i, BG_GOLD],
+        [/cook|food|cuisine|proverb|folk|popular|culture|طبخ|مطبخ|أمثال|شعبي|ثقاف/i, 'pottery'],
+        [/\bcit|monument|landmark|histor|civil|custom|tradition|heritage|مدن|معالم|تاريخ|حضار|عادات|تراث|تمغربيت/i, 'ornaments']
+    ];
+    function bgFor(cat) {
+        if (cat.bg && BG_IMG[cat.bg]) return cat.bg;
+        var id = String(cat.id || '') + ' ' + String(cat.label || '');
+        for (var i = 0; i < BG_RULES.length; i++) if (BG_RULES[i][0].test(id)) return BG_RULES[i][1];
+        return BG_COLORED[Math.max(0, CATS.indexOf(cat)) % BG_COLORED.length];
+    }
+    var mainLayers = {}, mainTxt;
+    ['dark', 'pottery', 'ornaments', 'brass', 'carpet'].forEach(function (k) {
+        var b = el('span', 'c-bn' + (k === 'dark' ? ' dark on' : ''));
+        b.style.backgroundImage = 'url("' + BG_IMG[k] + '")';
+        if (k !== 'dark') new Image().src = BG_IMG[k];      /* تحميل مسبق */
+        mainLayers[k] = b;
+    });
+    /* الطبقات أولاً ثم النص فوقها */
+    mainBtn.textContent = '';
+    Object.keys(mainLayers).forEach(function (k) { mainBtn.appendChild(mainLayers[k]); });
+    mainTxt = el('span', 'c-main-txt'); mainBtn.appendChild(mainTxt);
+    /* تصغير الخط تلقائياً إذا كانت الجملة أعرض من الزر (بدل القطع) */
+    function fitMain() {
+        var s = 16; mainTxt.style.fontSize = s + 'px';
+        while (mainTxt.scrollWidth > mainTxt.clientWidth + 1 && s > 11) { s -= 0.5; mainTxt.style.fontSize = s + 'px'; }
+    }
+    function setMain(text, key) {
+        key = mainLayers[key] ? key : 'dark';
+        mainTxt.textContent = text;
+        mainTxt.classList.toggle('is-white', key !== 'dark');
+        Object.keys(mainLayers).forEach(function (k) { mainLayers[k].classList.toggle('on', k === key); });
+        fitMain();
+    }
+    window.addEventListener('resize', fitMain);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMain);
+
     /* ---------- العدّاد (10 ثوانٍ) ---------- */
     var tEnd = 0, tInt = null;
     function tick() {
@@ -230,7 +273,7 @@
         cur = cat.items[idx]; correctText = cur.a; selected = -1;
         S.qi[cat.id] = idx + 1; S.ci = (S.ci + 1) % CATS.length; save();
         mode = 'question';
-        mainBtn.textContent = cat['label_' + curLang()] || cat.label; mainBtn.classList.add('wait');   /* label_xx اختياري: ترجمة اسم النوع مع الأسئلة */
+        setMain(cat['label_' + curLang()] || cat.label, bgFor(cat)); mainBtn.classList.add('wait');   /* label_xx اختياري: ترجمة اسم النوع مع الأسئلة */
         stageQuestion(cur);
         setOpts(shuffle([cur.a].concat(cur.w)), true);
         if (firstQ) {
@@ -274,7 +317,7 @@
             speak(prev >= 3 ? 'afterStreak' : 'wrong', 'empathy'); vibrate([40, 40, 40]);
         }
         mode = 'review';
-        mainBtn.textContent = T('cc_next'); mainBtn.classList.remove('wait');
+        setMain(T('cc_next'), 'dark'); mainBtn.classList.remove('wait');
     }
 
     /* ---------- مرحلة الاسم الشخصي (مرة واحدة فقط) ---------- */
@@ -308,7 +351,7 @@
         stage.appendChild(inp); stage.appendChild(go); stage.appendChild(err);
     }
     function startNameStep() {
-        mode = 'name'; mainBtn.textContent = T('cc_step_last'); mainBtn.classList.add('wait');
+        mode = 'name'; setMain(T('cc_step_last'), 'dark'); mainBtn.classList.add('wait');
         stageName();
         say('warmth', T('cc_name_say'), true);
     }
@@ -321,7 +364,7 @@
         else if (mode === 'review') startQuestion();
     });
 
-    mainBtn.textContent = T('cc_ready_btn');
+    setMain(T('cc_ready_btn'), 'dark');
     document.addEventListener('DOMContentLoaded', function () { document.title = 'Robaty - ' + T('cc_title'); });
     showPoints(0); $('cTimeN').textContent = SECS;
     setOpts(null, false); stageIdle(); playIntro();

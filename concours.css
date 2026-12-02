@@ -100,3 +100,31 @@
 .c-show ~ .c-res-h,.c-show ~ .c-hint{text-shadow:0 1px 6px rgba(0,0,0,.85)}
 .c-show ~ .c-hint{opacity:1}
 @media (prefers-reduced-motion:reduce){.c-show-img{transition:none}}
+
+/* ===== الزر الرئيسي: نفس شكل وإطار وتوهج وحركة زر تحدي سفيرة التراث فـ Moments (contest-btn.css) ===== */
+.concours-page .s-btn.c-main{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    width:100%;height:44px;margin:0 0 8px;padding:0 10px;box-sizing:border-box;cursor:pointer;
+    border-radius:14px;border:1.5px solid #d4af37;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='.15' stroke-width='1'%3E%3Crect x='6' y='6' width='14' height='14'/%3E%3Crect x='6' y='6' width='14' height='14' transform='rotate(45 13 13)'/%3E%3Ccircle cx='13' cy='13' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at center,#241b0d 0%,#0d0a06 100%);
+    background-position:center;
+    color:#fae6a8;font-family:'Cairo',sans-serif;
+    box-shadow:0 0 15px rgba(212,175,55,.25),inset 0 0 10px rgba(212,175,55,.15);
+    filter:drop-shadow(0 0 7px rgba(229,179,92,.55));            /* التوهج الخارجي */
+    transition:transform .16s ease,box-shadow .16s ease;
+    -webkit-tap-highlight-color:transparent;
+}
+.concours-page .s-btn.c-main:hover{background-position:center;color:#fae6a8}
+.concours-page .s-btn.c-main:active{transform:scale(.97);box-shadow:0 0 7px rgba(212,175,55,.45)}
+.concours-page .s-btn.c-main:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.concours-page .s-btn.c-main:disabled{opacity:.6}
+.c-main .c-bn{position:absolute;inset:0;z-index:0;border-radius:12.5px;overflow:hidden;pointer-events:none;
+    background-size:cover;background-position:center;opacity:0;transition:opacity var(--c-bg-dur,.7s) ease-in-out}
+.c-main .c-bn::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.66) 0%,rgba(0,0,0,.4) 100%)}
+.c-main .c-bn.dark::after{display:none}                           /* الخلفية السوداء غامقة أصلاً */
+.c-main .c-bn.on{opacity:1}
+.c-main .c-main-txt{position:relative;z-index:1;display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-align:center;
+    font-size:16px;font-weight:800;line-height:1.5;unicode-bidi:plaintext;
+    background:linear-gradient(180deg,#fff5d6 0%,#e0b853 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.c-main .c-main-txt.is-white{background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){.c-main .c-bn{transition:none}}
