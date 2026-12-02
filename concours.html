@@ -48,13 +48,13 @@
         <div class="corner-ornament bottom-right"></div>
 
         <header class="s-header">
-            <button type="button" class="ornate-btn" id="cBack" aria-label="رجوع">
+            <button type="button" class="ornate-btn" id="cBack" aria-label="رجوع" data-i18n-aria="cc_back">
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
-            <h1 class="s-title"><span class="c-crown">👑</span> تحدي سفيرة التراث</h1>
+            <h1 class="s-title"><span class="c-crown">👑</span> <span data-i18n="cc_title">تحدي سفيرة التراث</span></h1>
             <div class="c-hud">
-                <span class="c-pill" id="cPts" title="نقاطي"><span class="c-star" id="cStar">⭐</span> <b id="cPtsN">0</b><span class="c-multiplier" id="cMult" hidden>×2</span></span>
-                <span class="c-pill" id="cTimer" title="الوقت">⏱ <b id="cTimeN">15</b></span>
+                <span class="c-pill" id="cPts" title="نقاطي" data-i18n-title="cc_pts"><span class="c-star" id="cStar">⭐</span> <b id="cPtsN">0</b><span class="c-multiplier" id="cMult" hidden>×2</span></span>
+                <span class="c-pill" id="cTimer" title="الوقت" data-i18n-title="cc_time">⏱ <b id="cTimeN">15</b></span>
             </div>
         </header>
 
@@ -63,7 +63,7 @@
             <div class="c-robaty">
                 <span class="c-halo" aria-hidden="true"></span>
                 <div class="c-avatar" aria-hidden="true"><img id="cPoseA" alt=""><img id="cPoseB" alt=""></div>
-                <button type="button" class="c-music-btn" id="cMusic" aria-label="تشغيل الموسيقى" aria-pressed="false"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>
+                <button type="button" class="c-music-btn" id="cMusic" aria-label="تشغيل الموسيقى" data-i18n-aria="cc_music" aria-pressed="false"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>
                 <p class="c-bubble"><span class="c-say" id="cSay"></span></p>
                 <span class="c-sr" id="cSr" role="status" aria-live="polite"></span>
             </div>
@@ -79,7 +79,7 @@
                 <button type="button" class="color-option"></button>
             </div>
 
-            <p class="s-note" id="cErr" hidden>تعذّر تحميل الأسئلة. تحققي من الاتصال وأعيدي المحاولة.</p>
+            <p class="s-note" id="cErr" data-i18n="cc_err" hidden>تعذّر تحميل الأسئلة. تحققي من الاتصال وأعيدي المحاولة.</p>
 
         </main>
     </div>
@@ -87,6 +87,7 @@
 
 <script src="button-haptics.js"></script>
 <script src="moderation.js"></script>
+<script>window.RobatyI18n || document.write('<script src="i18n.js"><\/script>');</script>
 <script src="concours-show.js?v=1"></script>
 <script src="concours.js"></script>
 <script src="concours-music.js?v=3"></script>

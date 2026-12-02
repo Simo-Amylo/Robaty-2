@@ -1,6 +1,10 @@
 /* تحدي سفيرة التراث: أسئلة متتالية بعدّاد 10 ثوانٍ ونقاط دائمة (+100 / −50) */
 (function () {
     'use strict';
+    /* الترجمة: القاموس فـ i18n.js (مفاتيح cc_* للنصوص، cd_* لعبارات Robaty) */
+    function T(k) { try { if (window.RobatyI18n) return window.RobatyI18n.t(k); } catch (e) {} return k; }
+    function fmt(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] !== undefined ? o[k] : m; }); }
+    function curLang() { try { return window.RobatyI18n ? window.RobatyI18n.getCurrentLang() : 'ar'; } catch (e) { return 'ar'; } }
     var KEY = 'robaty_contest_v2', WIN = 100, LOSS = 50, SECS = 15;
     var $ = function (id) { return document.getElementById(id); };
     var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -94,49 +98,11 @@
         })();
     }
 
-    /* ---------- حوار Robaty: عدة عبارات لكل حالة، بدون تكرار آخر 3 ---------- */
-    var DIALOGUES = {
-        ready: [
-            'يلا نشوفو شكون غادي تكون بطلة اليوم! 😍', 'ركزي معايا مزيان، بعض الأسئلة فيها مفاجآت!', 'واجدة؟ خدي نفس عميق وانطلقي بثقة!',
-            'ما تخافيش من الغلط، المهم تتعلمي معلومة جديدة!', 'ورّيني شنو عندك! التحدي بينك وبين الأسئلة!', 'استعدي، كل سؤال عندو مفاجأتو! 🔥',
-            'يلا بينا! خلي الذكاء ديالك يهضر! 👑', 'أنا متحمسة بزاف، ها هو السؤال الأول! 😉'],
-        question: [
-            'ها هو السؤال! شنو رأيك؟ 😉', 'ركزي مزيان، الجواب يمكن يكون أقرب مما كتتصوري!', 'سؤال جديد! واش عندك الجواب؟', 'فكري مزيان قبل ما تختاري!',
-            'هنا غادي نشوفو قوة الملاحظة ديالك! 🧐', 'واش هادي معلومة عارفاها من قبل؟', 'انتبهي للتفاصيل، فيها مفتاح الجواب!', 'سؤال آخر، ورّيني شطارتك!',
-            'هاد المرة بغيت نشوف واش غادي تفاجئيني! 😄', 'ركزي معايا، ما بغيناش نضيعو نقطة سهلة! 🎯'],
-        correct: [
-            'واااو! جواب صحيح! كنت عارفة أنك قدّها! 😍', 'برافووو عليك! هادي نقطة مستحقة! 👏', 'واعر عليك! باين المعلومات حاضرة عندك!', 'جواب فالمستوى! فخورة بصاحبتي! 👑',
-            'هي هادي! جواب صحيح وبكل ثقة! 🔥', 'كتفاجئيني سؤال من بعد سؤال! 😍', 'ممتاز! ذكاء وتركيز، تركيبة رابحة! 😉', 'صحّ! هاد السؤال ما فلتش منك!',
-            'أحسنتِ! النقاط كيتجمعو والحماس كيزيد!', 'واش هاد المستوى غادي يبقى حتى للنهاية؟ أنا معجبة! 😄'],
-        streak3: [
-            'ثلاثة صحيحة متتابعة! واعر عليك! 🔥', 'هادي هي البداية اللي بغيت نشوف! 👏', 'ثلاثة على التوالي! باين عليك مركزة اليوم!',
-            'مستوى زوين بزاف! كملي بنفس الثقة!', 'ثلاث مرات والجواب صحيح! راكي داخلة بقوة! 😍', 'عجبني التركيز ديالك اليوم! ❤️'],
-        streak5: [
-            'خمسة أجوبة صحيحة! هادشي مستوى عالي! 👑', 'واااو! اليوم راكي متألقة بصح!', 'خمسة على التوالي! شكون يقدر يوقفك؟ 😍',
-            'بديت كنشك أنك حافظة الأسئلة! 😂', 'تستاهلي تصفيقة كبيرة! 👏', 'كملي! بغيت نشوف واش غادي توصلي للقمة! 🔥'],
-        champion: [
-            'عشرة أجوبة صحيحة متتالية! أنتِ أسطورة بصح! 👑', 'ما لقيتش ما نقول ليك! مستوى فوق الممتاز! 😍', 'عشرة على عشرة! واش نتي خبيرة متنكرة ولا شنو؟ 😂',
-            'دابا نتي ملكة التحدي بلا منازع!', 'كنعلنها رسمياً: عندنا بطلة حقيقية هنا! 🏆', 'كل هاد الأسئلة وجاوبتي عليهم؟ فخورة بيك! ❤️',
-            'تستاهلي لقب سفيرة التراث بجدارة!', 'ارفعي راسك وافتخري بنفسك! 👏👑'],
-        multiplier: [
-            '×2 مازال شغال! كملي يا بطلة! 🔥', 'كل جواب صحيح دابا عندو قيمة مضاعفة! 😉', 'حتى النقاط ولات كتجري معاك! 😂',
-            'مستوى استثنائي! حافظي على هاد التركيز!', 'برافو! التحدي ولى أكثر إثارة! 👑'],
-        wrong: [
-            'ماشي مشكل صاحبتي، المرة الجاية نجيبوها! ❤️', 'أوووه! هادي فاتتك، ولكن باقي التحدي! 😉', 'ما تستسلميش، السؤال الجاي فرصتك!', 'المهم نتعلمو معلومة جديدة! ❤️',
-            'ولا يهمك! باقي عندك فرص باش تورّيني شطارتك!', 'هاد المرة ربحتي معلومة جديدة! 😍', 'ما جاتش هادي، ولكن واثقة أنك تقدري تعوضيها!',
-            'أوووه! هاد السؤال كان فيه شوية ديال المكر! 😂', 'ابتسمي صاحبتي، المسابقة للمتعة والتعلم!', 'عادي جداً! كل سؤال فرصة باش نتعلمو شي حاجة جديدة!'],
-        afterStreak: [
-            'حتى الأبطال كيوقعو ليهم أخطاء! كملي بثقة! ❤️', 'السلسلة وقفات، ولكن مستواك باقي زوين!', 'ماشي مشكل! عجبني التركيز اللي وصلتي ليه!',
-            'غلطة وحدة ما كتمحيش النجاح اللي حققتي!', 'نعاودو نركزو ونبداو سلسلة جديدة! 😉', 'ما تخليش سؤال واحد ينقص من حماسك!',
-            'باقي عندك الفرصة ترجعي بقوة!', 'أنا معاك، والطريق باقي مفتوح! ❤️'],
-        timeout: [
-            'أوووه! الوقت سالى بسرعة! السؤال الجاي فرصتك!', 'ما لحقتيش هاد المرة! واجدة للسؤال الجاي؟ 😉', 'خاصنا شوية ديال السرعة مع التركيز!',
-            'حتى الوقت دار لينا مفاجأة! 😂', 'ماشي مشكل، التحدي مازال مستمر!', 'السؤال الجاي نعطيوه حقو!', 'السرعة مهمة، ولكن الأهم هو الاستمتاع!',
-            'يلا نكملو! عندنا أسئلة زوينة!']
-    };
+    /* ---------- حوار Robaty: عدة عبارات لكل حالة (من i18n.js)، بدون تكرار آخر 3 ---------- */
     var usedPh = {};
     function phrase(group) {
-        var list = DIALOGUES[group], used = usedPh[group] || (usedPh[group] = []);
+        var list = T('cd_' + group), used = usedPh[group] || (usedPh[group] = []);
+        if (!Array.isArray(list) || !list.length) return '';
         var free = list.filter(function (t) { return used.indexOf(t) < 0; });
         if (!free.length) { free = list.slice(); used.length = 0; }
         var t = free[Math.floor(Math.random() * free.length)];
@@ -145,7 +111,7 @@
     }
     function withName(t) {
         var nm = userName();
-        return (!nm || Math.random() > 0.3 || t.indexOf(nm) >= 0) ? t : nm + '، ' + t;
+        return (!nm || Math.random() > 0.3 || t.indexOf(nm) >= 0) ? t : nm + T('cc_sep') + t;
     }
     function speak(group, pose, extra) { say(pose, withName(phrase(group)) + (extra || '')); }
 
@@ -216,8 +182,8 @@
     function stageIdle() {
         stageClear();
         if (window.RobatyStageShow) window.RobatyStageShow.start(stage);
-        stage.appendChild(el('p', 'c-res-h', 'تحدي سفيرة التراث'));
-        stage.appendChild(el('p', 'c-hint', 'اضغطي على الزر للبدء'));
+        stage.appendChild(el('p', 'c-res-h', T('cc_title')));
+        stage.appendChild(el('p', 'c-hint', T('cc_hint')));
     }
     function stageQuestion(it) {
         stageClear(); morph();
@@ -264,12 +230,12 @@
         cur = cat.items[idx]; correctText = cur.a; selected = -1;
         S.qi[cat.id] = idx + 1; S.ci = (S.ci + 1) % CATS.length; save();
         mode = 'question';
-        mainBtn.textContent = cat.label; mainBtn.classList.add('wait');
+        mainBtn.textContent = cat['label_' + curLang()] || cat.label; mainBtn.classList.add('wait');   /* label_xx اختياري: ترجمة اسم النوع مع الأسئلة */
         stageQuestion(cur);
         setOpts(shuffle([cur.a].concat(cur.w)), true);
         if (firstQ) {
             firstQ = false;
-            if (justNamed) { justNamed = false; say('joy', 'تشرفنا يا ' + userName() + '! ' + phrase('ready')); }
+            if (justNamed) { justNamed = false; say('joy', fmt(T('cc_nice'), { n: userName() }) + phrase('ready')); }
             else { speak('ready', 'smile'); }
         }
         else if (Math.random() < 0.15) { say('calm', '…'); }          /* لحظة صمت طبيعية */
@@ -293,22 +259,22 @@
             else if (k === selected) b.classList.add('c-bad');
         });
         if (ok) {
-            stageResult(S.streak === 10 ? '🏆 أسطورة التحدي!' : '✅ الجواب صحيح!', cur); confetti(); avatarSparkles(S.streak === 10 ? 12 : 6);
-            if (S.streak === 10) speak('champion', 'laugh', ' ×2 مفعّل 🔥');
+            stageResult(S.streak === 10 ? T('cc_champ_head') : T('cc_right_head'), cur); confetti(); avatarSparkles(S.streak === 10 ? 12 : 6);
+            if (S.streak === 10) speak('champion', 'laugh', T('cc_x2_on'));
             else if (S.streak > 10) speak('multiplier', 'confidence');
             else if (S.streak >= 5) speak('streak5', 'admiration');
             else if (S.streak >= 3) speak('streak3', 'laugh');
             else speak('correct', 'joy');
             vibrate(S.streak === 10 ? [30, 40, 30, 40, 60] : 30);
         } else if (selected < 0) {
-            stageResult('⏰ انتهى الوقت · الجواب: ' + correctText, cur);
+            stageResult(fmt(T('cc_time_head'), { a: correctText }), cur);
             speak('timeout', 'surprise'); vibrate([40, 40, 40]);
         } else {
-            stageResult('❌ الجواب الصحيح: ' + correctText, cur);
+            stageResult(fmt(T('cc_wrong_head'), { a: correctText }), cur);
             speak(prev >= 3 ? 'afterStreak' : 'wrong', 'empathy'); vibrate([40, 40, 40]);
         }
         mode = 'review';
-        mainBtn.textContent = 'المرور إلى السؤال التالي'; mainBtn.classList.remove('wait');
+        mainBtn.textContent = T('cc_next'); mainBtn.classList.remove('wait');
     }
 
     /* ---------- مرحلة الاسم الشخصي (مرة واحدة فقط) ---------- */
@@ -317,19 +283,19 @@
         return false;
     }
     function nameError(n) {
-        if (n.length < 2) return 'اكتبي اسمك (حرفان على الأقل)';
-        if (n.length > 20) return 'الاسم طويل شوية (20 حرفاً كحد أقصى)';
-        if (!/^[\p{L}\p{M}][\p{L}\p{M} '’\-]*$/u.test(n)) return 'استعملي الحروف فقط من فضلك';
-        if (moderated(n)) return 'هاد الاسم ما يمكنش نستعملوه، جربي اسم آخر';
+        if (n.length < 2) return T('cc_err_short');
+        if (n.length > 20) return T('cc_err_long');
+        if (!/^[\p{L}\p{M}][\p{L}\p{M} '’\-]*$/u.test(n)) return T('cc_err_chars');
+        if (moderated(n)) return T('cc_err_blocked');
         return '';
     }
     function stageName() {
         stageClear();
-        stage.appendChild(el('p', 'c-hint', 'اسمك الشخصي'));
+        stage.appendChild(el('p', 'c-hint', T('cc_name_label')));
         var inp = el('input', 'c-name'); inp.type = 'text'; inp.id = 'cName'; inp.maxLength = 20;
-        inp.autocomplete = 'given-name'; inp.setAttribute('enterkeyhint', 'done'); inp.setAttribute('aria-label', 'اسمك الشخصي');
+        inp.autocomplete = 'given-name'; inp.setAttribute('enterkeyhint', 'done'); inp.setAttribute('aria-label', T('cc_name_label'));
         var err = el('p', 'c-name-err'); err.id = 'cNameErr'; err.setAttribute('role', 'alert');
-        var go = el('button', 's-btn c-enter', 'الدخول إلى التحدي'); go.type = 'button';
+        var go = el('button', 's-btn c-enter', T('cc_enter')); go.type = 'button';
         function submit() {
             var n = inp.value.replace(/\s+/g, ' ').trim(), e = nameError(n);
             if (e) { err.textContent = e; vibrate([40, 40, 40]); return; }
@@ -342,9 +308,9 @@
         stage.appendChild(inp); stage.appendChild(go); stage.appendChild(err);
     }
     function startNameStep() {
-        mode = 'name'; mainBtn.textContent = 'خطوة أخيرة قبل الانطلاق ✨'; mainBtn.classList.add('wait');
+        mode = 'name'; mainBtn.textContent = T('cc_step_last'); mainBtn.classList.add('wait');
         stageName();
-        say('warmth', 'شرفيني باسمك يا صاحبتي 🤍', true);
+        say('warmth', T('cc_name_say'), true);
     }
 
     /* ---------- التشغيل ---------- */
@@ -355,10 +321,12 @@
         else if (mode === 'review') startQuestion();
     });
 
+    mainBtn.textContent = T('cc_ready_btn');
+    document.addEventListener('DOMContentLoaded', function () { document.title = 'Robaty - ' + T('cc_title'); });
     showPoints(0); $('cTimeN').textContent = SECS;
     setOpts(null, false); stageIdle(); playIntro();
     var nm = userName();
-    say('', 'مرحبا بك ' + (nm ? nm + ' ' : '') + 'في «تحدي سفيرة التراث». واش جاهزة تفوزي ببطاقة سفيرة التراث المغربي؟', true);
+    say('', nm ? fmt(T('cc_welcome_named'), { n: nm }) : T('cc_welcome'), true);
 
     fetch('questions.json').then(function (r) { return r.json(); }).then(function (d) {
         CATS = d.cats; mainBtn.disabled = false;
