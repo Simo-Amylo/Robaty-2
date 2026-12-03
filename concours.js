@@ -25,6 +25,53 @@
     function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
     var S = load();
     S.points = S.points || 0; S.ci = S.ci || 0; S.qi = S.qi || {}; S.streak = S.streak || 0;
+
+    /* ---------- محطات النقط ---------- */
+    var MS = [
+        { p: 1000,   e: '🌱', k: 'cc_ms1' },
+        { p: 2000,   e: '🌸', k: 'cc_ms2' },
+        { p: 10000,  e: '🌟', k: 'cc_ms3' },
+        { p: 30000,  e: '💎', k: 'cc_ms4' },
+        { p: 100000, e: '👑', k: 'cc_ms5' }
+    ];
+    function nf(n) { try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); } }
+    function reached() { var n = 0; while (n < MS.length && S.points >= MS[n].p) n++; return n; }
+    /* المستعملات اللواتي عندهن نقط سابقة: نسجّل المحطات المحققة بصمت بدون إشعار */
+    if (typeof S.ms !== 'number') { S.ms = reached(); save(); }
+    function paintRank() {
+        var nxt = S.ms >= MS.length ? MS[MS.length - 1] : MS[S.ms], prev = S.ms > 0 ? MS[S.ms - 1].p : 0;
+        var pct = S.ms >= MS.length ? 100 : Math.max(0, Math.min(100, (S.points - prev) / (nxt.p - prev) * 100));
+        $('cRkE').textContent = nxt.e; $('cRkT').textContent = nf(nxt.p);
+        $('cRkFill').style.width = pct + '%';
+        var box = $('cRank'); box.setAttribute('aria-valuenow', Math.round(pct));
+        box.title = fmt(T('cc_ms_next'), { r: T(nxt.k), p: nf(nxt.p) });
+    }
+    var toastEl = null, toastTm = 0;
+    function hideToast() {
+        if (!toastEl) return; var n = toastEl; toastEl = null; clearTimeout(toastTm);
+        n.classList.remove('show'); setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 500);
+    }
+    function showMilestone(m) {
+        hideToast();
+        var n = el('div', 'c-ms-toast'); n.setAttribute('role', 'status');
+        n.appendChild(el('span', 'e', m.e));
+        var t = el('div', 't');
+        t.appendChild(el('small', '', T('cc_ms_title'))); t.appendChild(el('b', '', T(m.k)));
+        t.appendChild(el('span', '', fmt(T('cc_ms_pts'), { p: nf(m.p) })));
+        n.appendChild(t); n.addEventListener('click', hideToast);
+        document.body.appendChild(n); toastEl = n;
+        void n.offsetWidth; n.classList.add('show');
+        toastTm = setTimeout(hideToast, 4600);
+        if (mode === 'review') { say('joy', fmt(T('cc_ms_say'), { r: T(m.k) })); confetti(); avatarSparkles(14); }
+        vibrate([30, 40, 30, 40, 80]);
+    }
+    /* بعد كل جواب: إذا تجاوزت النقط محطة جديدة نسجّلها فوراً (تبقى حتى لو نزلت النقط) ونعرض الإشعار بعد انتهاء العدّ */
+    function checkMilestone(delta) {
+        var n = reached(), got = null;
+        if (n > S.ms) { got = MS[n - 1]; S.ms = n; save(); }
+        paintRank();
+        if (got) setTimeout(function () { showMilestone(got); }, Math.min(8000, Math.abs(delta) * 30) + 350);
+    }
     /* بعد 10 إجابات صحيحة متتالية تتضاعف نقاط الربح (×2) إلى أن تخطئ أو ينتهي الوقت */
     function mult() { return S.streak >= 10 ? 2 : 1; }
 
@@ -295,7 +342,7 @@
     function endQuestion() {
         var ok = selected >= 0 && optBtns[selected].textContent === correctText, before = S.points, m = mult(), prev = S.streak;
         if (ok) { S.points += WIN * m; S.streak++; } else { S.points = Math.max(0, S.points - LOSS); S.streak = 0; }
-        save(); showPoints(S.points - before);
+        save(); showPoints(S.points - before); checkMilestone(S.points - before);
         optBtns.forEach(function (b, k) {
             b.disabled = true; b.classList.remove('c-sel');
             if (b.textContent === correctText) b.classList.add('c-ok');
@@ -367,6 +414,7 @@
     setMain(T('cc_ready_btn'), 'dark');
     document.addEventListener('DOMContentLoaded', function () { document.title = 'Robaty - ' + T('cc_title'); });
     showPoints(0); $('cTimeN').textContent = SECS;
+    paintRank();
     setOpts(null, false); stageIdle(); playIntro();
     var nm = userName();
     say('', nm ? fmt(T('cc_welcome_named'), { n: nm }) : T('cc_welcome'), true);

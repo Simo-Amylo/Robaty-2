@@ -138,3 +138,22 @@
 .concours-page .c-opts .color-option.c-sel{background:linear-gradient(rgba(229,179,92,.38),rgba(229,179,92,.38)),url("heritage-dark.webp") center/cover no-repeat #0d0a06!important}
 .concours-page .c-opts .color-option.c-ok{background:linear-gradient(rgba(46,160,90,.42),rgba(46,160,90,.42)),url("heritage-dark.webp") center/cover no-repeat #0d0a06!important}
 .concours-page .c-opts .color-option.c-bad{background:linear-gradient(rgba(217,83,79,.40),rgba(217,83,79,.40)),url("heritage-dark.webp") center/cover no-repeat #0d0a06!important}
+
+
+/* ===== محطات النقط: شريط التقدم نحو المحطة القادمة + إشعار المحطة ===== */
+.c-rank{display:flex;align-items:center;gap:8px;flex:none;direction:ltr;margin:0 16px 4px;height:18px;font-size:.75rem;font-weight:700}
+.c-rank-e{font-size:.95rem;line-height:1}
+.c-rank-bar{flex:1;height:5px;border-radius:999px;background:rgba(229,179,92,.18);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(229,179,92,.35)}
+.c-rank-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#b8862f,#f4d068);box-shadow:0 0 6px rgba(244,208,104,.7);transition:width .9s ease-out}
+.c-rank-t{min-width:44px;text-align:end;color:var(--gold,#e5b35c);font-variant-numeric:tabular-nums}
+.c-ms-toast{position:fixed;top:68px;left:50%;z-index:60;transform:translate(-50%,-16px);opacity:0;pointer-events:auto;cursor:pointer;
+    display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:16px;border:1.5px solid #d4af37;color:#fff;direction:inherit;
+    background:radial-gradient(circle at center,#2a200f 0%,#0d0a06 100%);
+    box-shadow:0 0 18px rgba(229,179,92,.6),0 6px 20px rgba(0,0,0,.55);transition:opacity .45s ease,transform .45s ease;max-width:88vw}
+.c-ms-toast.show{opacity:1;transform:translate(-50%,0)}
+.c-ms-toast .e{font-size:1.9rem;line-height:1}
+.c-ms-toast .t{display:flex;flex-direction:column;gap:1px;line-height:1.35}
+.c-ms-toast .t small{color:var(--gold,#e5b35c);font-weight:600;font-size:.72rem}
+.c-ms-toast .t b{font-size:1.02rem;background:linear-gradient(180deg,#fff5d6,#e0b853);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.c-ms-toast .t span{font-size:.78rem;opacity:.85}
+@media (prefers-reduced-motion:reduce){.c-ms-toast,.c-rank-bar i{transition:none}}
