@@ -128,3 +128,13 @@
     background:linear-gradient(180deg,#fff5d6 0%,#e0b853 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .c-main .c-main-txt.is-white{background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){.c-main .c-bn{transition:none}}
+
+/* ===== أزرار الاختيارات الأربعة: الخلفية السوداء بالنقوش الذهبية ثابتة وظاهرة دائماً (حتى مع الاختيار/الصح/الخطأ) ===== */
+.concours-page .c-opts .color-option{
+    background:url("heritage-dark.webp") center/cover no-repeat #0d0a06!important;
+    text-shadow:0 1px 4px rgba(0,0,0,.85);
+}
+/* حالات الاختيار تتراكب فوق الخلفية بدل أن تستبدلها */
+.concours-page .c-opts .color-option.c-sel{background:linear-gradient(rgba(229,179,92,.38),rgba(229,179,92,.38)),url("heritage-dark.webp") center/cover no-repeat #0d0a06!important}
+.concours-page .c-opts .color-option.c-ok{background:linear-gradient(rgba(46,160,90,.42),rgba(46,160,90,.42)),url("heritage-dark.webp") center/cover no-repeat #0d0a06!important}
+.concours-page .c-opts .color-option.c-bad{background:linear-gradient(rgba(217,83,79,.40),rgba(217,83,79,.40)),url("heritage-dark.webp") center/cover no-repeat #0d0a06!important}
