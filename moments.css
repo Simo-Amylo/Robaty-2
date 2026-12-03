@@ -2191,3 +2191,23 @@ body {
     .caption-chat-btn,
     .caption-chat-btn.beat { animation: none; }
 }
+
+/* تنفس هادئ مثل تنفس الإنسان (~4.5 ثواني) ونبضة أخف عند الضغط */
+.caption-chat-btn {
+    animation: chatGlow 4.5s ease-in-out infinite;
+}
+
+.caption-chat-btn.beat {
+    animation: chatBeat 0.38s ease-out;
+}
+
+@keyframes chatBeat {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.035); box-shadow: 0 0 14px rgba(229, 179, 92, 0.65), 0 0 26px rgba(229, 179, 92, 0.3); }
+    100% { transform: scale(1); }
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    40%      { transform: scale(1.15); }
+}
