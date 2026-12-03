@@ -2114,3 +2114,29 @@ body {
 .caption-chat-btn:active {
     background: rgba(255, 255, 255, 0.14);
 }
+
+
+/* تعديلات: وضوح العبارة + الزر تحت النص مباشرة وأضيق */
+.diary-tag {
+    color: #f4d068;
+    font-size: 12px;
+}
+
+.caption-sheet-body {
+    padding-bottom: 8px;
+}
+
+.caption-sheet-foot {
+    padding-top: 0;
+}
+
+.caption-chat-btn {
+    padding: 5px 11px;
+    gap: 5px;
+    font-size: 12.5px;
+}
+
+.caption-chat-btn svg {
+    width: 13px;
+    height: 13px;
+}
