@@ -3,26 +3,30 @@
     'use strict';
 
     var IMAGES = [
-        'concours-show-1.webp',
-        'concours-show-2.webp',
-        'concours-show-3.webp',
-        'concours-show-4.webp',
-        'concours-show-5.webp'
+        'heritage-show-1.webp',
+        'heritage-show-2.webp',
+        'heritage-show-3.webp',
+        'heritage-show-4.webp',
+        'heritage-show-5.webp',
+        'heritage-show-6.webp',
+        'heritage-show-7.webp',
+        'heritage-show-8.webp'
     ];
     var HOLD_MS = 4000;   // مدة بقاء كل صورة ظاهرة كاملة
     var FADE_MS = 1800;   // مدة الانتقال البطيء بين صورتين
 
     var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+    var order = [];   // ترتيب عشوائي جديد في كل زيارة
     var loaded = [];
     var root = null, layers = [], active = 0, cur = 0, timer = null;
 
     function preload() {
-        IMAGES.forEach(function (src, i) {
-            if (loaded[i] !== undefined) return;
-            loaded[i] = false;
+        IMAGES.forEach(function (src, k) {
+            if (loaded[k] !== undefined) return;
+            loaded[k] = false;
             var img = new Image();
-            img.onload = function () { loaded[i] = true; };
+            img.onload = function () { loaded[k] = true; };
             img.src = src;
         });
     }
@@ -33,14 +37,14 @@
         d.style.transitionDuration = FADE_MS + 'ms';
         return d;
     }
-    function setImg(layer, i) { layer.style.backgroundImage = 'url("' + IMAGES[i] + '")'; }
+    function setImg(layer, i) { layer.style.backgroundImage = 'url("' + IMAGES[order[i]] + '")'; }
 
     function advance() {
         timer = null;
         if (!root) return;
-        var n = (cur + 1) % IMAGES.length;
+        var n = (cur + 1) % IMAGES.length;   // موقع في الترتيب العشوائي
         // لا ننتقل إذا كانت الصورة التالية لم تُحمَّل بعد، أو إذا كانت الصفحة في الخلفية
-        if (document.hidden || !loaded[n]) {
+        if (document.hidden || !loaded[order[n]]) {
             timer = setTimeout(advance, 600);
             return;
         }
@@ -64,7 +68,11 @@
         root.appendChild(layers[1]);
         stage.appendChild(root);       // أول عنصر في المستطيل: النصوص تأتي بعده فوقه
 
-        cur = Math.floor(Math.random() * IMAGES.length);   // بداية مختلفة في كل زيارة
+        order = IMAGES.map(function (_, k) { return k; });   // خلط Fisher-Yates
+        for (var k = order.length - 1; k > 0; k--) {
+            var r = Math.floor(Math.random() * (k + 1)), t = order[k]; order[k] = order[r]; order[r] = t;
+        }
+        cur = 0;
         active = 0;
         setImg(layers[0], cur);
         layers[0].classList.add('on');
