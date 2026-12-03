@@ -2067,3 +2067,50 @@ body {
     outline: 2px solid #fff;
     outline-offset: 2px;
 }
+
+
+/* عبارة "يوميات روباتي 👑" جنب اسم robaty_ai */
+.diary-tag {
+    margin-inline-start: 4px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    unicode-bidi: plaintext;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* زر "تحدثي معي 🤍" تحت النص فورقة المزيد (فالجنب) */
+.caption-sheet-foot {
+    display: flex;
+    justify-content: flex-start;
+    direction: ltr;
+    padding: 4px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+}
+
+.caption-chat-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--gold);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    unicode-bidi: plaintext;
+}
+
+.caption-chat-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: #fff;
+}
+
+.caption-chat-btn:active {
+    background: rgba(255, 255, 255, 0.14);
+}
