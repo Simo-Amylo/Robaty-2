@@ -304,7 +304,6 @@
                             '<div class="username-line">' +
                                 '<a href="profile.html" class="username">robaty_ai</a>' +
                                 '<i class="fa-solid fa-circle-check verify-icon"></i>' +
-                                '<span class="diary-tag" data-i18n="challenge_label">يوميات روباتي 👑</span>' +
                             '</div>' +
                             '<span class="post-time"><i class="fa-solid fa-location-dot"></i> ' + place + '</span>' +
                         '</div>' +
@@ -459,7 +458,7 @@
             '<div class="caption-sheet-panel" role="dialog" aria-modal="true">' +
                 '<div class="caption-sheet-grab"></div>' +
                 '<div class="caption-sheet-head">' +
-                    '<span>robaty_ai <i class="fa-solid fa-circle-check verify-icon"></i></span>' +
+                    '<span class="caption-sheet-user">robaty_ai <i class="fa-solid fa-circle-check verify-icon"></i><span class="diary-tag"></span></span>' +
                     '<button class="caption-sheet-close" data-close-sheet aria-label="close">' +
                         '<i class="fa-solid fa-xmark"></i>' +
                     '</button>' +
@@ -475,6 +474,21 @@
         appEl.appendChild(sheet);
 
         var body = sheet.querySelector('.caption-sheet-body');
+        var diaryTag = sheet.querySelector('.diary-tag');
+        if (diaryTag) {
+            diaryTag.textContent = window.RobatyI18n ? window.RobatyI18n.t('challenge_label') : 'يوميات روباتي 👑';
+        }
+        var chatBtn = sheet.querySelector('.caption-chat-btn');
+        if (chatBtn && !chatBtn.dataset.bound) {
+            chatBtn.dataset.bound = '1';
+            chatBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                chatBtn.classList.remove('beat');
+                void chatBtn.offsetWidth;
+                chatBtn.classList.add('beat');
+                setTimeout(function () { window.location.href = 'index.html'; }, 380);
+            });
+        }
         var chatLabel = sheet.querySelector('.caption-chat-label');
         if (chatLabel) {
             chatLabel.textContent = window.RobatyI18n ? window.RobatyI18n.t('chat_with_me_btn') : 'تحدّثي معي';
