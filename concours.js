@@ -288,12 +288,13 @@
        الخلفية السوداء بالنقوش الذهبية (dark) ترافق كل الجمل؛ الخلفيات الملونة ترافق اسم نوع السؤال.
        لتغيير الخلفية: عدّلي BG_RULES (حسب id أو اسم النوع) أو أضيفي الحقل "bg" للنوع فـ questions.json. */
     var BG_IMG = { dark: 'heritage-dark.webp', pottery: 'heritage-pottery.webp', ornaments: 'heritage-ornaments.webp', brass: 'heritage-brass.webp', carpet: 'heritage-carpet.webp' };
-    var BG_GOLD = 'carpet';                                   /* الخلفية الذهبية: الشخصيات المغربية الناجحات */
+    var BG_GOLD = 'carpet';                                   /* الخلفية الذهبية: سيدات مغربيات ناجحات */
     var BG_COLORED = ['pottery', 'ornaments', 'brass'];       /* الخلفيات الملونة (توزيع احتياطي بالتناوب) */
     var BG_RULES = [
         [/person|figure|famous|wom[ae]n|شخصي|نساء|ناجح/i, BG_GOLD],
         [/cook|food|cuisine|proverb|folk|popular|culture|طبخ|مطبخ|أمثال|شعبي|ثقاف/i, 'pottery'],
-        [/\bcit|monument|landmark|histor|civil|custom|tradition|heritage|مدن|معالم|تاريخ|حضار|عادات|تراث|تمغربيت/i, 'ornaments']
+        [/\bcit|monument|landmark|histor|civil|custom|tradition|heritage|مدن|معالم|تاريخ|حضار|عادات|تراث|تمغربيت/i, 'ornaments'],
+        [/natur|product|recipe|طبيع|منتج|وصف/i, 'brass']
     ];
     function bgFor(cat) {
         if (cat.bg && BG_IMG[cat.bg]) return cat.bg;
