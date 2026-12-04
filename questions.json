@@ -2035,6 +2035,16 @@
 {
 "id": "proverbs",
 "label": "الأمثال المغربية",
+"imgs": [
+"show-proverbs-1.webp",
+"show-proverbs-2.webp",
+"show-proverbs-3.webp",
+"show-proverbs-4.webp",
+"show-proverbs-5.webp",
+"show-proverbs-6.webp",
+"show-proverbs-7.webp",
+"show-proverbs-8.webp"
+],
 "items": [
 {
 "q": "أكمل المثل المغربي: «اخدم يا صغري...»",
