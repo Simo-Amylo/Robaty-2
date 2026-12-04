@@ -46,6 +46,14 @@
         var box = $('cRank'); box.setAttribute('aria-valuenow', Math.round(pct));
         box.title = fmt(T('cc_ms_next'), { r: T(nxt.k), p: nf(nxt.p) });
     }
+    /* TEMP (للتجارب فقط، احذفيه قبل الإطلاق): concours.html?pts=900 يضبط النقط على 900 (و?pts=0 يرجعها للصفر) */
+    try {
+        var qp = new URLSearchParams(location.search).get('pts');
+        if (qp !== null && /^\d{1,6}$/.test(qp)) {
+            S.points = +qp; S.streak = 0; S.ms = reached(); save();
+            history.replaceState(null, '', location.pathname);
+        }
+    } catch (e) {}
     var toastEl = null, toastTm = 0;
     function hideToast() {
         if (!toastEl) return; var n = toastEl; toastEl = null; clearTimeout(toastTm);
@@ -225,7 +233,22 @@
             box.appendChild(sp); (function (nd) { setTimeout(function () { if (nd.parentNode) nd.parentNode.removeChild(nd); }, 1300); })(sp);
         }
     }
-    function stageClear() { if (window.RobatyStageShow) window.RobatyStageShow.stop(); stage.innerHTML = ''; stage.style.backgroundImage = ''; }
+    /* صورة السؤال الحالية (من cat.imgs أو it.img): تظهر مع السؤال وتبقى مع المعلومة بعد الجواب */
+    var curImg = '', lastImg = {}, warmed = {};
+    function pickImg(cat, it) {
+        if (it.img) return it.img;
+        var L = cat.imgs; if (!L || !L.length) return '';
+        var pool = L.length > 1 ? L.filter(function (s) { return s !== lastImg[cat.id]; }) : L;
+        var p = pool[Math.floor(Math.random() * pool.length)];
+        lastImg[cat.id] = p; return p;
+    }
+    /* تحميل تدريجي: صورة واحدة إضافية فقط وراء الظهر بعد كل سؤال، ولا نحمّل أبداً صور نوع لم تُلعب */
+    function warmImg(cat) {
+        var L = cat.imgs; if (!L) return;
+        for (var i = 0; i < L.length; i++) if (!warmed[L[i]]) { warmed[L[i]] = 1; (new Image()).src = L[i]; return; }
+    }
+    function imgBg(a) { return 'linear-gradient(rgba(0,0,0,' + a + '),rgba(0,0,0,' + a + ')),url("' + curImg + '")'; }
+    function stageClear() { if (window.RobatyStageShow) window.RobatyStageShow.stop(); stage.innerHTML = ''; stage.style.backgroundImage = ''; stage.classList.remove('has-img'); }
     function stageIdle() {
         stageClear();
         if (window.RobatyStageShow) window.RobatyStageShow.start(stage);
@@ -234,11 +257,12 @@
     }
     function stageQuestion(it) {
         stageClear(); morph();
-        if (it.img) { stage.style.backgroundImage = 'url("' + it.img + '")'; stage.appendChild(el('div', 'c-qtop', it.q)); }
+        if (curImg) { stage.classList.add('has-img'); stage.style.backgroundImage = imgBg(0.12); stage.appendChild(el('div', 'c-qtop', it.q)); }
         else { stage.appendChild(el('p', 'c-q', it.q)); }
     }
     function stageResult(head, it) {
         stageClear(); morph();
+        if (curImg) { stage.classList.add('has-img'); stage.style.backgroundImage = imgBg(0.62); }
         stage.appendChild(el('p', 'c-res-h', head));
         stage.appendChild(el('p', 'c-res-i', it.info));
     }
@@ -318,11 +342,13 @@
     function startQuestion() {
         var cat = CATS[S.ci % CATS.length], idx = (S.qi[cat.id] || 0) % cat.items.length;
         cur = cat.items[idx]; correctText = cur.a; selected = -1;
+        curImg = pickImg(cat, cur);
         S.qi[cat.id] = idx + 1; S.ci = (S.ci + 1) % CATS.length; save();
         mode = 'question';
         setMain(cat['label_' + curLang()] || cat.label, bgFor(cat)); mainBtn.classList.add('wait');   /* label_xx اختياري: ترجمة اسم النوع مع الأسئلة */
         stageQuestion(cur);
         setOpts(shuffle([cur.a].concat(cur.w)), true);
+        warmImg(cat);
         if (firstQ) {
             firstQ = false;
             if (justNamed) { justNamed = false; say('joy', fmt(T('cc_nice'), { n: userName() }) + phrase('ready')); }

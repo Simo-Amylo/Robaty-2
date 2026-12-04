@@ -157,3 +157,9 @@
 .c-ms-toast .t b{font-size:1.02rem;background:linear-gradient(180deg,#fff5d6,#e0b853);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .c-ms-toast .t span{font-size:.78rem;opacity:.85}
 @media (prefers-reduced-motion:reduce){.c-ms-toast,.c-rank-bar i{transition:none}}
+
+
+/* صورة خلف السؤال والمعلومة */
+.c-stage.has-img{background-size:cover;background-position:center}
+.c-stage.has-img .c-qtop{background:linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.5) 70%,transparent);text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.c-stage.has-img .c-res-h,.c-stage.has-img .c-res-i{text-shadow:0 1px 5px rgba(0,0,0,.95)}

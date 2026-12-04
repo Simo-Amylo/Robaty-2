@@ -1008,7 +1008,17 @@
 },
 {
 "id": "place",
-"label": "سؤال عن المدن والمعالم المغربية",
+"label": "المعالم والحضارة المغربية",
+"imgs": [
+"heritage-show-1.webp",
+"heritage-show-2.webp",
+"heritage-show-3.webp",
+"heritage-show-4.webp",
+"heritage-show-5.webp",
+"heritage-show-6.webp",
+"heritage-show-7.webp",
+"heritage-show-8.webp"
+],
 "items": [
 {
 "q": "ما اسم المئذنة الموحدية غير المكتملة التي بدأ بناؤها سنة 1195م؟",
