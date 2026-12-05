@@ -237,7 +237,10 @@
     var curImg = '', lastImg = {}, warmed = {};
     function pickImg(cat, it) {
         if (it.img) return it.img;
-        var L = cat.imgs; if (!L || !L.length) return '';
+        var L = cat.imgs;
+        /* مجموعة صور مرتبطة بموضوع السؤال (it.g) تتقدم على السحب العشوائي العام */
+        if (it.g && cat.groups && cat.groups[it.g] && cat.groups[it.g].length) L = cat.groups[it.g];
+        if (!L || !L.length) return '';
         var pool = L.length > 1 ? L.filter(function (s) { return s !== lastImg[cat.id]; }) : L;
         var p = pool[Math.floor(Math.random() * pool.length)];
         lastImg[cat.id] = p; return p;
