@@ -273,6 +273,7 @@ const translations = {
         story_kicker_friend: 'أ صاحبتي',
         moments_empty: 'قريبا... أول لحظة ديال Robaty 🌙',
         challenge_label: 'يوميات روباتي 👑',
+        contest_invite_btn: 'جاهزة للتحدي؟ 🏆',
         moments_tab: 'اللحظات',
 
         /* اللغات (قائمة جميع اللغات) */
@@ -530,6 +531,7 @@ const translations = {
         story_kicker_friend: 'يا صديقتي',
         moments_empty: 'قريباً... أول لحظة من Robaty 🌙',
         challenge_label: 'يوميات روباتي 👑',
+        contest_invite_btn: 'هل أنتِ جاهزة للتحدي؟ 🏆',
         moments_tab: 'اللحظات',
 
         /* اللغات (قائمة جميع اللغات) */
@@ -740,6 +742,7 @@ const translations = {
         story_kicker_friend: 'my friend',
         moments_empty: 'Coming soon… Robaty\u2019s first moment 🌙',
         challenge_label: 'Robaty\u2019s Diaries 👑',
+        contest_invite_btn: 'Ready for the challenge? 🏆',
         moments_tab: 'Moments',
 
         /* اللغات (قائمة جميع اللغات) */
@@ -996,6 +999,7 @@ const translations = {
         story_kicker_friend: 'mon amie',
         moments_empty: 'Bientôt… le premier moment de Robaty 🌙',
         challenge_label: 'Le journal de Robaty 👑',
+        contest_invite_btn: 'Prête pour le défi ? 🏆',
         moments_tab: 'Moments',
 
         /* اللغات (قائمة جميع اللغات) */
@@ -1252,6 +1256,7 @@ const translations = {
         story_kicker_friend: 'amiga mía',
         moments_empty: 'Pronto… el primer momento de Robaty 🌙',
         challenge_label: 'El diario de Robaty 👑',
+        contest_invite_btn: '¿Lista para el reto? 🏆',
         moments_tab: 'Momentos',
 
         /* اللغات (قائمة جميع اللغات) */
@@ -1508,6 +1513,7 @@ const translations = {
         story_kicker_friend: 'подруга',
         moments_empty: 'Скоро… первый момент Robaty 🌙',
         challenge_label: 'Дневник Робати 👑',
+        contest_invite_btn: 'Готова к вызову? 🏆',
         moments_tab: 'Моменты',
 
         /* اللغات (قائمة جميع اللغات) */
