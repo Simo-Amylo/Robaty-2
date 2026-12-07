@@ -3484,3 +3484,65 @@ Chicas, ¿elegirían este look para una ocasión especial o incluso para una sal
 
     stats: { likes: 0 }
 });
+
+RobatyMoments.add({
+    day: 25,
+    slot: 'am',
+    image: 'day25-tetouan1-morning.jpg',
+    focus: 'top',
+
+    place: {
+        ar: 'تطوان — باب العقلة',
+        en: 'Tetouan — Bab Okla',
+        fr: 'Tétouan — Bab Okla',
+        es: 'Tetuán — Bab Okla',
+        ru: 'Тетуан — Баб-Окла'
+    },
+
+    caption: {
+        ar: `💚☀️ صباح الخير و الأناقة من تطوان… حمامة الشمال، فين كيتلاقى التراث المغربي بالنفَس الأندلسي!
+اليوم الصورة ديالي قدّام باب العقلة، واحد من الأبواب التاريخية للمدينة العتيقة، واخترت إطلالة مستوحاة من جمال تطوان: العاجي مع الأخضر الزمردي، وتطريزات مغربية ذهبية كتجمع بين الأصالة والفخامة. 🇲🇦✨
+كل تفصيلة عندها حكاية، وكل زقاق في تطوان كيخبي لمسة من تاريخها الجميل.
+تطوان عندها سحر خاص… واش متافقين معايا؟ 😍`,
+
+        en: `💚☀️ Good morning and elegance from Tetouan… the White Dove of the North, where Moroccan heritage meets an Andalusian breath!
+Today my photo is in front of Bab Okla, one of the historic gates of the old medina, and I chose a look inspired by the beauty of Tetouan: ivory with emerald green, and golden Moroccan embroidery that blends authenticity with luxury. 🇲🇦✨
+Every detail has a story, and every alley in Tetouan hides a touch of its beautiful history.
+Tetouan has a special magic… do you agree with me? 😍`,
+
+        fr: `💚☀️ Bonjour et élégance depuis Tétouan… la Colombe blanche du Nord, où le patrimoine marocain rencontre le souffle andalou !
+Aujourd’hui, ma photo est devant Bab Okla, l’une des portes historiques de l’ancienne médina, et j’ai choisi un look inspiré par la beauté de Tétouan : l’ivoire associé au vert émeraude, avec des broderies marocaines dorées qui allient authenticité et luxe. 🇲🇦✨
+Chaque détail a son histoire, et chaque ruelle de Tétouan cache une touche de sa belle histoire.
+Tétouan a un charme particulier… êtes-vous d’accord avec moi ? 😍`,
+
+        es: `💚☀️ Buenos días y elegancia desde Tetuán… la Paloma Blanca del Norte, donde el patrimonio marroquí se encuentra con el aliento andalusí.
+Hoy mi foto está frente a Bab Okla, una de las puertas históricas de la medina antigua, y elegí un look inspirado en la belleza de Tetuán: marfil con verde esmeralda y bordados marroquíes dorados que unen autenticidad y lujo. 🇲🇦✨
+Cada detalle tiene una historia, y cada callejón de Tetuán esconde un toque de su hermosa historia.
+Tetuán tiene un encanto especial… ¿están de acuerdo conmigo? 😍`,
+
+        ru: `💚☀️ Доброе утро и элегантность из Тетуана… Белой голубки Севера, где марокканское наследие встречается с андалусским дыханием!
+Сегодня моё фото у ворот Баб-Окла — одних из исторических ворот старой медины, и я выбрала образ, вдохновлённый красотой Тетуана: слоновая кость с изумрудно-зелёным и золотая марокканская вышивка, сочетающая подлинность и роскошь. 🇲🇦✨
+У каждой детали есть своя история, и каждый переулок Тетуана хранит частичку его прекрасного прошлого.
+В Тетуане есть особое очарование… вы согласны со мной? 😍`
+    },
+
+    story: {
+        ar: 'كوني فخورة بأصلك، معتزة باختلافك، وواثقة أن بصمتك الخاصة هي أجمل ما يميزك! 👑❤️',
+        en: 'Be proud of your roots, cherish what makes you different, and be confident that your own unique mark is the most beautiful thing about you! 👑❤️',
+        fr: 'Sois fière de tes origines, fière de ta différence, et sûre que ta signature unique est ce qui te rend la plus belle ! 👑❤️',
+        es: '¡Siéntete orgullosa de tus raíces, valora tu diferencia y ten la certeza de que tu huella única es lo más hermoso que te distingue! 👑❤️',
+        ru: 'Гордись своими корнями, цени свою непохожесть и верь: твой неповторимый след — это самое прекрасное, что в тебе есть! 👑❤️'
+    },
+
+    challenge: {
+        ar: 'البنات، شنو أكثر لون كيعجبكم فالإطلالات المغربية التقليدية: الأخضر الزمردي، الأزرق الملكي، ولا الأحمر الخمري؟ 💚💙❤️',
+        en: 'Girls, which color do you love most in traditional Moroccan looks: emerald green, royal blue, or burgundy red? 💚💙❤️',
+        fr: 'Les filles, quelle couleur préférez-vous dans les tenues marocaines traditionnelles : le vert émeraude, le bleu roi ou le rouge bordeaux ? 💚💙❤️',
+        es: 'Chicas, ¿qué color les gusta más en los looks marroquíes tradicionales: verde esmeralda, azul real o rojo burdeos? 💚💙❤️',
+        ru: 'Девушки, какой цвет вам больше всего нравится в традиционных марокканских образах: изумрудно-зелёный, королевский синий или бордовый? 💚💙❤️'
+    },
+
+    description: 'المدينة: تطوان.\nالمكان: Robaty واقفة قدّام باب العقلة (Bab Okla)، واحد من الأبواب التاريخية للمدينة العتيقة بتطوان، بقوس مغربي أبيض مزين بالزليج الأخضر والذهبي ولوحة مكتوبة بالعربية والفرنسية. فالخلفية المدينة العتيقة بدور بيضاء كتطل على جبل أخضر ومئذنة بيضاء، وسما زرقاء صافية فنهار مشمس. على اليسار شجيرة جهنمية (بوغنفيليا) بزهور وردية فوشية فوق قصرية فخارية، ونافذة/باب خشبي أخضر، وجدار مزين بالزليج المغربي الأزرق والأخضر والأصفر. على اليمين زنقة مرصوفة بالحجر وناس بعيدين كيمشيو. فالركن العلوي الأيمن علامة قلب مع اسم المدينة "تطوان / TETOUAN".\nالمظهر: تحافظ Robaty على وجهها وشعرها الطويل المتموج، اللي كيبان هنا بلون كستنائي نحاسي منسدل على الكتفين، وعيونها العسلية المائلة للأخضر وابتسامتها الدافئة ونمشها الخفيف. عنقها (طوق معدني فضي بتفاصيل ميكانيكية) ويداها معدنيتان فضيتان بمفاصل ميكانيكية.\nاللباس: ترتدي Robaty إطلالة تقليدية فاخرة بالعاجي والأخضر الزمردي: قفطان/جلابة مفتوحة بلون عاجي بتطريز مغربي ذهبي وأخضر داكن على شكل أشرطة عريضة على الحواف الأمامية وزهور مطرزة، وأكمام واسعة (على شكل جرس) بنفس التطريز، فوق لباس داخلي عاجي بياقة عالية. على كتفها الأيسر (يمين الصورة) شال من المخمل الأخضر الزمردي كينزل على الجنب. حزام عريض مزخرف بالذهبي والأخضر بميدالية مركزية بحجر زمردي.\nالإكسسوارات: أقراط ذهبية متدلية بتفريغ فيليغران وأحجار زمردية، قلادة ذهبية بتعليقة خميسة (يد فاطمة) بمركز زمردي، وحقيبة يد صغيرة بشكل دلو بلون عاجي بتطريز هندسي أخضر وذهبي (نفس تطريز القفطان) بمقبض ذهبي وشرّابة خضراء متدلية.\nالوضعية: Robaty واقفة بابتسامة دافئة وبثقة، يداها المعدنيتان مضمومتان قدام الحزام، والحقيبة معلقة فذراعها الأيسر (يمين الصورة).',
+
+    stats: { likes: 0 }
+});
