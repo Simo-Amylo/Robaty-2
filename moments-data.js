@@ -3546,3 +3546,132 @@ Tetuán tiene un encanto especial… ¿están de acuerdo conmigo? 😍`,
 
     stats: { likes: 0 }
 });
+
+RobatyMoments.add({
+    day: 25,
+    slot: 'pm',
+    image: 'day25-tetouan2-evening.jpg',
+    focus: 'top',
+
+    place: {
+        ar: 'تطوان — أمسية مغربية',
+        en: 'Tetouan — A Moroccan Evening',
+        fr: 'Tétouan — Soirée marocaine',
+        es: 'Tetuán — Velada marroquí',
+        ru: 'Тетуан — марокканский вечер'
+    },
+
+    caption: {
+        ar: `🌙💙 مساء الخير من تطوان… المدينة اللي حتى الليل ديالها عندو أناقة خاصة!
+جلسة مغربية هادئة: أتاي بالنعناع، حلويات تقليدية، وفوانيس كتزيد المكان دفء وجمال. 🫖✨
+ولهاد الأمسية اخترت قفطان مخملي بالأزرق الملكي، مطرز بالذهبي، مع لمسات أنيقة مستوحاة من التراث المغربي. 👑
+كاين جمال فالسفر والاكتشاف، ولكن كاين حتى جمال فلحظة هادئة كتعيشيها على مهلك.
+تطوان، حتى لياليها عندها حكايات! 🇲🇦❤️`,
+
+        en: `🌙💙 Good evening from Tetouan… the city whose nights have a special elegance of their own!
+A calm Moroccan moment: mint tea, traditional sweets, and lanterns that add warmth and beauty to the place. 🫖✨
+For this evening I chose a royal blue velvet caftan embroidered in gold, with elegant touches inspired by Moroccan heritage. 👑
+There is beauty in travel and discovery, but there is also beauty in a quiet moment that you live at your own pace.
+Tetouan, even its nights have stories to tell! 🇲🇦❤️`,
+
+        fr: `🌙💙 Bonsoir depuis Tétouan… la ville dont même les nuits ont une élégance particulière !
+Un moment marocain tout en douceur : thé à la menthe, douceurs traditionnelles et lanternes qui ajoutent chaleur et beauté au lieu. 🫖✨
+Pour cette soirée, j’ai choisi un caftan en velours bleu roi brodé d’or, avec des touches élégantes inspirées du patrimoine marocain. 👑
+Il y a de la beauté dans le voyage et la découverte, mais aussi dans un moment calme que l’on vit à son rythme.
+Tétouan, même ses nuits ont des histoires à raconter ! 🇲🇦❤️`,
+
+        es: `🌙💙 Buenas noches desde Tetuán… ¡la ciudad cuyas noches tienen una elegancia especial!
+Un momento marroquí tranquilo: té de menta, dulces tradicionales y faroles que añaden calidez y belleza al lugar. 🫖✨
+Para esta velada elegí un caftán de terciopelo azul real bordado en oro, con toques elegantes inspirados en el patrimonio marroquí. 👑
+Hay belleza en viajar y descubrir, pero también en un momento tranquilo que se vive sin prisa.
+Tetuán, ¡hasta sus noches tienen historias que contar! 🇲🇦❤️`,
+
+        ru: `🌙💙 Добрый вечер из Тетуана… города, у которого даже ночи обладают особой элегантностью!
+Спокойный марокканский вечер: мятный чай, традиционные сладости и фонари, добавляющие месту тепла и красоты. 🫖✨
+Для этого вечера я выбрала кафтан из королевского синего бархата с золотой вышивкой и изящными акцентами, вдохновлёнными марокканским наследием. 👑
+Есть красота в путешествиях и открытиях, но есть красота и в тихом мгновении, которое проживаешь не торопясь.
+Тетуан — даже его ночи хранят свои истории! 🇲🇦❤️`
+    },
+
+    story: {
+        ar: 'ما تنسايش تخصصي وقت لراسك… حتى وسط زحمة الحياة، نتي كتستاهلي لحظات من الهدوء والدلال. ❤️👑',
+        en: 'Don’t forget to set aside time for yourself… even amid the rush of life, you deserve moments of calm and pampering. ❤️👑',
+        fr: 'N’oublie pas de te réserver du temps pour toi… même au milieu de l’agitation de la vie, tu mérites des moments de calme et de douceur. ❤️👑',
+        es: 'No olvides reservar tiempo para ti… incluso en medio del bullicio de la vida, mereces momentos de calma y mimo. ❤️👑',
+        ru: 'Не забывай выделять время для себя… даже среди суеты жизни ты заслуживаешь моментов спокойствия и заботы. ❤️👑'
+    },
+
+    challenge: {
+        ar: 'البنات، فجلسة مغربية بحال هادي، شنو كتفضلو مع أتاي بالنعناع: كعب الغزال، الغريبة، ولا الفقاص؟ 😍🫖',
+        en: 'Girls, in a Moroccan setting like this, what do you prefer with mint tea: kaab el ghzal, ghriba, or fekkas? 😍🫖',
+        fr: 'Les filles, dans une ambiance marocaine comme celle-ci, que préférez-vous avec le thé à la menthe : cornes de gazelle, ghriba ou fekkas ? 😍🫖',
+        es: 'Chicas, en una velada marroquí como esta, ¿qué prefieren con el té de menta: cuernos de gacela, ghriba o fekkas? 😍🫖',
+        ru: 'Девушки, в такой марокканской обстановке, что вы предпочитаете к мятному чаю: «газельи рожки», гриба или фекас? 😍🫖'
+    },
+
+    description: 'المدينة: تطوان.\nالمشهد: Robaty جالسة فمقهى/جلسة مغربية فساحة بتطوان وقت المغرب (الغروب والليل بدا)، فالخلفية بنايات بيضاء بطابع أندلسي بشرفات ونوافذ خضراء وقبة صغيرة، ومصابيح شارع كلاسيكية مضيئة بالأصفر الدافئ، ونخلة طويلة، وسما زرقاء داكنة، وناس كيتمشاو بعيدين. على اليسار جدار مزين بالزليج المغربي الأزرق والأصفر، ونافذة خشبية خضراء مفرغة بنقوش مغربية. الأجواء هادئة ودافئة.\nالطاولة: طاولة مدورة بالزليج (فسيفساء) أزرق وعاجي وذهبي بحافة نحاسية، فوقها صينية نحاسية فيها براد أتاي مغربي فضي منقوش، وكاس أتاي بالنعناع، وطبق حلويات مغربية تقليدية بالسمسم واللوز. على اليسار فانوس نحاسي مغربي مضيء. الكرسي خشبي مقوس بوسائد بنقوش هندسية زرقاء وعاجية.\nالمظهر: تحافظ Robaty على وجهها وشعرها الطويل المتموج بلون كستنائي نحاسي منسدل على الكتفين، وعيونها العسلية المائلة للأخضر وابتسامتها الدافئة ونمشها الخفيف. عنقها (طوق معدني فضي بتفاصيل ميكانيكية) ويداها معدنيتان فضيتان بمفاصل ميكانيكية.\nاللباس: ترتدي Robaty قفطان/عباءة مخملية مفتوحة بالأزرق الملكي، مطرزة بالذهبي بنقوش نباتية وزهرية على الحواف الأمامية وعلى الأكمام الواسعة وفي أسفل القفطان، فوق لباس داخلي عاجي مزخرف بياقة عالية. حزام ذهبي عريض مزخرف بميدالية مركزية بحجر أزرق ياقوتي.\nالإكسسوارات: أقراط ذهبية متدلية بحجر أزرق، قلادة ذهبية بتعليقة خميسة (يد فاطمة) بحجر أزرق، وأساور ذهبية رقيقة عند المعصمين.\nالوضعية: Robaty جالسة بابتسامة دافئة ومرتاحة، مايلة راسها شوية، ويدها المعدنية اليمنى (يسار الصورة) مسنودة على خدها، بينما يدها المعدنية اليسرى (يمين الصورة) مرتاحة على حجرها فوق القفطان.',
+
+    stats: { likes: 0 }
+});
+
+RobatyMoments.add({
+    day: 26,
+    slot: 'am',
+    image: 'day26-nador1-morning.jpg',
+    focus: 'top',
+
+    place: {
+        ar: 'الناظور — مارتشيكا',
+        en: 'Nador — Marchica',
+        fr: 'Nador — Marchica',
+        es: 'Nador — Marchica',
+        ru: 'Надор — Мар-Чика'
+    },
+
+    caption: {
+        ar: `☀️💙 صباح الخير من الناظور… فين الهدوء ديال مارتشيكا كيلتقي مع زرقة المتوسط وجمال الطبيعة!
+اليوم خديت لحظة للاستمتاع بالمناظر الساحلية والقوارب الراسية، واخترت إطلالة شبابية بلمسة مغربية 💚✨
+الناظور عندها سحر خاص، حيت كتجمع بين جمال الطبيعة والحياة العصرية!
+واش سبق ليكم زرتو الناظور واستمتعتو بجمال مارتشيكا؟ 😍🇲🇦`,
+
+        en: `☀️💙 Good morning from Nador… where the calm of Marchica meets the blue of the Mediterranean and the beauty of nature!
+Today I took a moment to enjoy the coastal views and the moored boats, and I chose a youthful look with a Moroccan touch 💚✨
+Nador has a special charm because it blends natural beauty with modern life!
+Have you ever visited Nador and enjoyed the beauty of Marchica? 😍🇲🇦`,
+
+        fr: `☀️💙 Bonjour depuis Nador… où le calme de Marchica rencontre le bleu de la Méditerranée et la beauté de la nature !
+Aujourd’hui, j’ai pris un moment pour profiter des vues côtières et des bateaux amarrés, et j’ai choisi un look jeune avec une touche marocaine 💚✨
+Nador a un charme particulier, car elle allie beauté naturelle et vie moderne !
+Avez-vous déjà visité Nador et profité de la beauté de Marchica ? 😍🇲🇦`,
+
+        es: `☀️💙 Buenos días desde Nador… donde la calma de Marchica se encuentra con el azul del Mediterráneo y la belleza de la naturaleza.
+Hoy me tomé un momento para disfrutar de las vistas costeras y los barcos amarrados, y elegí un look juvenil con un toque marroquí 💚✨
+Nador tiene un encanto especial, porque combina la belleza natural con la vida moderna.
+¿Alguna vez visitaron Nador y disfrutaron de la belleza de Marchica? 😍🇲🇦`,
+
+        ru: `☀️💙 Доброе утро из Надора… где спокойствие Мар-Чики встречается с синевой Средиземного моря и красотой природы!
+Сегодня я выбрала момент, чтобы насладиться видами побережья и пришвартованными лодками, и надела молодёжный образ с марокканской ноткой 💚✨
+У Надора особое очарование, ведь он сочетает природную красоту и современную жизнь!
+Вы когда-нибудь бывали в Надоре и наслаждались красотой Мар-Чики? 😍🇲🇦`
+    },
+
+    story: {
+        ar: 'ما تقارنيش رحلتك برحلة غيرك… كل زهرة كتزهر فوقتها، ونتي عندك الوقت والجمال الخاص بك! 🌷❤️',
+        en: 'Don’t compare your journey to anyone else’s… every flower blooms in its own time, and you have your own time and your own beauty! 🌷❤️',
+        fr: 'Ne compare pas ton parcours à celui des autres… chaque fleur éclot en son temps, et toi, tu as ton propre temps et ta propre beauté ! 🌷❤️',
+        es: 'No compares tu camino con el de los demás… cada flor florece en su momento, ¡y tú tienes tu propio tiempo y tu propia belleza! 🌷❤️',
+        ru: 'Не сравнивай свой путь с чужим… каждый цветок распускается в своё время, и у тебя есть своё время и своя красота! 🌷❤️'
+    },
+
+    challenge: {
+        ar: 'البنات، إلا كنتو فالناظور، شنو تختارو لبداية نهاركم: جولة هادئة على ضفاف مارتشيكا، ولا مغامرة لاكتشاف الجبال والمناظر البانورامية؟ 😍🌿',
+        en: 'Girls, if you were in Nador, what would you choose to start your day: a calm stroll along the shores of Marchica, or an adventure exploring the mountains and panoramic views? 😍🌿',
+        fr: 'Les filles, si vous étiez à Nador, que choisiriez-vous pour commencer votre journée : une balade tranquille au bord de Marchica, ou une aventure à la découverte des montagnes et des vues panoramiques ? 😍🌿',
+        es: 'Chicas, si estuvieran en Nador, ¿qué elegirían para empezar el día: un paseo tranquilo a orillas de Marchica o una aventura para descubrir las montañas y las vistas panorámicas? 😍🌿',
+        ru: 'Девушки, если бы вы были в Надоре, что бы вы выбрали для начала дня: спокойную прогулку по берегу Мар-Чики или приключение с открытием гор и панорамных видов? 😍🌿'
+    },
+
+    description: 'المدينة: الناظور، شمال شرق المغرب.\nالمكان: الواجهة المائية للناظور المطلة على بحيرة مارتشيكا (Marchica)، وهي بحيرة ساحلية كبيرة بجوار المدينة وإحدى أبرز ثرواتها الطبيعية، كتتميز بمياهها الهادئة ومحيطها الطبيعي وفضاءات التنزه فيها.\nالمشهد: Robaty واقفة وسندة على حاجز خشبي بأعمدة معدنية وكوابل فولاذية فنهار مشمس وسما زرقاء صافية. فالخلفية مياه زرقاء هادئة وقوارب ويخوت راسية، ومباني بيضاء ساحلية ونخيل ورصيف للتنزه، وحاجز صخري على اليمين، وتلال خضراء وجبل عليه لافتة "NADOR" مع قلب. فالركن العلوي الأيسر أغصان شجرة. الصورة مستوحاة من أجواء الواجهة المائية للناظور ومارتشيكا.\nالمظهر: تحافظ Robaty على وجهها وشعرها الطويل المتموج بلون كستنائي نحاسي منسدل على الكتفين، وعيونها العسلية المائلة للأخضر وابتسامتها الدافئة ونمشها الخفيف. عنقها (طوق معدني فضي بتفاصيل ميكانيكية) ويداها معدنيتان فضيتان بمفاصل ميكانيكية ولمسات ذهبية.\nاللباس: إطلالة شبابية بلمسة مغربية وأمازيغية: جاكيت قصير مفتوح بلون أخضر فيروزي داكن (أزرق بترولي) بقماش صوفي، مزين بتطريز هندسي مغربي أمازيغي الطابع بالعاجي على الحواف الأمامية وعند الأكمام، فوق بلوزة عاجية مغلقة بياقة عالية، وسروال واسع بلون عاجي. حزام جلدي أسود بقطع معدنية فضية مزخرفة وميدالية مركزية.\nالإكسسوارات: أقراط فضية طويلة بتصميم هندسي مفرغ، قلادة بسلسلة ذهبية رقيقة بتعليقة خميسة (يد فاطمة) فضية بمركز فيروزي، أساور ذهبية عند المعصمين، حقيبة كتف صغيرة عاجية بنقوش هندسية خضراء وبرتقالية بحزام جلدي بيج وشرّابة بنية، ونظارات شمسية بإطار معدني تحملها Robaty بيدها.\nالوضعية: Robaty واقفة بابتسامة دافئة وواثقة، تحمل النظارات الشمسية بيدها المعدنية اليمنى (يسار الصورة) قرب وجهها، بينما يدها المعدنية اليسرى (يمين الصورة) مسنودة على الحاجز الخشبي، والحقيبة معلقة فكتفها الأيمن (يسار الصورة).',
+
+    stats: { likes: 0 }
+});
