@@ -3732,3 +3732,108 @@ Para esta velada elegí un caftán verde esmeralda con bordados dorados, inspira
 
     stats: { likes: 0 }
 });
+
+RobatyMoments.add({
+    day: 27,
+    slot: 'am',
+    image: 'day27-berkane1-morning.jpg',
+    focus: 'top',
+
+    place: {
+        ar: 'بركان — بساتين الكليمنتين',
+        en: 'Berkane — Clementine Orchards',
+        fr: 'Berkane — Vergers de clémentines',
+        es: 'Berkane — Huertos de clementinas',
+        ru: 'Беркан — мандариновые сады'
+    },
+
+    caption: {
+        ar: `🍊☀️ صباح الخير من بركان… أرض الكليمنتين اللي كتفتح النفس وكتزيّن النهار! اليوم كنت وسط بساتين الحوامض، بين الأشجار المثقلة بالثمار والشمس الدافئة، واخترت إطلالة مستوحاة من الطبيعة بلمسة مغربية. 🌿🇲🇦
+بركان عندها نكهة خاصة… نكهة الأرض والخير والأصالة!
+واش سبق ليكم دقتو كليمنتين بركان؟ 😍`,
+
+        en: `🍊☀️ Good morning from Berkane… land of clementines that lifts the spirit and brightens the day! Today I was among the citrus orchards, with trees heavy with fruit and warm sun, in a nature-inspired look with a Moroccan touch. 🌿🇲🇦
+Berkane has a special flavor… of the land, abundance and authenticity!
+Have you ever tasted Berkane clementines? 😍`,
+
+        fr: `🍊☀️ Bonjour depuis Berkane… terre de clémentines qui égaye la journée ! Aujourd’hui, au milieu des vergers d’agrumes, sous un soleil doux, dans un look inspiré de la nature avec une touche marocaine. 🌿🇲🇦
+Berkane a une saveur particulière… celle de la terre, de l’abondance et de l’authenticité !
+Avez-vous déjà goûté les clémentines de Berkane ? 😍`,
+
+        es: `🍊☀️ Buenos días desde Berkane… tierra de clementinas que alegra el día. Hoy entre huertos de cítricos, con árboles cargados de frutos y sol cálido, en un look inspirado en la naturaleza con un toque marroquí. 🌿🇲🇦
+Berkane tiene un sabor especial… el de la tierra, la abundancia y la autenticidad.
+¿Han probado alguna vez las clementinas de Berkane? 😍`,
+
+        ru: `🍊☀️ Доброе утро из Беркана… края мандаринов, что украшают день! Сегодня я среди цитрусовых садов, под тёплым солнцем, в образе, вдохновлённом природой, с марокканской ноткой. 🌿🇲🇦
+У Беркана особый вкус… вкус земли, изобилия и подлинности!
+Вы когда-нибудь пробовали мандарины из Беркана? 😍`
+    },
+
+    story: {
+        ar: 'كوني بحال الشجرة المثمرة… جذورها ثابتة، وعطاؤها كيكبر مع الوقت، والخير اللي كتزرعي كيرجع ليك! 🍊❤️',
+        en: 'Be like a fruitful tree… with steady roots and giving that grows with time, and the good you plant comes back to you! 🍊❤️',
+        fr: 'Sois comme un arbre fruitier… aux racines solides, dont la générosité grandit avec le temps, et le bien que tu sèmes te revient ! 🍊❤️',
+        es: 'Sé como un árbol frutal… de raíces firmes y generosidad que crece con el tiempo, ¡y el bien que siembras vuelve a ti! 🍊❤️',
+        ru: 'Будь как плодовое дерево… с крепкими корнями и щедростью, которая растёт со временем, а добро, которое ты сеешь, возвращается к тебе! 🍊❤️'
+    },
+
+    challenge: {
+        ar: 'البنات، فصباح بحال هذا وسط البساتين، شنو كتفضلو: عصير برتقال طبيعي منعش، ولا أتاي بالنعناع فالهواء الطلق؟ 😍🍊',
+        en: 'Girls, on a morning like this among the orchards, what do you prefer: a refreshing natural orange juice, or mint tea in the open air? 😍🍊',
+        fr: 'Les filles, un matin comme celui-ci au milieu des vergers, que préférez-vous : un jus d’orange naturel bien frais, ou un thé à la menthe en plein air ? 😍🍊',
+        es: 'Chicas, en una mañana como esta entre los huertos, ¿qué prefieren: un refrescante zumo de naranja natural o un té de menta al aire libre? 😍🍊',
+        ru: 'Девушки, в такое утро среди садов, что вы предпочитаете: освежающий натуральный апельсиновый сок или мятный чай на свежем воздухе? 😍🍊'
+    },
+
+    description: 'المدينة: بركان، شمال شرق المغرب.\nالمكان: Robaty وسط بستان حوامض (برتقال وكليمنتين)، ومدينة بركان معروفة بزراعة الكليمنتين. الصورة مستوحاة من أجواء بساتين بركان.\nالمشهد: بستان أشجار حوامض مثقلة بثمار برتقالية ناضجة وأوراق خضراء لامعة على اليسار وعلى اليمين، وأرض مشمسة بعشب أخضر وتراب أحمر، وسما زرقاء بسحب خفيفة فنهار مشمس. فالخلفية جبال خضراء وبنايات المدينة بسطوح حمراء وبيضاء ومئذنة بلون وردي/ترابي ونخلة. فالركن العلوي الأيمن علامة موقع برتقالية مع اسم المدينة "بركان / BERKANE".\nالمظهر: تحافظ Robaty على وجهها وشعرها الطويل المتموج بلون كستنائي نحاسي مائل للأحمر منسدل على الكتفين، وعيونها العسلية المائلة للأخضر وابتسامتها الدافئة ونمشها الخفيف. عنقها (طوق معدني فضي بتفاصيل ميكانيكية) ويداها معدنيتان فضيتان بمفاصل ميكانيكية ولمسات ذهبية.\nاللباس: إطلالة مستوحاة من الطبيعة بلمسة مغربية: جاكيت قصير مفتوح بلون عاجي، مطرز بنقوش هندسية على شكل معيّنات بالأخضر الداكن والبرتقالي على الصدر وعند الأكمام والحواشي، فوق بلوزة عاجية بياقة عالية، وتنورة/سروال واسع بالأخضر الزيتوني. حزام جلدي برتقالي بقطعة معدنية مزخرفة بحجر أحمر برتقالي.\nالإكسسوارات: أقراط ذهبية متدلية بأحجار زمردية، قلادة بسلسلة ذهبية رقيقة بتعليقة خميسة (يد فاطمة) ذهبية بحجر أخضر، أساور ذهبية عند المعصمين، وسلة من القش المضفور بنقوش هندسية خضراء وبرتقالية مملوءة بالبرتقال والأوراق الخضراء.\nالوضعية: Robaty واقفة بابتسامة دافئة، مايلة راسها شوية، وكتمسك السلة المملوءة بالبرتقال بيديها المعدنيتين قدام الحزام.',
+
+    stats: { likes: 0 }
+});
+
+RobatyMoments.add({
+    day: 27,
+    slot: 'pm',
+    image: 'day27-berkane2-evening.jpg',
+    focus: 'top',
+
+    place: {
+        ar: 'بركان — معلمة البرتقالة',
+        en: 'Berkane — The Orange Landmark',
+        fr: 'Berkane — Le monument de l’Orange',
+        es: 'Berkane — El monumento de la Naranja',
+        ru: 'Беркан — памятник Апельсину'
+    },
+
+    caption: {
+        ar: `🌆🍊 مساء الخير من قلب بركان، عند معلمة البرتقالة… الأضواء كتلمع والبرتقالة كتحكي هوية المدينة!
+هاد المساء لبست قفطان مخملي خمري بتطريز ذهبي وبرتقالي… أناقة مغربية بنكهة بركان. 👑🇲🇦`,
+        en: `🌆🍊 Good evening from the heart of Berkane, at the Orange landmark… the lights glow and the orange tells the city’s identity!
+This evening I wore a burgundy velvet caftan with gold and orange embroidery… Moroccan elegance with a Berkane flavor. 👑🇲🇦`,
+        fr: `🌆🍊 Bonsoir depuis le cœur de Berkane, au monument de l’Orange… les lumières scintillent et l’orange raconte l’identité de la ville !
+Ce soir, j’ai porté un caftan en velours bordeaux brodé d’or et d’orange… une élégance marocaine à la saveur de Berkane. 👑🇲🇦`,
+        es: `🌆🍊 Buenas noches desde el corazón de Berkane, junto al monumento de la Naranja… las luces brillan y la naranja cuenta la identidad de la ciudad.
+Esta noche lucí un caftán de terciopelo burdeos con bordados dorados y naranjas… elegancia marroquí con sabor a Berkane. 👑🇲🇦`,
+        ru: `🌆🍊 Добрый вечер из самого сердца Беркана, у памятника Апельсину… огни сияют, а апельсин рассказывает об облике города!
+Этим вечером я надела бордовый бархатный кафтан с золотой и оранжевой вышивкой — марокканская элегантность со вкусом Беркана. 👑🇲🇦`
+    },
+
+    story: {
+        ar: 'ماشي كلشي كيتقاس بالسرعة… مرات الجمال فالتمهل وفالتفاصيل الصغيرة! 🌆🧡',
+        en: 'Not everything is measured by speed… sometimes beauty lies in slowing down and in the small details! 🌆🧡',
+        fr: 'Tout ne se mesure pas à la vitesse… parfois la beauté est dans la lenteur et les petits détails ! 🌆🧡',
+        es: 'No todo se mide por la velocidad… a veces la belleza está en ir despacio y en los pequeños detalles. 🌆🧡',
+        ru: 'Не всё измеряется скоростью… порой красота — в неспешности и мелких деталях! 🌆🧡'
+    },
+
+    challenge: {
+        ar: 'البنات، لأمسية بحال هادي كتفضلو القفطان الخمري ولا الأخضر الزمردي؟ 😍❤️💚',
+        en: 'Girls, for an evening like this, do you prefer the burgundy caftan or the emerald green one? 😍❤️💚',
+        fr: 'Les filles, pour une soirée comme celle-ci, vous préférez le caftan bordeaux ou le vert émeraude ? 😍❤️💚',
+        es: 'Chicas, para una velada como esta, ¿prefieren el caftán burdeos o el verde esmeralda? 😍❤️💚',
+        ru: 'Девушки, для такого вечера вы выбираете бордовый кафтан или изумрудно-зелёный? 😍❤️💚'
+    },
+
+    description: 'المدينة: بركان، شمال شرق المغرب.\nالمكان: ساحة عامة بوسط بركان وقت الغروب، فيها معلمة (نصب) كبيرة على شكل برتقالة (رمز المدينة المعروفة بزراعة الكليمنتين) فوق قاعدة مزينة بالزليج المغربي وحولها أزهار ملونة مضاءة. الصورة مستوحاة من أجواء ساحات بركان.\nالمشهد: أرضية الساحة مبلطة ولامعة كتعكس الأضواء الذهبية، ومصابيح شارع كلاسيكية مضيئة بالأصفر الدافئ، ونخيل طويل، ومقاعد وأحواض نباتات، وناس كيتمشاو فالخلفية، ومباني بلون وردي/ترابي. السما وقت الغروب بتدرجات البنفسجي والوردي. فالركن العلوي الأيمن علامة موقع برتقالية مع اسم المدينة "بركان / BERKANE".\nالمظهر: تحافظ Robaty على وجهها وشعرها الطويل المتموج بلون كستنائي نحاسي مائل للأحمر منسدل على الكتفين، وعيونها العسلية المائلة للأخضر وابتسامتها الدافئة ونمشها الخفيف. عنقها (طوق معدني فضي بتفاصيل ميكانيكية) ويداها معدنيتان فضيتان بمفاصل ميكانيكية ولمسات ذهبية.\nاللباس: ترتدي Robaty قفطان/عباءة مخملية مفتوحة بلون خمري (أحمر بورغوني)، بأكمام واسعة، مطرزة بالذهبي والبرتقالي بنقوش زهرية ونباتية على الحواف الأمامية وعند الأكمام وفي الأسفل، فوق لباس داخلي عاجي بياقة عالية. حزام عريض مطرز بالذهبي بميدالية مركزية بحجر برتقالي.\nالإكسسوارات: أقراط ذهبية متدلية بأحجار برتقالية، قلادة بسلسلة ذهبية رقيقة بتعليقة خميسة (يد فاطمة) ذهبية بحجر برتقالي، وأساور ذهبية عند المعصمين.\nالوضعية: Robaty واقفة بابتسامة دافئة، مايلة راسها شوية، ويداها المعدنيتان مضمومتان قدام الحزام.',
+
+    stats: { likes: 0 }
+});
