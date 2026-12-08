@@ -58,6 +58,7 @@
   }
 
   var bannerByImg = {};   // طبقة واحدة لكل صورة
+  var bannerOrder = [];   // ترتيب التحميل = ترتيب الظهور
 
   var els = slides.map(function (s, i) {
     var item = document.createElement("span");
@@ -85,16 +86,50 @@
       if (!bannerByImg[s.img]) {
         var b = document.createElement("span");
         b.className = "banner" + (s.dark ? " dark" : "");
-        b.style.backgroundImage = 'url("' + s.img + '")';
-        btn.insertBefore(b, viewport);
-        new Image().src = s.img;   // تحميل مسبق باش ما تبانش متأخرة
+        btn.insertBefore(b, viewport);       // الصورة كتتحمل من بعد (loadBanners)، الطبقة فارغة دابا
         bannerByImg[s.img] = b;
+        bannerOrder.push(s.img);
       }
       s.bannerEl = bannerByImg[s.img];
     }
     viewport.appendChild(item);
     return item;
   });
+
+  // تحميل صور الخلفيات: بعد ما تظهر صورة أول منشور، وصورة وحدة كل مرة،
+  // باش ما تنافسش صور المنشورات على الشبكة. حتى تتحمل الصورة كيبقى الزر بخلفيته السوداء/الذهبية الأصلية.
+  function loadBanners() {
+    var i = 0;
+    (function next() {
+      if (i >= bannerOrder.length) return;
+      var src = bannerOrder[i++], im = new Image();
+      im.onload = function () {
+        bannerByImg[src].style.backgroundImage = 'url("' + src + '")';
+        setTimeout(next, 200);
+      };
+      im.onerror = function () { setTimeout(next, 200); };
+      im.src = src;
+    })();
+  }
+
+  var bannersStarted = false;
+  function startBanners() {
+    if (bannersStarted) return;
+    bannersStarted = true;
+    setTimeout(loadBanners, 300);
+  }
+  function armBanners() {
+    var first = document.querySelector(".post-main-img");
+    if (first && !first.complete) {
+      first.addEventListener("load", startBanners);
+      first.addEventListener("error", startBanners);
+    } else {
+      startBanners();
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", armBanners);
+  else armBanners();
+  setTimeout(startBanners, 6000);   // احتياط: ما نتعطلوش أكثر من 6 ثواني
 
   // تصغير الخط تلقائيا إذا كانت الجملة أعرض من المساحة (بدل القطع بنقط)
   function fit() {
