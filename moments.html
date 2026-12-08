@@ -42,7 +42,7 @@
 
     <title>Robaty - Moments</title>
 
-    <link rel="stylesheet" href="moments.css?v=reel4">
+    <link rel="stylesheet" href="moments.css?v=reel5">
     <link rel="stylesheet" href="contest-btn.css">
     <link rel="stylesheet" href="comments-ig.css?v=3">
 
@@ -474,6 +474,7 @@
                     '</a>' +
                     '<div class="caption-contest-meter">' +
                         '<span class="cm-rank"></span>' +
+                        '<span class="cm-pts"></span>' +
                         '<span class="cm-bar"><i></i></span>' +
                         '<span class="cm-name"></span>' +
                     '</div>' +
@@ -533,6 +534,7 @@
             var fill = sheet.querySelector('.cm-bar i');
             var rankEl = sheet.querySelector('.cm-rank');
             var nameEl = sheet.querySelector('.cm-name');
+            var ptsEl = sheet.querySelector('.cm-pts');
             var pts = readContestPoints();
 
             var n = 0;
@@ -548,6 +550,9 @@
 
             // الرتبة الحالية = آخر محطة وصلت إليها (فارغة قبل أول محطة)
             rankEl.textContent = n > 0 ? CONTEST_EMOJI[n - 1] + ' ' + momentsTr('cc_ms' + n, '') : '';
+            // عدد النقاط الحالية نحو المحطة التالية (مثل: 🌸 1,500 / 2,000)
+            ptsEl.textContent = CONTEST_EMOJI[done ? CONTEST_MS.length - 1 : n] + ' ' +
+                (done ? next.toLocaleString('en-US') : pts.toLocaleString('en-US') + ' / ' + next.toLocaleString('en-US'));
             nameEl.textContent = readUserName();
         }
 

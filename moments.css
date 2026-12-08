@@ -2213,12 +2213,25 @@ body {
 }
 
 
-/* تحت النص فورقة المزيد: زر المحادثة (شمال، كما كان) + زر التحدي (يمين، بنفس الشكل) + مأشر النقاط تحتهما */
+/* تحت النص فورقة المزيد: زر المحادثة (شمال) + زر التحدي (يمين) + مأشر النقاط تحتهما */
 .caption-sheet-foot {
+    /* خلفية صغيرة جدا (SVG مدمج، ~400 بايت، بدون طلب شبكة): أسود + نجمة ذهبية خفيفة */
+    --zel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg fill='none' stroke='%23e5b35c' stroke-opacity='.3' stroke-width='.8'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E");
+
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     row-gap: 10px;
+}
+
+.caption-chat-btn,
+.caption-contest-btn {
+    background: #0a0804 var(--zel) 0 0 / 24px 24px;
+}
+
+.caption-chat-btn:active,
+.caption-contest-btn:active {
+    background: #1d160a var(--zel) 0 0 / 24px 24px;
 }
 
 .caption-contest-btn {
@@ -2228,20 +2241,15 @@ body {
     padding: 5px 11px;
     border: 1.5px solid var(--gold);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
     color: #fff;
     font-size: 12.5px;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
     unicode-bidi: plaintext;
-    box-shadow: 0 0 10px rgba(229, 179, 92, 0.45), 0 0 22px rgba(229, 179, 92, 0.18);
-    animation: chatGlow 4.5s ease-in-out infinite;
+    /* توهج ثابت (بلا تنفس) */
+    box-shadow: 0 0 11px rgba(229, 179, 92, 0.5), 0 0 24px rgba(229, 179, 92, 0.2);
     -webkit-tap-highlight-color: transparent;
-}
-
-.caption-contest-btn:active {
-    background: rgba(255, 255, 255, 0.14);
 }
 
 .caption-contest-btn.beat {
@@ -2249,21 +2257,21 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .caption-contest-btn,
     .caption-contest-btn.beat { animation: none; }
 }
 
-/* مأشر النقاط: [الرتبة] [شريط ذهبي] [اسم المستخدمة] */
+/* مأشر النقاط: [الرتبة] [النقاط] [شريط ذهبي] [اسم المستخدمة] */
 .caption-contest-meter {
     flex: 0 0 100%;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     direction: ltr;
 }
 
 .cm-bar {
     flex: 1;
+    min-width: 36px;
     height: 6px;
     border-radius: 6px;
     background: rgba(255, 255, 255, 0.14);
@@ -2279,9 +2287,9 @@ body {
 }
 
 .cm-rank,
+.cm-pts,
 .cm-name {
     flex: none;
-    max-width: 36%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2290,8 +2298,13 @@ body {
     font-weight: 600;
 }
 
+.cm-rank,
+.cm-name { max-width: 30%; }
+
 .cm-rank { color: #f4d068; }
+.cm-pts  { color: #fff; font-size: 11.5px; }
 .cm-name { color: #fff; }
 
 .cm-rank:empty,
+.cm-pts:empty,
 .cm-name:empty { display: none; }
