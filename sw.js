@@ -9,7 +9,7 @@
 // وإلا ما كاينش إنترنت: كتبان صفحة بسيطة وأنيقة (بدل صفحة مكسورة بلا ألوان).
 // ملاحظة: بدل رقم CACHE_NAME غير ملي تبدل لائحة صور الوضعيات.
 
-const CACHE_NAME = 'robaty-cache-v19'; // الرقم الجديد كيمسح الكاش القديم (v18) أوتوماتيكيا
+const CACHE_NAME = 'robaty-cache-v20'; // الرقم الجديد كيمسح الكاش القديم (v19) أوتوماتيكيا
 
 // صور الوضعيات (16 حالة، صورة لكل حالة): عدد ثابت، ما كيكبرش مع الوقت
 const AVATAR_STATES = [
@@ -18,6 +18,26 @@ const AVATAR_STATES = [
   'confidence', 'hope', 'empathy', 'touched', 'serious', 'firm'
 ];
 const AVATAR_STATE_FILES = AVATAR_STATES.map(function (s) { return './' + s + '.png'; });
+// خلفيات زر التحدي فـ Moments + صورة الأفاتار الصغيرة: 6 ملفات ثابتة (~100 كيلوبايت)،
+// كتتحمل مرة وحدة فـ أول زيارة وكتبقى فـ الهاتف (من الكاش أولا + تحديث فالخلفية)
+const MOMENTS_BG = ['heritage-dark', 'heritage-pottery', 'heritage-brass', 'heritage-ornaments', 'heritage-carpet', 'robaty-thumb'];
+const MOMENTS_BG_FILES = MOMENTS_BG.map(function (n) { return './' + n + '.webp'; });
+const MOMENTS_BG_RE = new RegExp('/(' + MOMENTS_BG.join('|') + ')\\.webp$');
+
+// صور المنشورات (day01-xxx.jpg ...): كاش مستقل (ما كيتمسحش ملي كنبدلو CACHE_NAME). ملي تتحمل مرة وحدة كتبقى فالهاتف.
+// قاعدة مهمة: كل صورة جديدة خاصها اسم جديد (ما نعاودوش نستعملو اسم صورة قديمة)، حيث الكاش كيعطي الأولوية للمخزون.
+const POSTS_CACHE = 'robaty-posts-v1';
+const POST_IMG_RE = /\/day\d+-[^/]+\.(jpg|jpeg|png|webp)$/i;
+const POSTS_MAX = 160;   // آخر 160 صورة كتبقى فالهاتف، الأقدم كيتمسح (وكيتعاود تحميلو ملي توصل ليه المستخدمة)
+
+function trimPostsCache(cache) {
+  return cache.keys().then(function (keys) {
+    var extra = keys.length - POSTS_MAX;
+    if (extra <= 0) return;
+    return Promise.all(keys.slice(0, extra).map(function (k) { return cache.delete(k); }));
+  });
+}
+
 // صفحة "ما كاينش إنترنت" (مدمجة هنا، ما كتحتاج حتى ملف)
 // اللغة: كتتقرا من اللغة المحفوظة فالتطبيق (robaty_lang) وإلا من لغة الهاتف، بحال التطبيق بالضبط.
 // النص العربي هو الافتراضي (إلا ما خدمش الـ JS).
@@ -84,7 +104,7 @@ self.addEventListener('install', function (event) {
     caches.open(CACHE_NAME).then(function (cache) {
       // كل صورة بوحدها: إلا غابت وحدة ما تبطلش الباقي
       return Promise.all(
-        AVATAR_STATE_FILES.map(function (url) {
+        AVATAR_STATE_FILES.concat(MOMENTS_BG_FILES).map(function (url) {
           return cache.add(url).catch(function () {});
         })
       );
@@ -99,7 +119,7 @@ self.addEventListener('activate', function (event) {
       // كنمسحو أي كاش قديم (بحال robaty-cache-v18 اللي كان فيه ملفات الموقع كاملة)
       return Promise.all(
         keys
-          .filter(function (key) { return key !== CACHE_NAME; })
+          .filter(function (key) { return key !== CACHE_NAME && key !== POSTS_CACHE; })
           .map(function (key) { return caches.delete(key); })
       );
     })
@@ -116,8 +136,8 @@ self.addEventListener('fetch', function (event) {
   // الطلبات الخارجية (Firebase, Google Fonts, CDN...): المتصفح كيتكلف بيها بوحدو
   if (url.origin !== self.location.origin) return;
 
-  // صور الوضعيات: من الكاش أولا (فوري) + تحديث فالخلفية للمرة الجاية
-  if (AVATAR_STATE_RE.test(url.pathname)) {
+  // صور الوضعيات + خلفيات Moments: من الكاش أولا (فوري) + تحديث فالخلفية للمرة الجاية
+  if (AVATAR_STATE_RE.test(url.pathname) || MOMENTS_BG_RE.test(url.pathname)) {
     event.respondWith(
       caches.open(CACHE_NAME).then(function (cache) {
         return cache.match(event.request).then(function (cached) {
@@ -126,6 +146,24 @@ self.addEventListener('fetch', function (event) {
             return res;
           }).catch(function () { return cached; });
           return cached || refresh;
+        });
+      })
+    );
+    return;
+  }
+
+  // صور المنشورات: من الهاتف أولا (فوري)، وإلا من السيرفر مع تخزينها للمرة الجاية
+  if (POST_IMG_RE.test(url.pathname)) {
+    event.respondWith(
+      caches.open(POSTS_CACHE).then(function (cache) {
+        return cache.match(event.request).then(function (cached) {
+          if (cached) return cached;
+          return fetch(event.request).then(function (res) {
+            if (res && res.status === 200) {
+              cache.put(event.request, res.clone()).then(function () { return trimPostsCache(cache); }).catch(function () {});
+            }
+            return res;
+          });
         });
       })
     );

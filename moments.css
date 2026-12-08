@@ -2215,24 +2215,23 @@ body {
 
 /* تحت النص فورقة المزيد: زر المحادثة (شمال) + زر التحدي (يمين) + مأشر النقاط تحتهما */
 .caption-sheet-foot {
-    /* نفس خلفية أزرار شاشة التحدي (contest-btn.css): نمط ذهبي خفيف مدمج (SVG) فوق تدرج أسود/ذهبي */
-    --zel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='.15' stroke-width='1'%3E%3Crect x='6' y='6' width='14' height='14'/%3E%3Crect x='6' y='6' width='14' height='14' transform='rotate(45 13 13)'/%3E%3Ccircle cx='13' cy='13' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
-
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     row-gap: 10px;
 }
 
+/* نفس خلفية أزرار الاختيارات فشاشة التحدي (concours.css): heritage-dark.webp فوق #0d0a06 */
 .caption-chat-btn,
 .caption-contest-btn {
     border-color: #d4af37;
-    background: var(--zel) center, radial-gradient(circle at center, #241b0d 0%, #0d0a06 100%);
+    background: url("heritage-dark.webp") center/cover no-repeat #0d0a06;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
 .caption-chat-btn:active,
 .caption-contest-btn:active {
-    background: var(--zel) center, radial-gradient(circle at center, #33260f 0%, #15100a 100%);
+    background: linear-gradient(rgba(229, 179, 92, 0.38), rgba(229, 179, 92, 0.38)), url("heritage-dark.webp") center/cover no-repeat #0d0a06;
 }
 
 /* سطر فارغ بين آخر جملة فالنص والأزرار */
@@ -2332,3 +2331,18 @@ body {
 .cm-name:empty,
 .cm-pts:empty,
 .cm-goal:empty { display: none; }
+
+
+/* صور المنشورات كتتحمل بالترتيب: حتى تجي الصورة كتبان الخلفية الذهبية، وملي توصل كتظهر بسلاسة */
+.post-image-container {
+    background: #0d0a06 url("heritage-dark.webp") center / 320px auto repeat;
+}
+
+.post-main-img.is-pending {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.post-main-img.is-pending.is-loaded {
+    opacity: 1;
+}

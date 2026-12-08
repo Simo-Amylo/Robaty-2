@@ -96,7 +96,7 @@
     return item;
   });
 
-  // تحميل صور الخلفيات: بعد ما تظهر صورة أول منشور، وصورة وحدة كل مرة،
+  // تحميل صور الخلفيات: بعد ما تتحمل صور المنشورات، وصورة وحدة كل مرة،
   // باش ما تنافسش صور المنشورات على الشبكة. حتى تتحمل الصورة كيبقى الزر بخلفيته السوداء/الذهبية الأصلية.
   function loadBanners() {
     var i = 0;
@@ -118,18 +118,10 @@
     bannersStarted = true;
     setTimeout(loadBanners, 300);
   }
-  function armBanners() {
-    var first = document.querySelector(".post-main-img");
-    if (first && !first.complete) {
-      first.addEventListener("load", startBanners);
-      first.addEventListener("error", startBanners);
-    } else {
-      startBanners();
-    }
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", armBanners);
-  else armBanners();
-  setTimeout(startBanners, 6000);   // احتياط: ما نتعطلوش أكثر من 6 ثواني
+  // نبداو بعد ما تكمل صور المنشورات (حدث load) باش الخلفيات ما تزاحمهاش؛ احتياط: 15 ثانية
+  if (document.readyState === "complete") startBanners();
+  else window.addEventListener("load", startBanners);
+  setTimeout(startBanners, 15000);
 
   // تصغير الخط تلقائيا إذا كانت الجملة أعرض من المساحة (بدل القطع بنقط)
   function fit() {

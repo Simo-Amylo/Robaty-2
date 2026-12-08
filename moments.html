@@ -42,7 +42,7 @@
 
     <title>Robaty - Moments</title>
 
-    <link rel="stylesheet" href="moments.css?v=reel7">
+    <link rel="stylesheet" href="moments.css?v=reel9">
     <link rel="stylesheet" href="contest-btn.css">
     <link rel="stylesheet" href="comments-ig.css?v=3">
 
@@ -265,7 +265,7 @@
 <script src="moments-button-glow.js"></script>
 <script src="moments-music.js?v=4"></script>
 <script src="contest-btn.js"></script>
-<script src="contest-slider.js?v=2"></script>
+<script src="contest-slider.js?v=3"></script>
 <script>
     // رسم المنشورات من moments-data.js (الأحدث أولا) — خاصو يتنفذ قبل story.js و comments.js
     (function () {
@@ -288,7 +288,14 @@
                 .replace(/"/g, '&quot;');
         }
 
-        function postHTML(p) {
+        var EAGER_IMAGES = 4;   // عدد الصور اللي كتبان فورا
+
+        function postHTML(p, idx) {
+            // أول EAGER_IMAGES صور كتتحمل فورا؛ الباقي كيتحمل بالترتيب بنظرة للأمام (شوف loadImagesInOrder)
+            var eager = idx < EAGER_IMAGES;
+            var imgAttrs = eager
+                ? ' src="' + esc(p.image) + '"' + (idx === 0 ? ' fetchpriority="high"' : '')
+                : ' data-src="' + esc(p.image) + '" data-idx="' + idx + '"';
             var place = esc(RM.t(p.place, lang));
             var caption = esc(RM.t(p.caption, lang).trim()).replace(/\n/g, '<br>');
             var st = p.stats || {};
@@ -313,7 +320,7 @@
                 '</header>' +
 
                 '<div class="post-image-container">' +
-                    '<img src="' + esc(p.image) + '" alt="' + place + '" class="post-main-img">' +
+                    '<img' + imgAttrs + ' alt="' + place + '" class="post-main-img' + (eager ? '' : ' is-pending') + '" decoding="async">' +
                     '<button class="moments-music-btn" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>' +
                 '</div>' +
 
@@ -352,6 +359,100 @@
         fitPosts();
         window.addEventListener('resize', fitPosts);
         if (window.ResizeObserver) new ResizeObserver(fitPosts).observe(feed);
+
+        // ---- تحميل الصور بالترتيب مع نظرة للأمام ----
+        // بدل ما تتحمل كاع الصور دفعة وحدة (كل صورة ~600KB)، كنحملو الأقرب للمنشور الحالي أولا:
+        // العدد LOOKAHEAD ديال المنشورات اللي قدام، مع صورتين فالمرة. حتى تجي الصورة كيبان الخلفية الذهبية.
+        // وملي كيكمل كل شي كنسخنو بهدوء صورتين من المنشورات الجاية (باقي ما نشراتش) فالكاش ديال الهاتف.
+        var LOOKAHEAD = 10;
+        var MAX_PARALLEL = 2;
+        var pendingImgs = [].slice.call(feed.querySelectorAll('img.post-main-img[data-src]'));
+        var inFlight = 0;
+        var upcomingStarted = false;
+
+        function currentIndex() {
+            var h = feed.clientHeight || 1;
+            return Math.max(0, Math.round(feed.scrollTop / h));
+        }
+
+        function imgDistance(img, cur) {
+            var d = Number(img.getAttribute('data-idx')) - cur;
+            return d >= 0 ? d : (-d) + 0.5;   // القدام أولا، من بعد اللي ورا
+        }
+
+        function startImageLoad(img) {
+            inFlight++;
+            var done = function () {
+                inFlight--;
+                img.classList.add('is-loaded');
+                pumpImages();
+            };
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+            img.src = img.getAttribute('data-src');
+            img.removeAttribute('data-src');
+        }
+
+        function prefetchUpcoming() {
+            if (upcomingStarted) return;
+            upcomingStarted = true;
+
+            var conn = navigator.connection || {};
+            if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+
+            var run = function () {
+                var lastDay = 0;
+                list.forEach(function (p) { if (p.day > lastDay) lastDay = p.day; });
+
+                var urls = [];
+                for (var d = lastDay; d <= lastDay + 2; d++) {
+                    ['am', 'pm'].forEach(function (s) {
+                        var up = RM.getPost('day' + (d < 10 ? '0' : '') + d + '-' + s);
+                        if (up && up.image && list.indexOf(up) === -1) urls.push(up.image);
+                    });
+                }
+                urls.slice(0, 2).forEach(function (u) { fetch(u).catch(function () {}); });
+            };
+
+            if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 8000 });
+            else setTimeout(run, 3000);
+        }
+
+        function pumpImages() {
+            var cur = currentIndex();
+
+            var cand = pendingImgs.filter(function (im) {
+                if (!im.hasAttribute('data-src')) return false;
+                var d = Number(im.getAttribute('data-idx')) - cur;
+                return d >= -1 && d <= LOOKAHEAD;
+            }).sort(function (a, b) { return imgDistance(a, cur) - imgDistance(b, cur); });
+
+            // الصورة اللي كتشوفها المستخدمة دابا كتتحمل دايما، حتى لو الطابور عامر
+            while (cand.length && (inFlight < MAX_PARALLEL || imgDistance(cand[0], cur) === 0)) {
+                startImageLoad(cand.shift());
+            }
+
+            if (!inFlight && !cand.length) prefetchUpcoming();
+        }
+
+        var pumpScheduled = false;
+        feed.addEventListener('scroll', function () {
+            if (pumpScheduled) return;
+            pumpScheduled = true;
+            requestAnimationFrame(function () { pumpScheduled = false; pumpImages(); });
+        }, { passive: true });
+
+        // نبداو بعد أول صورة (أو 2 ثواني كحد أقصى) باش ما نزاحموهاش
+        (function () {
+            var first = feed.querySelector('img.post-main-img');
+            if (first && !first.complete) {
+                first.addEventListener('load', pumpImages, { once: true });
+                first.addEventListener('error', pumpImages, { once: true });
+                setTimeout(pumpImages, 2000);
+            } else {
+                pumpImages();
+            }
+        })();
 
         // فتح منشور معين من رابط (مثلا من شبكة البروفايل): moments.html#post-day01-am
         if (location.hash) {
