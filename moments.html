@@ -42,7 +42,7 @@
 
     <title>Robaty - Moments</title>
 
-    <link rel="stylesheet" href="moments.css?v=reel3">
+    <link rel="stylesheet" href="moments.css?v=reel4">
     <link rel="stylesheet" href="contest-btn.css">
     <link rel="stylesheet" href="comments-ig.css?v=3">
 
@@ -465,17 +465,18 @@
                 '</div>' +
                 '<div class="caption-sheet-body"></div>' +
                 '<div class="caption-sheet-foot">' +
-                    '<a href="concours.html" class="caption-contest-btn">' +
-                        '<span class="caption-contest-label"></span>' +
-                        '<span class="caption-contest-prog">' +
-                            '<span class="caption-contest-bar"><i></i></span>' +
-                            '<span class="caption-contest-pts"></span>' +
-                        '</span>' +
-                    '</a>' +
                     '<a href="index.html" class="caption-chat-btn">' +
                         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' +
                         '<span class="caption-chat-label"></span>' +
                     '</a>' +
+                    '<a href="concours.html" class="caption-contest-btn">' +
+                        '<span class="caption-contest-label"></span>' +
+                    '</a>' +
+                    '<div class="caption-contest-meter">' +
+                        '<span class="cm-rank"></span>' +
+                        '<span class="cm-bar"><i></i></span>' +
+                        '<span class="cm-name"></span>' +
+                    '</div>' +
                 '</div>' +
             '</div>';
         appEl.appendChild(sheet);
@@ -501,7 +502,7 @@
             chatLabel.textContent = window.RobatyI18n ? window.RobatyI18n.t('chat_with_me_btn') : 'تحدّثي معي';
         }
 
-        // زر التحدي: النص + تقدّم النقاط نحو المحطة التالية (نفس محطات concours.js)
+        // زر التحدي + مأشر النقاط تحت الزرين: [الرتبة الحالية] [شريط ذهبي] [اسم المستخدمة]
         var contestBtn = sheet.querySelector('.caption-contest-btn');
         var CONTEST_MS = [1000, 2000, 10000, 30000, 100000];
         var CONTEST_EMOJI = ['\uD83C\uDF31', '\uD83C\uDF38', '\uD83C\uDF1F', '\uD83D\uDC8E', '\uD83D\uDC51'];
@@ -515,26 +516,39 @@
             }
         }
 
+        function readUserName() {
+            try {
+                var v = localStorage.getItem('robaty_user_name');
+                if (v && v.trim()) return v.trim();
+                var f = JSON.parse(localStorage.getItem('robaty_profile_facts') || '{}') || {};
+                if (typeof f.name === 'string' && f.name.trim()) return f.name.trim().slice(0, 20);
+            } catch (e) {}
+            return '';
+        }
+
         function paintContest() {
             if (!contestBtn) return;
 
             var label = contestBtn.querySelector('.caption-contest-label');
-            var fill = contestBtn.querySelector('.caption-contest-bar i');
-            var ptsEl = contestBtn.querySelector('.caption-contest-pts');
+            var fill = sheet.querySelector('.cm-bar i');
+            var rankEl = sheet.querySelector('.cm-rank');
+            var nameEl = sheet.querySelector('.cm-name');
             var pts = readContestPoints();
 
             var n = 0;
             while (n < CONTEST_MS.length && pts >= CONTEST_MS[n]) n++;
 
             var done = n >= CONTEST_MS.length;
-            var next = done ? CONTEST_MS[CONTEST_MS.length - 1] : CONTEST_MS[n];
             var prev = n > 0 ? CONTEST_MS[n - 1] : 0;
+            var next = done ? CONTEST_MS[CONTEST_MS.length - 1] : CONTEST_MS[n];
             var pct = done ? 100 : Math.max(0, Math.min(100, (pts - prev) / (next - prev) * 100));
 
-            label.textContent = momentsTr('contest_invite_btn', '\u062C\u0627\u0647\u0632\u0629 \u0644\u0644\u062A\u062D\u062F\u064A\u061F \uD83C\uDFC6');
+            label.textContent = momentsTr('contest_invite_btn', '\u0647\u0644 \u0623\u0646\u062A\u0650 \u062C\u0627\u0647\u0632\u0629 \u0644\u0644\u062A\u062D\u062F\u064A\u061F \uD83C\uDFC6');
             fill.style.width = pct + '%';
-            ptsEl.textContent = CONTEST_EMOJI[done ? CONTEST_MS.length - 1 : n] + ' ' +
-                (done ? next.toLocaleString('en-US') : pts.toLocaleString('en-US') + ' / ' + next.toLocaleString('en-US'));
+
+            // الرتبة الحالية = آخر محطة وصلت إليها (فارغة قبل أول محطة)
+            rankEl.textContent = n > 0 ? CONTEST_EMOJI[n - 1] + ' ' + momentsTr('cc_ms' + n, '') : '';
+            nameEl.textContent = readUserName();
         }
 
         paintContest();

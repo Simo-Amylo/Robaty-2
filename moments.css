@@ -2213,86 +2213,85 @@ body {
 }
 
 
-/* تحت النص فورقة المزيد: زر التحدي (الأبرز + تقدّم النقاط) بجانب زر المحادثة */
+/* تحت النص فورقة المزيد: زر المحادثة (شمال، كما كان) + زر التحدي (يمين، بنفس الشكل) + مأشر النقاط تحتهما */
 .caption-sheet-foot {
-    direction: inherit;
-    align-items: stretch;
-    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 10px;
 }
 
 .caption-contest-btn {
-    flex: 1.6 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 5px;
-    padding: 7px 12px 8px;
-    border: 1.5px solid #e5b35c;
-    border-radius: 16px;
-    background: #f4d068;
-    color: #2a1d08;
+    padding: 5px 11px;
+    border: 1.5px solid var(--gold);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
+    unicode-bidi: plaintext;
+    box-shadow: 0 0 10px rgba(229, 179, 92, 0.45), 0 0 22px rgba(229, 179, 92, 0.18);
+    animation: chatGlow 4.5s ease-in-out infinite;
     -webkit-tap-highlight-color: transparent;
 }
 
 .caption-contest-btn:active {
-    background: #ecc656;
-}
-
-.caption-contest-label {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    unicode-bidi: plaintext;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.caption-contest-prog {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    direction: ltr;
-}
-
-.caption-contest-bar {
-    flex: 1;
-    height: 5px;
-    border-radius: 5px;
-    background: rgba(42, 29, 8, 0.22);
-    overflow: hidden;
-}
-
-.caption-contest-bar i {
-    display: block;
-    height: 100%;
-    width: 0;
-    border-radius: 5px;
-    background: #2a1d08;
-}
-
-.caption-contest-pts {
-    flex: none;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.14);
 }
 
 .caption-contest-btn.beat {
     animation: chatBeat 0.38s ease-out;
 }
 
-.caption-chat-btn {
-    flex: 1 1 0;
-    min-width: 0;
-    justify-content: center;
-    white-space: nowrap;
-}
-
 @media (prefers-reduced-motion: reduce) {
+    .caption-contest-btn,
     .caption-contest-btn.beat { animation: none; }
 }
+
+/* مأشر النقاط: [الرتبة] [شريط ذهبي] [اسم المستخدمة] */
+.caption-contest-meter {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    direction: ltr;
+}
+
+.cm-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.cm-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 6px;
+    background: #f4d068;
+}
+
+.cm-rank,
+.cm-name {
+    flex: none;
+    max-width: 36%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    unicode-bidi: plaintext;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cm-rank { color: #f4d068; }
+.cm-name { color: #fff; }
+
+.cm-rank:empty,
+.cm-name:empty { display: none; }
