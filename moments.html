@@ -42,7 +42,7 @@
 
     <title>Robaty - Moments</title>
 
-    <link rel="stylesheet" href="moments.css?v=reel6">
+    <link rel="stylesheet" href="moments.css?v=reel7">
     <link rel="stylesheet" href="contest-btn.css">
     <link rel="stylesheet" href="comments-ig.css?v=3">
 
@@ -473,10 +473,14 @@
                         '<span class="caption-contest-label"></span>' +
                     '</a>' +
                     '<div class="caption-contest-meter">' +
-                        '<span class="cm-rank"></span>' +
+                        '<span class="cm-id">' +
+                            '<span class="cm-rank"></span>' +
+                            '<span class="cm-sep"></span>' +
+                            '<span class="cm-name"></span>' +
+                        '</span>' +
                         '<span class="cm-pts"></span>' +
                         '<span class="cm-bar"><i></i></span>' +
-                        '<span class="cm-name"></span>' +
+                        '<span class="cm-goal"></span>' +
                     '</div>' +
                 '</div>' +
             '</div>';
@@ -534,7 +538,9 @@
             var fill = sheet.querySelector('.cm-bar i');
             var rankEl = sheet.querySelector('.cm-rank');
             var nameEl = sheet.querySelector('.cm-name');
+            var sepEl = sheet.querySelector('.cm-sep');
             var ptsEl = sheet.querySelector('.cm-pts');
+            var goalEl = sheet.querySelector('.cm-goal');
             var pts = readContestPoints();
 
             var n = 0;
@@ -550,10 +556,12 @@
 
             // الرتبة الحالية = آخر محطة وصلت إليها (فارغة قبل أول محطة)
             rankEl.textContent = n > 0 ? CONTEST_EMOJI[n - 1] + ' ' + momentsTr('cc_ms' + n, '') : '';
-            // عدد النقاط الحالية نحو المحطة التالية (مثل: 🌸 1,500 / 2,000)
-            ptsEl.textContent = CONTEST_EMOJI[done ? CONTEST_MS.length - 1 : n] + ' ' +
-                (done ? next.toLocaleString('en-US') : pts.toLocaleString('en-US') + ' / ' + next.toLocaleString('en-US'));
-            nameEl.textContent = readUserName();
+            // [الرتبة / الاسم] [🌸 النقاط الحالية] [شريط] [هدف المحطة 👑]
+            var userName = readUserName();
+            nameEl.textContent = userName;
+            sepEl.textContent = (n > 0 && userName) ? '/' : '';
+            ptsEl.textContent = CONTEST_EMOJI[done ? CONTEST_MS.length - 1 : n] + ' ' + pts.toLocaleString('en-US');
+            goalEl.textContent = next.toLocaleString('en-US') + ' \uD83D\uDC51';
         }
 
         paintContest();

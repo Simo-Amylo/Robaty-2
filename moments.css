@@ -2292,10 +2292,20 @@ body {
     background: #f4d068;
 }
 
+.cm-id {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 55%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
 .cm-rank,
+.cm-sep,
+.cm-name,
 .cm-pts,
-.cm-name {
-    flex: none;
+.cm-goal {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2305,12 +2315,20 @@ body {
 }
 
 .cm-rank,
-.cm-name { max-width: 30%; }
+.cm-sep,
+.cm-pts,
+.cm-goal { flex: none; }
+
+.cm-name { flex: 0 1 auto; min-width: 0; }
 
 .cm-rank { color: #f4d068; }
-.cm-pts  { color: #fff; font-size: 11.5px; }
+.cm-sep  { color: rgba(255, 255, 255, 0.55); }
 .cm-name { color: #fff; }
+.cm-pts  { color: #fff; font-size: 11.5px; }
+.cm-goal { color: #f4d068; font-size: 11.5px; }
 
 .cm-rank:empty,
+.cm-sep:empty,
+.cm-name:empty,
 .cm-pts:empty,
-.cm-name:empty { display: none; }
+.cm-goal:empty { display: none; }
