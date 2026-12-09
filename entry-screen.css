@@ -1,0 +1,178 @@
+/* ==========================================================================
+   ROBATY — شاشة الدخول المدمجة (السبلاش + اختيار اللغة)
+   كتخدم غير فأول زيارة (html.entry-first). المستخدمة اللي دخلات من قبل
+   كتشوف السبلاش القديم كما هو.
+   ========================================================================== */
+
+/* الجزء الفوقاني: نفس التخطيط القديم (عمود مركّز)، وكيطلع للفوق بـ transform */
+.splash-top {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 12px;
+    transform-origin: 50% 0;
+}
+#splash.entry-on .splash-top {
+    will-change: transform;
+    transition: transform .9s cubic-bezier(.45, .05, .2, 1);
+}
+
+/* الهالة الكبيرة كتتطفا، باش الصورة الصغيرة ما يبقاش عندها ضو فالوسط */
+#splash.entry-on .splash-glow { animation: entryGlowOut .8s ease forwards; }
+@keyframes entryGlowOut { to { opacity: 0; } }
+
+/* ---------- لوحة اللغة + الدخول ---------- */
+.entry-panel {
+    display: none;
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    top: 50%;                         /* كيتبدل من JS */
+    box-sizing: border-box;
+    padding: 0 20px calc(18px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+}
+html.entry-first .entry-panel { display: block; }
+#splash.entry-on .entry-panel { opacity: 1; pointer-events: auto; }
+.entry-panel > * { max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* العنوان: كيتكتب بالآلة الكاتبة (نفس تقنية الجملة) */
+.entry-title {
+    margin: 2px auto 14px;
+    text-align: center;
+    font: 700 19px/1.5 Cairo, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    color: #e5b35c;
+    clip-path: inset(-24px 0 -24px 100%);
+}
+html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
+#splash.entry-on .entry-title { animation: reveal 1.5s steps(22, end) .8s forwards; }
+
+/* شبكة اللغات (نفس أزرار الإعدادات، 3 فكل سطر) */
+#splash .lang-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(8px);
+}
+#splash.entry-on .lang-options { animation: entryRise .6s ease 2.3s forwards; }
+@keyframes entryRise { to { opacity: 1; transform: none; } }
+
+#splash .lang-option {
+    flex: none;
+    min-height: 46px;
+    padding: 8px 6px;
+    border-radius: 16px;
+    border: 1px solid rgba(229, 179, 92, .55);
+    background: rgba(0, 0, 0, .35);
+    color: #f5ecdc;
+    font: 600 13.5px/1.25 Cairo, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    text-shadow: none;
+    cursor: pointer;
+}
+#splash .lang-option.active {
+    background: linear-gradient(135deg, #ffc875 0%, #b57a2a 100%);
+    border-color: #ffc875;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+#splash .lang-option-all { grid-column: 1 / -1; }
+
+/* قبل ما تختار: ما كنبينوش لغة مختارة (اللغة المكتشفة من الجهاز ما كتفرضش عليها) */
+#splash:not(.chosen) .lang-option.active {
+    background: rgba(0, 0, 0, .35);
+    border-color: rgba(229, 179, 92, .55);
+    color: #f5ecdc;
+    text-shadow: none;
+}
+
+/* زر الدخول: كيبان ملي تختار لغة (المكان محجوز باش ما يقفزش التخطيط) */
+.entry-enter {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border: 1px solid #ffc875;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffc875 0%, #b57a2a 100%);
+    color: #fff;
+    font: 700 17px/1.3 Cairo, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    box-shadow: 0 0 18px rgba(255, 170, 51, .35);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity .5s ease, transform .5s ease;
+}
+#splash.chosen .entry-enter { opacity: 1; transform: none; pointer-events: auto; }
+.entry-enter:active { filter: brightness(1.08); }
+.entry-enter:disabled { opacity: .7; }
+
+/* ---------- نافذة «جميع اللغات» ---------- */
+.entry-picker {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px;
+    background: rgba(10, 8, 6, .9);
+}
+.entry-picker[hidden] { display: none; }
+.entry-picker-box {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 420px;
+    max-height: 100%;
+    box-sizing: border-box;
+    padding: 18px 14px 14px;
+    border: 1px solid rgba(229, 179, 92, .55);
+    border-radius: 24px;
+    background: #14100c;
+}
+.entry-picker-title {
+    margin: 0 0 12px;
+    text-align: center;
+    font: 700 18px/1.4 Cairo, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    color: #e5b35c;
+}
+.entry-picker-search {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 12px 16px;
+    border: 1px solid rgba(229, 179, 92, .55);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .4);
+    color: #f5ecdc;
+    font: 500 15px/1.3 Cairo, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    outline: none;
+}
+.entry-picker-list { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.entry-picker-item {
+    flex: none;
+    padding: 12px 14px;
+    border: 1px solid rgba(229, 179, 92, .4);
+    border-radius: 16px;
+    background: rgba(0, 0, 0, .3);
+    color: #f5ecdc;
+    font: 500 15px/1.3 Cairo, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    text-align: start;
+    cursor: pointer;
+}
+.entry-picker-item:active { background: rgba(229, 179, 92, .18); }
+
+@media (prefers-reduced-motion: reduce) {
+    #splash.entry-on .splash-top { transition: none; }
+    #splash.entry-on .splash-glow { animation: none; opacity: 0; }
+    .entry-title, html[dir="ltr"] .entry-title { clip-path: none; animation: none !important; }
+    #splash .lang-options { opacity: 1; transform: none; animation: none !important; }
+    .entry-enter { transition: opacity .2s ease; transform: none; }
+}

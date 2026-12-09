@@ -18,6 +18,10 @@
                     document.documentElement.lang = saved;
                     document.documentElement.dir = (saved === 'ar') ? 'rtl' : 'ltr';
                 }
+                // أول زيارة: السبلاش كيتحول لشاشة اختيار اللغة (entry-screen.js)
+                if (!localStorage.getItem('robaty_entry_done')) {
+                    document.documentElement.classList.add('entry-first');
+                }
             } catch (e) {}
         })();
     </script>
@@ -36,6 +40,8 @@
     >
 
     <link rel="stylesheet" href="prefs.css">
+
+    <link rel="stylesheet" href="entry-screen.css">
 
     <link
         rel="stylesheet"
@@ -159,27 +165,39 @@
 <!-- Splash screen -->
 <div id="splash" aria-hidden="true">
   <div class="splash-glow"></div>
-  <div class="splash-logo">
-    <div class="splash-face-wrap">
-      <img class="splash-face f1" src="calm.png" alt="">
-      <img class="splash-face f2" src="warmth.png" alt="">
-      <img class="splash-face f3" src="smile.png" alt="">
+
+  <!-- الجزء الفوقاني (الصورة + الاسم + الجملة): فأول زيارة كيطلع للفوق وكيتصغر -->
+  <div class="splash-top" id="splashTop">
+    <div class="splash-logo">
+      <div class="splash-face-wrap">
+        <img class="splash-face f1" src="calm.png" alt="">
+        <img class="splash-face f2" src="warmth.png" alt="">
+        <img class="splash-face f3" src="smile.png" alt="">
+      </div>
     </div>
+    <h1 class="splash-name">Ro<span>baty</span></h1>
+    <p class="splash-tagline">
+      <span data-i18n="splash_tagline">سفيرة التراث المغربي</span>
+      <svg class="splash-flag" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+        <rect width="30" height="20" fill="#c1272d"/>
+        <path d="M15 5.2l2.3 7.1-6-4.4h7.4l-6 4.4z" fill="none" stroke="#006233" stroke-width="1"/>
+      </svg>
+    </p>
   </div>
-  <h1 class="splash-name">Ro<span>baty</span></h1>
-  <p class="splash-tagline">
-    <span data-i18n="splash_tagline">سفيرة التراث المغربي</span>
-    <svg class="splash-flag" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
-      <rect width="30" height="20" fill="#c1272d"/>
-      <path d="M15 5.2l2.3 7.1-6-4.4h7.4l-6 4.4z" fill="none" stroke="#006233" stroke-width="1"/>
-    </svg>
-  </p>
+
+  <!-- اختيار اللغة + الدخول (كيبان غير فأول زيارة) -->
+  <div class="entry-panel" id="entryPanel">
+    <p class="entry-title" id="entryTitle" data-i18n="st_lang_title">🌐 اختاري لغتك المفضلة</p>
+    <div class="lang-options" id="languageOptions"></div>
+    <button type="button" class="entry-enter" id="entryEnter">دخلي عندي مرحبا بيك</button>
+  </div>
 </div>
 <script>
 (function () {
   var splash = document.getElementById('splash');
   if (!splash) return;
   var started = false;
+  var entryFirst = document.documentElement.classList.contains('entry-first');
   document.documentElement.classList.add('splash-on');
 
   function finish() {
@@ -199,11 +217,25 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         splash.classList.add('go');
+        if (entryFirst) {
+          // أول زيارة: ما كنسدوش السبلاش. كنمرّو لاختيار اللغة، والدخول كيجي من entry-screen.js
+          var goEntry = function () { document.dispatchEvent(new Event('splash:entry')); };
+          if (reduced) { setTimeout(goEntry, 600); return; }
+          setTimeout(goEntry, 5000);   // بعد ما يسالي crossfade ديال الوجوه (4.8s)
+          return;
+        }
         if (reduced) { setTimeout(finish, 600); return; }
         // كل الأنيميشن فـCSS (.go). calm 0→1.8s ← crossfade لـwarmth ← crossfade لـsmile (3.4→4.8s)
         setTimeout(finish, 6200);
       });
     });
+  }
+
+  // الدخول من شاشة اختيار اللغة
+  document.addEventListener('entry:done', finish, { once: true });
+  // احتياط: إلا entry-screen.js ما تحمّلش ولا i18n ما خدماش، ما نخليوش المستخدمة محبوسة
+  if (entryFirst) {
+    setTimeout(function () { if (!window.__robatyEntryReady) finish(); }, 9000);
   }
 
   var faces = splash.querySelectorAll('.splash-face');
@@ -567,6 +599,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="robaty-auth.js"></script>
 <script src="i18n.js"></script>
+<script src="entry-screen.js"></script>
 <script src="moments-data.js"></script>
 <script src="moments-button-glow.js"></script>
 <script src="button-haptics.js"></script>
