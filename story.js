@@ -897,6 +897,87 @@ function resetStoryActions() {
 }
 
 
+/* ==========================================================================
+   تنقل سلس بين الـ Stories
+   - الصورة الجاية كتتحمل وكيتفك ترميزها قبل ما نبدلوها (الصورة الحالية كتبقى باينة حتى تكون الجاية واجدة)
+   - كنوجدو مسبقا الصورتين الجايين والصورة اللي قبل، باش ما تبانش الصورة كتعاود أو تقفز
+   ========================================================================== */
+
+const STORY_PRELOAD_AHEAD = 2;
+const STORY_PRELOAD_BEHIND = 1;
+const STORY_READY_TIMEOUT = 1500;     // احتياط: ما نتسناوش أكثر من هاد المدة (مللي ثانية)
+const STORY_PRELOAD_KEEP = 6;         // عدد الصور المحفوظة فالذاكرة
+
+const storyPreloaded = new Map();     // src -> Image (كنحتفظو بالمرجع باش ما تتمسحش من الذاكرة)
+let storySwapToken = 0;
+
+function preloadStoryImage(src) {
+
+    if (!src) return null;
+
+    let img = storyPreloaded.get(src);
+
+    if (!img) {
+        img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+
+        storyPreloaded.set(src, img);
+
+        if (storyPreloaded.size > STORY_PRELOAD_KEEP) {
+            storyPreloaded.delete(storyPreloaded.keys().next().value);
+        }
+    }
+
+    return img;
+
+}
+
+function whenStoryImageReady(src) {
+
+    return new Promise(resolve => {
+
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+
+        const img = preloadStoryImage(src);
+
+        if (!img) { finish(); return; }
+
+        if (img.decode) {
+            img.decode().then(finish, finish);
+        } else if (img.complete) {
+            finish();
+        } else {
+            img.onload = finish;
+            img.onerror = finish;
+        }
+
+        setTimeout(finish, STORY_READY_TIMEOUT);
+
+    });
+
+}
+
+function preloadStoryNeighbors(storyId) {
+
+    const index = storyOrder.indexOf(storyId);
+
+    if (index === -1) return;
+
+    for (let d = 1; d <= STORY_PRELOAD_AHEAD; d++) {
+        const next = storyData[storyOrder[index + d]];
+        if (next) preloadStoryImage(next.image);
+    }
+
+    for (let d = 1; d <= STORY_PRELOAD_BEHIND; d++) {
+        const prev = storyData[storyOrder[index - d]];
+        if (prev) preloadStoryImage(prev.image);
+    }
+
+}
+
+
 /* فتح Story معينة بالـ id ديالها */
 
 function openStory(storyId) {
@@ -915,17 +996,40 @@ function openStory(storyId) {
         refreshProfileRing();
     }
 
-    storyImageEl.src = story.image;
-    applyStoryFocus(story.focus);
-    storyTimeEl.textContent = story.place;
-    storyTextEl.textContent = story.text;
+    const show = () => {
 
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
+        storyImageEl.src = story.image;
+        applyStoryFocus(story.focus);
+        storyTimeEl.textContent = story.place;
+        storyTextEl.textContent = story.text;
 
-    playKicker(story);
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
 
-    prepareStoryActions();
+        playKicker(story);
+
+        prepareStoryActions();
+
+        preloadStoryNeighbors(storyId);
+
+    };
+
+    /* تنقل داخل Story مفتوحة: كنبقاو على الصورة الحالية حتى تكون الجاية واجدة، وكنبدلو كلشي مرة وحدة */
+    if (modal.classList.contains('active')) {
+
+        const token = ++storySwapToken;
+
+        whenStoryImageReady(story.image).then(() => {
+            if (token === storySwapToken && currentStoryId === storyId) show();
+        });
+
+        return;
+
+    }
+
+    storySwapToken++;
+
+    show();
 
 }
 
@@ -935,6 +1039,8 @@ function openStory(storyId) {
 function closeStory() {
 
     if (!modal) return;
+
+    storySwapToken++;   // كنلغيو أي تبديل كان كيتسنى
 
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
@@ -1086,8 +1192,44 @@ window.addEventListener('pageshow', refreshProfileRing);
 
         if (params.get('story') !== 'latest') return;
 
-        if (storyOrder.length > 0) {
-            openStory(storyOrder[0]);
+        /* كنحمّلو صورة الـ Story وهي مغطية بالأسود (شوف profile.html)، وملي تكون واجدة (مفكوكة
+           الترميز) كنفتحو الـ Story دغية بلا fade: كتبان كاملة مرة وحدة عوض ما تبان بالتدريج. */
+        const coverOff = () => document.documentElement.classList.remove('story-direct');
+        let revealed = false;
+
+        const reveal = () => {
+            if (revealed) return;
+            revealed = true;
+
+            if (storyOrder.length > 0) {
+                const content = document.querySelector('.story-content');
+                const prevModalTr = modal ? modal.style.transition : '';
+                const prevContentTr = content ? content.style.transition : '';
+                if (modal) modal.style.transition = 'none';
+                if (content) content.style.transition = 'none';
+
+                openStory(storyOrder[0]);
+
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    if (modal) modal.style.transition = prevModalTr;
+                    if (content) content.style.transition = prevContentTr;
+                    coverOff();
+                }));
+            } else {
+                coverOff();
+            }
+        };
+
+        const first = storyOrder.length > 0 ? storyData[storyOrder[0]] : null;
+
+        if (first && first.image) {
+            const probe = new Image();
+            try { probe.fetchPriority = 'high'; } catch (e) {}
+            probe.src = first.image;
+            (probe.decode ? probe.decode() : Promise.reject()).then(reveal, reveal);
+            setTimeout(reveal, 2500);   // حماية: ما نبقاوش نتسناو بلا نهاية
+        } else {
+            reveal();
         }
 
         params.delete('story');

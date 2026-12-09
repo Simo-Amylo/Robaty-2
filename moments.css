@@ -2333,11 +2333,7 @@ body {
 .cm-goal:empty { display: none; }
 
 
-/* صور المنشورات كتتحمل بالترتيب: حتى تجي الصورة كتبان الخلفية الذهبية، وملي توصل كتظهر بسلاسة */
-.post-image-container {
-    background: #0d0a06 url("heritage-dark.webp") center / 320px auto repeat;
-}
-
+/* صور المنشورات كتتحمل بالترتيب: حتى تجي الصورة كتبان الخلفية السوداء (بحال الأول)، وملي توصل كتظهر بسلاسة */
 .post-main-img.is-pending {
     opacity: 0;
     transition: opacity 0.35s ease;
