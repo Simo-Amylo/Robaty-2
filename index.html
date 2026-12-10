@@ -19,8 +19,13 @@
                     document.documentElement.dir = (saved === 'ar') ? 'rtl' : 'ltr';
                 }
                 // أول زيارة: السبلاش كيتحول لشاشة اختيار اللغة (entry-screen.js)
-                if (!localStorage.getItem('robaty_entry_done')) {
+                // robaty_entry_done = دخلات من شاشة اللغة | robaty_tour_done = سالات/تخطات الجولة التعريفية
+                var entryDone = localStorage.getItem('robaty_entry_done');
+                var tourDone = localStorage.getItem('robaty_tour_done');
+                if (!entryDone || !tourDone) {
                     document.documentElement.classList.add('entry-first');
+                    // اللغة ختارتها وما كملاتش الجولة: كنرجعوها للجولة مباشرة
+                    if (entryDone) document.documentElement.classList.add('entry-resume');
                 }
             } catch (e) {}
         })();
@@ -42,6 +47,12 @@
     <link rel="stylesheet" href="prefs.css">
 
     <link rel="stylesheet" href="entry-screen.css">
+    <!-- خط "الكتابة باليد" للجولة التعريفية: Aref Ruqaa (عربي) + Caveat (لاتيني/سيريلي) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@500;700&display=swap"
+        rel="stylesheet"
+        media="print" onload="this.media='all'"
+    >
 
     <link
         rel="stylesheet"
@@ -187,9 +198,11 @@
 
   <!-- اختيار اللغة + الدخول (كيبان غير فأول زيارة) -->
   <div class="entry-panel" id="entryPanel">
-    <p class="entry-title" id="entryTitle" data-i18n="st_lang_title">🌐 اختاري لغتك المفضلة</p>
-    <div class="lang-options" id="languageOptions"></div>
-    <button type="button" class="entry-enter" id="entryEnter">دخلي عندي مرحبا بيك</button>
+    <div class="entry-stage is-active is-show" id="sceneLang">
+      <p class="entry-title" id="entryTitle">🌐 اختاري لغتك و لهجتك المفضلة</p>
+      <div class="lang-options" id="languageOptions"></div>
+      <button type="button" class="entry-enter" id="entryEnter">دخلي عندي مرحبا بيك</button>
+    </div>
   </div>
 </div>
 <script>

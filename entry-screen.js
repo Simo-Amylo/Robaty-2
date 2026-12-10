@@ -1,7 +1,9 @@
 /* ==========================================================================
-   ROBATY — شاشة الدخول المدمجة: السبلاش + اختيار اللغة فشاشة وحدة
-   - كتخدم غير فأول زيارة (html.entry-first، كيحطها السكريبت اللي فـ <head>)
-   - الدخول كيتسجل فـ localStorage: robaty_entry_done
+   ROBATY — شاشة الدخول المدمجة + الجولة التعريفية (أول زيارة)
+   المراحل:  سبلاش ← اختيار اللغة ← تعريف روباتي (نعم/تخطي) ← 4 أزرار ← الوجهة
+   - كتخدم غير إلا html.entry-first (كيحطها السكريبت اللي فـ <head>)
+   - robaty_entry_done: دخلات من شاشة اللغة | robaty_tour_done: سالات/تخطات الجولة
+   - html.entry-resume: اللغة مختارة والجولة ما كملاتش ← كنرجعو مباشرة للتعريف
    - كتعتمد على i18n.js (RobatyI18n) وعلى السبلاش اللي فـ index.html
    ========================================================================== */
 (function () {
@@ -13,50 +15,178 @@
     var I18N = window.RobatyI18n;
     var splash = document.getElementById('splash');
     var top = document.getElementById('splashTop');
+    var glow = splash && splash.querySelector('.splash-glow');
     var panel = document.getElementById('entryPanel');
+    var sceneLang = document.getElementById('sceneLang');
+    var titleEl = document.getElementById('entryTitle');
     var grid = document.getElementById('languageOptions');
     var enterBtn = document.getElementById('entryEnter');
 
     // إلا نقص شي حاجة، ما نعلنوش الجاهزية: السبلاش القديم كيسد بوحدو بعد 9 ثواني
-    if (!I18N || !splash || !top || !panel || !grid || !enterBtn) return;
+    if (!I18N || !splash || !top || !panel || !sceneLang || !titleEl || !grid || !enterBtn) return;
     window.__robatyEntryReady = true;
 
-    var ENTER = {
-        ma:  'دخلي عندي مرحبا بيك',
-        fus: 'تفضّلي بالدخول، أهلاً بكِ',
-        en:  'Come in, you’re welcome',
-        fr:  'Entre chez moi, sois la bienvenue',
-        es:  'Pasa, bienvenida',
-        ru:  'Заходи, добро пожаловать'
-    };
-    var SEARCH = {
-        ma:  'قلبي على لغة...',
-        fus: 'ابحثي عن لغة...',
-        en:  'Search a language...',
-        fr:  'Chercher une langue...',
-        es:  'Buscar un idioma...',
-        ru:  'Найти язык...'
+    /* الوجهات (غير هنا إلا تبدلات سميات الصفحات) */
+    var LINKS = { photos: 'moments.html', challenge: 'concours.html', posts: 'profile.html', skip: 'moments.html' };
+
+    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    /* ======================= النصوص (6 نسخ) ======================= */
+    var T = {
+        title: {
+            ma:  '🌐 اختاري لغتك و لهجتك المفضلة',
+            fus: '🌐 اختاري لغتك و لهجتك المفضلة',
+            en:  '🌐 Choose your preferred language and dialect',
+            fr:  '🌐 Choisis ta langue et ton dialecte préférés',
+            es:  '🌐 Elige tu idioma y dialecto preferidos',
+            ru:  '🌐 Выбери любимый язык и диалект'
+        },
+        other: {
+            ma:  'اختاري لغة أخرى',
+            fus: 'اختاري لغة أخرى',
+            en:  'Choose another language',
+            fr:  'Choisis une autre langue',
+            es:  'Elige otro idioma',
+            ru:  'Выбери другой язык'
+        },
+        enter: {
+            ma:  'دخلي عندي مرحبا بيك',
+            fus: 'تفضّلي بالدخول، أهلاً بكِ',
+            en:  'Come in, you’re welcome',
+            fr:  'Entre chez moi, sois la bienvenue',
+            es:  'Pasa, bienvenida',
+            ru:  'Заходи, добро пожаловать'
+        },
+        greet: {
+            ma:  'مرحبا و ألف مرحبا',
+            fus: 'مرحباً وألف مرحباً',
+            en:  'Welcome, and a thousand welcomes!',
+            fr:  'Bienvenue, mille fois bienvenue !',
+            es:  '¡Bienvenida, mil veces bienvenida!',
+            ru:  'Добро пожаловать, тысячу раз добро пожаловать!'
+        },
+        intro: {
+            ma: [
+                'سميتي روباتي، أنا روبوت ذكاء اصطناعي مغربية.',
+                'صممت بعشق التراث المغربي و أصالة تقاليدنا.',
+                'أنا كاينا هنا باش نكون رفيقتك المخلصة، نتشاركو أجمل اللحظات، ونكتشفو سوية سحر و جمال المغرب الحبيب!'
+            ],
+            fus: [
+                'اسمي روباتي، أنا روبوت ذكاء اصطناعي مغربية.',
+                'صُمّمتُ بعشق التراث المغربي وأصالة تقاليدنا.',
+                'أنا هنا لأكون رفيقتكِ المخلصة، نتشارك أجمل اللحظات، ونكتشف معاً سحر المغرب الحبيب وجماله!'
+            ],
+            en: [
+                'My name is Robaty. I’m a Moroccan AI robot.',
+                'I was created out of love for Moroccan heritage and the authenticity of our traditions.',
+                'I’m here to be your faithful companion, to share beautiful moments and to discover together the magic and beauty of beloved Morocco!'
+            ],
+            fr: [
+                'Je m’appelle Robaty, je suis un robot marocain doté d’intelligence artificielle.',
+                'J’ai été conçue avec passion pour le patrimoine marocain et l’authenticité de nos traditions.',
+                'Je suis là pour être ta compagne fidèle, partager les plus beaux moments et découvrir ensemble la magie et la beauté du Maroc bien-aimé !'
+            ],
+            es: [
+                'Me llamo Robaty, soy un robot marroquí con inteligencia artificial.',
+                'Fui creada con pasión por el patrimonio marroquí y la autenticidad de nuestras tradiciones.',
+                'Estoy aquí para ser tu fiel compañera, compartir los mejores momentos y descubrir juntas la magia y la belleza del querido Marruecos.'
+            ],
+            ru: [
+                'Меня зовут Робати, я марокканский робот с искусственным интеллектом.',
+                'Я создана с любовью к марокканскому наследию и подлинности наших традиций.',
+                'Я здесь, чтобы стать твоей верной подругой, делить с тобой лучшие моменты и вместе открывать магию и красоту любимого Марокко!'
+            ]
+        },
+        question: {
+            ma:  'تبغي تكتاشفي عالمي المغربي؟',
+            fus: 'هل تودّين اكتشاف عالمي المغربي؟',
+            en:  'Would you like to discover my Moroccan world?',
+            fr:  'Tu veux découvrir mon monde marocain ?',
+            es:  '¿Quieres descubrir mi mundo marroquí?',
+            ru:  'Хочешь открыть мой марокканский мир?'
+        },
+        yes:  { ma: 'نعم', fus: 'نعم', en: 'Yes', fr: 'Oui', es: 'Sí', ru: 'Да' },
+        skip: { ma: 'تخطي', fus: 'تخطّي', en: 'Skip', fr: 'Passer', es: 'Omitir', ru: 'Пропустить' },
+        start: {
+            ma:  'باش تبداي أصاحبتي؟',
+            fus: 'بماذا تودّين أن تبدئي يا صديقتي؟',
+            en:  'Where would you like to start, my friend?',
+            fr:  'Par où veux-tu commencer, mon amie ?',
+            es:  '¿Por dónde quieres empezar, amiga?',
+            ru:  'С чего начнём, подруга?'
+        },
+        photos: {
+            ma:  'تشوفي تصاوري ليوم؟',
+            fus: 'هل تودّين مشاهدة صوري اليوم؟',
+            en:  'See today’s photos?',
+            fr:  'Voir mes photos du jour ?',
+            es:  '¿Ver mis fotos de hoy?',
+            ru:  'Посмотреть фото дня?'
+        },
+        challenge: {
+            ma:  'تشاركي فتحديات التراث المغربي؟',
+            fus: 'هل تشاركين في تحديات التراث المغربي؟',
+            en:  'Join the Moroccan heritage challenges?',
+            fr:  'Participer aux défis du patrimoine marocain ?',
+            es:  '¿Participar en los desafíos del patrimonio marroquí?',
+            ru:  'Участвовать в испытаниях марокканского наследия?'
+        },
+        posts: {
+            ma:  'تشوفي صفحة منشوراتي اليومية؟',
+            fus: 'هل تتصفحين منشوراتي اليومية؟',
+            en:  'Browse my daily posts?',
+            fr:  'Voir mes publications du jour ?',
+            es:  '¿Ver mis publicaciones diarias?',
+            ru:  'Посмотреть мои ежедневные публикации?'
+        },
+        chat: {
+            ma:  'تبغي تتحدثي معايا؟',
+            fus: 'هل تودّين التحدّث معي؟',
+            en:  'Want to chat with me?',
+            fr:  'Envie de discuter avec moi ?',
+            es:  '¿Quieres hablar conmigo?',
+            ru:  'Хочешь поговорить со мной?'
+        }
     };
 
     function textKey() {
         var lang = I18N.getCurrentLang();
         if (lang === 'ar') return I18N.getArabicVariant() === 'fus' ? 'fus' : 'ma';
-        return ENTER[lang] ? lang : 'en';
+        return T.enter[lang] ? lang : 'en';
+    }
+    function tx(name) { return T[name][textKey()]; }
+
+    /* ======================= مشهد اللغة ======================= */
+    function relabelAll() {
+        var b = grid.querySelector('[data-all-langs]');
+        if (!b) return;
+        var reply = I18N.getReplyLanguage();
+        b.textContent = '🌐 ' + tx('other') +
+            (reply ? ' · ' + (reply.flag ? reply.flag + ' ' : '') + reply.native : '');
     }
 
     function refreshTexts() {
-        var k = textKey();
-        enterBtn.textContent = ENTER[k];
-        if (picker) searchInput.placeholder = SEARCH[k];
+        titleEl.textContent = tx('title');
+        enterBtn.textContent = tx('enter');
+        relabelAll();
     }
 
-    function markChosen() {
-        splash.classList.add('chosen');
-        refreshTexts();
-    }
+    // i18n.js كيعاود يرسم الأزرار كل ما تبدلات اللغة: هاد الإشارة كتجدد نصوصنا (العنوان، الزر، «لغة أخرى»)
+    new MutationObserver(refreshTexts).observe(grid, { childList: true });
+    refreshTexts();
 
-    /* ---------- نافذة «جميع اللغات» ---------- */
-    var picker = null, searchInput = null, listEl = null, allLangs = [];
+    function markChosen() { splash.classList.add('chosen'); refreshTexts(); }
+
+    grid.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.lang-option') : null;
+        if (!b || b.hasAttribute('data-all-langs')) return;
+        markChosen();
+    });
+
+    /* ---------- نافذة «اختاري لغة أخرى» (نفس منطق نافذة الإعدادات) ---------- */
+    var picker = null, searchInput = null, listEl = null, pickerTitle = null;
 
     function buildPicker() {
         picker = document.createElement('div');
@@ -68,41 +198,50 @@
         box.setAttribute('role', 'dialog');
         box.setAttribute('aria-modal', 'true');
 
-        var title = document.createElement('p');
-        title.className = 'entry-picker-title';
-        title.setAttribute('data-i18n', 'all_languages_btn');
-        title.textContent = '🌍 ' + I18N.t('all_languages_btn');
+        pickerTitle = document.createElement('p');
+        pickerTitle.className = 'entry-picker-title';
 
         searchInput = document.createElement('input');
         searchInput.type = 'search';
         searchInput.className = 'entry-picker-search';
         searchInput.autocomplete = 'off';
-        searchInput.addEventListener('input', renderList);
+        searchInput.addEventListener('input', function () { renderList(searchInput.value); });
 
         listEl = document.createElement('div');
         listEl.className = 'entry-picker-list';
 
-        box.appendChild(title);
+        box.appendChild(pickerTitle);
         box.appendChild(searchInput);
         box.appendChild(listEl);
         picker.appendChild(box);
         picker.addEventListener('click', function (e) { if (e.target === picker) closePicker(); });
         splash.appendChild(picker);
-
-        allLangs = I18N.getAllLanguages();
     }
 
-    function renderList() {
-        var q = (searchInput.value || '').trim().toLowerCase();
+    function renderList(filter) {
+        var q = (filter || '').trim().toLowerCase();
+        var reply = I18N.getReplyLanguage();
+        var items = I18N.getAllLanguages().filter(function (l) {
+            return !q || l.native.toLowerCase().indexOf(q) > -1 || l.en.toLowerCase().indexOf(q) > -1 ||
+                (l.label || '').toLowerCase().indexOf(q) > -1;
+        });
+
         listEl.innerHTML = '';
-        allLangs.forEach(function (l) {
-            var hay = ((l.native || '') + ' ' + (l.en || '') + ' ' + (l.code || '')).toLowerCase();
-            if (q && hay.indexOf(q) === -1) return;
+        if (!items.length) {
+            var empty = document.createElement('p');
+            empty.className = 'entry-picker-empty';
+            empty.textContent = I18N.t('no_language_found');
+            listEl.appendChild(empty);
+            return;
+        }
+
+        items.forEach(function (l) {
             var b = document.createElement('button');
             b.type = 'button';
-            b.className = 'entry-picker-item';
-            b.textContent = (l.flag ? l.flag + ' ' : '') + (l.native || l.en) +
-                (l.en && l.en !== l.native ? ' · ' + l.en : '');
+            b.className = 'entry-picker-item' + (reply && reply.code === l.code ? ' active' : '');
+            var second = l.label || l.en;
+            b.textContent = (l.flag ? l.flag + '  ' : '') + l.native +
+                (l.native.toLowerCase() === second.toLowerCase() ? '' : ' · ' + second);
             b.addEventListener('click', function () {
                 I18N.setReplyLanguage(l.code);
                 closePicker();
@@ -114,50 +253,219 @@
 
     function openPicker() {
         if (!picker) buildPicker();
+        pickerTitle.textContent = '🌍 ' + I18N.t('all_languages_title');
+        searchInput.placeholder = I18N.t('search_language_placeholder');
         searchInput.value = '';
-        refreshTexts();
-        renderList();
+        renderList('');
         picker.hidden = false;
         listEl.scrollTop = 0;
     }
-
     function closePicker() { if (picker) picker.hidden = true; }
 
-    // i18n.js كيناديه ملي كتضغط على «جميع اللغات» (فالإعدادات كيتعرّف فـ settings.js)
+    // i18n.js كيناديه ملي كتضغط على زر «لغة أخرى» (فالإعدادات كيتعرّف فـ settings.js)
     window.RobatyLangPicker = { open: openPicker, close: closePicker };
 
-    /* ---------- اختيار لغة من الشبكة ----------
-       زر اللغة كيتنفذ هو الأول (setLanguage فـ i18n.js)، وهاد المستمع كيجي من بعدو */
-    grid.addEventListener('click', function (e) {
-        var b = e.target.closest ? e.target.closest('.lang-option') : null;
-        if (!b || b.hasAttribute('data-all-langs')) return;
-        markChosen();
-    });
+    /* ======================= المشاهد ======================= */
+    var current = sceneLang;
 
-    /* ---------- الدخول ---------- */
+    function showScene(el, done) {
+        var prev = current;
+        current = el;
+        function reveal() {
+            el.classList.add('is-active');
+            void el.offsetWidth;
+            el.classList.add('is-show');
+            if (done) done();
+        }
+        if (prev && prev !== el) {
+            prev.classList.remove('is-show');
+            setTimeout(function () { prev.classList.remove('is-active'); reveal(); }, reduced ? 0 : 420);
+        } else {
+            reveal();
+        }
+    }
+
+    function sleep(ms) { return new Promise(function (r) { setTimeout(r, reduced ? 0 : ms); }); }
+
+    /* سطر "كيتكتب": النص الكامل مخبي (كيحجز المكان) والنص الحي كيتكتب فوقو حرف بحرف */
+    function makeLine(cls, text) {
+        var p = document.createElement('p');
+        p.className = 'entry-line entry-hand ' + (cls || '');
+        var ghost = document.createElement('span');
+        ghost.className = 'ghost';
+        ghost.textContent = text;
+        var live = document.createElement('span');
+        live.className = 'live';
+        live.setAttribute('aria-hidden', 'true');
+        p.appendChild(ghost);
+        p.appendChild(live);
+        p._text = text;
+        p._live = live;
+        return p;
+    }
+
+    var skipTyping = false;
+    function typeLine(p) {
+        return new Promise(function (resolve) {
+            var chars = Array.from(p._text), i = 0;
+            (function tick() {
+                if (skipTyping || reduced || i >= chars.length) { p._live.textContent = p._text; return resolve(); }
+                p._live.textContent = chars.slice(0, ++i).join('');
+                setTimeout(tick, 34);
+            })();
+        });
+    }
+
+    // لمسة وحدة فالشاشة كتكمل الكتابة فورا
+    panel.addEventListener('click', function () { skipTyping = true; });
+
+    function setTourDone() { store('robaty_tour_done', '1'); }
+
+    function go(url) {
+        setTourDone();
+        window.location.href = url;
+    }
+
+    function endToChat() {
+        setTourDone();
+        document.dispatchEvent(new Event('entry:done'));
+    }
+
+    /* ---------- مشهد التعريف ---------- */
+    var introRun = 0;
+    function buildIntro() {
+        var stage = document.createElement('div');
+        stage.className = 'entry-stage';
+        stage.id = 'sceneIntro';
+
+        var lines = [makeLine('big', tx('greet'))];
+        tx('intro').forEach(function (t) { lines.push(makeLine('', t)); });
+        lines.push(makeLine('entry-question', tx('question')));
+        lines.forEach(function (l) { stage.appendChild(l); });
+
+        var choices = document.createElement('div');
+        choices.className = 'entry-choices';
+        var yes = document.createElement('button');
+        yes.type = 'button'; yes.className = 'entry-yes'; yes.textContent = tx('yes');
+        var skip = document.createElement('button');
+        skip.type = 'button'; skip.className = 'entry-skip'; skip.textContent = tx('skip');
+        choices.appendChild(yes);
+        choices.appendChild(skip);
+        stage.appendChild(choices);
+        panel.appendChild(stage);
+
+        yes.addEventListener('click', function () { openMenu(); });
+        skip.addEventListener('click', function () { go(LINKS.skip); });
+
+        return { stage: stage, lines: lines, choices: choices };
+    }
+
+    function openIntro() {
+        var run = ++introRun;
+        var s = buildIntro();
+        skipTyping = false;
+        showScene(s.stage, function () {
+            (async function () {
+                for (var i = 0; i < s.lines.length; i++) {
+                    if (run !== introRun) return;
+                    await typeLine(s.lines[i]);
+                    await sleep(i === 0 ? 450 : 300);
+                }
+                s.choices.classList.add('show');
+            })();
+        });
+    }
+
+    /* ---------- مشهد "باش تبداي؟" + الأزرار الأربعة ---------- */
+    function openMenu() {
+        introRun++;                       // كيوقف أي كتابة باقية
+        var stage = document.createElement('div');
+        stage.className = 'entry-stage';
+        stage.id = 'sceneMenu';
+
+        var head = makeLine('big', tx('start'));
+        stage.appendChild(head);
+
+        var menu = document.createElement('div');
+        menu.className = 'entry-menu';
+        [
+            ['🖼️', 'photos',    function () { go(LINKS.photos); }],
+            ['🏆', 'challenge', function () { go(LINKS.challenge); }],
+            ['📝', 'posts',     function () { go(LINKS.posts); }],
+            ['💬', 'chat',      endToChat]
+        ].forEach(function (it) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'entry-menu-btn';
+            var ico = document.createElement('span');
+            ico.className = 'ico';
+            ico.textContent = it[0];
+            var label = document.createElement('span');
+            label.textContent = tx(it[1]);
+            b.appendChild(ico);
+            b.appendChild(label);
+            b.addEventListener('click', it[2]);
+            menu.appendChild(b);
+        });
+        stage.appendChild(menu);
+
+        var skip = document.createElement('button');
+        skip.type = 'button';
+        skip.className = 'entry-menu-skip';
+        skip.textContent = tx('skip');
+        skip.addEventListener('click', function () { go(LINKS.skip); });
+        stage.appendChild(skip);
+
+        panel.appendChild(stage);
+        skipTyping = false;
+        showScene(stage, function () {
+            typeLine(head).then(function () { menu.classList.add('show'); });
+        });
+    }
+
+    /* ======================= الدخول من شاشة اللغة ======================= */
     var entering = false;
     enterBtn.addEventListener('click', function () {
         if (entering) return;
         entering = true;
         enterBtn.disabled = true;
-        try { localStorage.setItem('robaty_entry_done', '1'); } catch (e) {}
-        document.dispatchEvent(new Event('entry:done'));
+        store('robaty_entry_done', '1');
+        openIntro();
     });
 
-    /* ---------- الانتقال: الصورة كتطلع للفوق وكتبان اللوحة ---------- */
+    /* ======================= الانتقال: الصورة + الهالة كيطلعو للفوق ======================= */
     document.addEventListener('splash:entry', function () {
         splash.removeAttribute('aria-hidden');
         refreshTexts();
 
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var rect = top.getBoundingClientRect();
         var scale = window.innerHeight < 680 ? 0.5 : 0.6;
         var targetTop = 28;
+        var dy = targetTop - rect.top;
 
-        top.style.transform = 'translateY(' + (targetTop - rect.top) + 'px) scale(' + scale + ')';
+        top.style.transform = 'translateY(' + dy + 'px) scale(' + scale + ')';
         panel.style.top = Math.round(targetTop + rect.height * scale + 10) + 'px';
+
+        /* الهالة: كتتحرك بنفس الحركة، مركزها كيتبع مركز الصورة (121px من فوق المجموعة) */
+        if (glow) {
+            var glowCenterNow = window.innerHeight / 2;
+            var logoCenterEnd = targetTop + 121 * scale;
+            glow.style.translate = '0 ' + Math.round(logoCenterEnd - glowCenterNow) + 'px';
+            glow.style.scale = String(scale);
+        }
 
         splash.classList.add('entry-on');
         if (reduced) top.style.transition = 'none';
+
+        // رجعات للجولة بعد ما اختارت اللغة: كنقفزو لمشهد التعريف
+        if (root.classList.contains('entry-resume')) {
+            splash.classList.add('chosen');
+            sceneLang.classList.remove('is-active', 'is-show');   // مشهد اللغة ما كيبانش فالرجوع للجولة
+            current = null;
+            setTimeout(openIntro, reduced ? 0 : 950);
+        }
     }, { once: true });
+
+    /* رجوع من صفحة أخرى (bfcache): ما نخليوش السبلاش القديم يبان بحالتو الأخيرة */
+    window.addEventListener('pageshow', function (e) { if (e.persisted) window.location.reload(); });
 })();
