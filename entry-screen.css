@@ -16,7 +16,7 @@
 }
 #splash.entry-on .splash-top {
     will-change: transform;
-    transition: transform .9s cubic-bezier(.45, .05, .2, 1);
+    transition: transform .45s cubic-bezier(.45, .05, .2, 1);
 }
 
 /* ---------- الهالة: كتبان مع الجملة، كتتنفس، وكتطلع مع الصورة ---------- */
@@ -27,7 +27,7 @@ html.entry-first #splash.go .splash-glow {
 }
 #splash.entry-on .splash-glow {
     /* translate/scale خاصين (ماشي transform) باش ما يتعارضوش مع أنيميشن التنفس */
-    transition: translate .9s cubic-bezier(.45, .05, .2, 1), scale .9s cubic-bezier(.45, .05, .2, 1);
+    transition: translate .45s cubic-bezier(.45, .05, .2, 1), scale .45s cubic-bezier(.45, .05, .2, 1);
 }
 @keyframes entryGlowBreath {
     0%, 100% { transform: scale(1);    opacity: .75; }
@@ -74,6 +74,8 @@ html.entry-first .entry-panel { display: flex; }
 .entry-stage.is-show { opacity: 1; }
 
 /* ---------- مشهد اللغة ---------- */
+#sceneLang { position: relative; top: 22px; }
+@media (max-height: 700px) { #sceneLang { top: 0; } }
 .entry-title {
     margin: 0 auto 16px;
     text-align: center;
@@ -82,7 +84,7 @@ html.entry-first .entry-panel { display: flex; }
     clip-path: inset(-24px 0 -24px 100%);
 }
 html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
-#splash.entry-on .entry-title { animation: reveal 1.7s steps(26, end) .8s forwards; }
+#splash.entry-on .entry-title { animation: reveal 1.6s steps(26, end) .5s forwards; }
 
 #splash .lang-options {
     display: grid;
@@ -91,7 +93,7 @@ html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
     opacity: 0;
     transform: translateY(8px);
 }
-#splash.entry-on .lang-options { animation: entryRise .6s ease 2.5s forwards; }
+#splash.entry-on .lang-options { animation: entryRise .6s ease 2.2s forwards; }
 @keyframes entryRise { to { opacity: 1; transform: none; } }
 
 #splash .lang-option {
@@ -137,6 +139,8 @@ html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
     cursor: pointer;
 }
 .entry-enter {
+    position: relative;
+    overflow: hidden;
     margin-top: 18px;
     opacity: 0;
     transform: translateY(8px);
@@ -144,6 +148,21 @@ html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
     transition: opacity .5s ease, transform .5s ease;
 }
 #splash.chosen .entry-enter { opacity: 1; transform: none; pointer-events: auto; }
+/* إضاءة عابرة بطيئة، كتعاود كل 4 ثواني (من ملي كيبان الزر) */
+.entry-enter::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 38%;
+    background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, .55) 50%, transparent 100%);
+    transform: translateX(-160%) skewX(-20deg);
+    pointer-events: none;
+}
+#splash.chosen .entry-enter::after { animation: entrySheen 4s ease-in-out 1s infinite; }
+@keyframes entrySheen {
+    0%        { transform: translateX(-160%) skewX(-20deg); }
+    45%, 100% { transform: translateX(380%)  skewX(-20deg); }
+}
 .entry-enter:active, .entry-yes:active { filter: brightness(1.08); }
 .entry-enter:disabled { opacity: .7; }
 
@@ -291,5 +310,6 @@ html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
     html.entry-first #splash.go .splash-logo { animation: none; opacity: 1; }
     .entry-title, html[dir="ltr"] .entry-title { clip-path: none; animation: none !important; }
     #splash .lang-options { opacity: 1; transform: none; animation: none !important; }
+    #splash.chosen .entry-enter::after { animation: none; display: none; }
     .entry-stage, .entry-choices, .entry-menu-btn, .entry-menu-skip, .entry-enter { transition: opacity .2s ease; transform: none; }
 }

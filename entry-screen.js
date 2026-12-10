@@ -430,39 +430,48 @@
         entering = true;
         enterBtn.disabled = true;
         store('robaty_entry_done', '1');
+        placeTop(TOUR_SCALE);      // الصورة كتصغر شوية أخرى باش يتسع نص التعريف
         openIntro();
     });
 
     /* ======================= الانتقال: الصورة + الهالة كيطلعو للفوق ======================= */
+    var TOP_MARGIN = 28;
+    var topRect = null;
+
+    /* كيحط المجموعة (الصورة + الاسم + الجملة + الهالة) بحجم scale، وكيحرك اللوحة لتحتها */
+    function placeTop(scale) {
+        var dy = TOP_MARGIN - topRect.top;
+        top.style.transform = 'translateY(' + dy + 'px) scale(' + scale + ')';
+        panel.style.top = Math.round(TOP_MARGIN + topRect.height * scale + 10) + 'px';
+        if (glow) {
+            /* الهالة كتتبع مركز الصورة (121px من فوق المجموعة) */
+            var logoCenter = TOP_MARGIN + 121 * scale;
+            glow.style.translate = '0 ' + Math.round(logoCenter - window.innerHeight / 2) + 'px';
+            glow.style.scale = String(scale);
+        }
+    }
+
+    /* مرحلة اللغة: كيصغر غير بـ10%. مرحلة الجولة: كيصغر أكثر باش النص يتسع */
+    var LANG_SCALE = window.innerHeight < 680 ? 0.75 : 0.9;
+    var TOUR_SCALE = window.innerHeight < 680 ? 0.5 : 0.6;
+
     document.addEventListener('splash:entry', function () {
         splash.removeAttribute('aria-hidden');
         refreshTexts();
+        topRect = top.getBoundingClientRect();
 
-        var rect = top.getBoundingClientRect();
-        var scale = window.innerHeight < 680 ? 0.5 : 0.6;
-        var targetTop = 28;
-        var dy = targetTop - rect.top;
-
-        top.style.transform = 'translateY(' + dy + 'px) scale(' + scale + ')';
-        panel.style.top = Math.round(targetTop + rect.height * scale + 10) + 'px';
-
-        /* الهالة: كتتحرك بنفس الحركة، مركزها كيتبع مركز الصورة (121px من فوق المجموعة) */
-        if (glow) {
-            var glowCenterNow = window.innerHeight / 2;
-            var logoCenterEnd = targetTop + 121 * scale;
-            glow.style.translate = '0 ' + Math.round(logoCenterEnd - glowCenterNow) + 'px';
-            glow.style.scale = String(scale);
-        }
+        var resume = root.classList.contains('entry-resume');
+        placeTop(resume ? TOUR_SCALE : LANG_SCALE);
 
         splash.classList.add('entry-on');
-        if (reduced) top.style.transition = 'none';
+        if (reduced) { top.style.transition = 'none'; if (glow) glow.style.transition = 'none'; }
 
         // رجعات للجولة بعد ما اختارت اللغة: كنقفزو لمشهد التعريف
-        if (root.classList.contains('entry-resume')) {
+        if (resume) {
             splash.classList.add('chosen');
             sceneLang.classList.remove('is-active', 'is-show');   // مشهد اللغة ما كيبانش فالرجوع للجولة
             current = null;
-            setTimeout(openIntro, reduced ? 0 : 950);
+            setTimeout(openIntro, reduced ? 0 : 550);
         }
     }, { once: true });
 
