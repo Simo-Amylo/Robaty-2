@@ -245,10 +245,27 @@ const UI_LANGUAGES = [
       aliases: 'Arabic Arabe Fusha MSA' }
 ];
 
+/* لغات الدول الروسية: ما كتبانش بوحدها (باش ما تتكررش الدولة فالقائمة)، لأن الدولة كتفتح الروسية.
+   اسم اللغة كيتزاد لكلمات البحث ديال الدولة: «Українська» ولا «Ukrainian» كيلقاو «Украина». */
+const LANG_MERGED_INTO_COUNTRY = {
+    be: 'BY', kk: 'KZ', ky: 'KG', uz: 'UZ', lv: 'LV', et: 'EE',
+    lt: 'LT', uk: 'UA', az: 'AZ', hy: 'AM', ka: 'GE'
+};
+
+const COUNTRY_ENTRIES = []
+    .concat(buildCountryEntries(COUNTRIES_FR, 'fr'), buildCountryEntries(COUNTRIES_RU, 'ru'),
+            buildCountryEntries(COUNTRIES_ES, 'es'));
+
+ALL_LANGUAGES.forEach(l => {
+    const iso = LANG_MERGED_INTO_COUNTRY[l.code];
+    const country = iso && COUNTRY_ENTRIES.find(c => c.code === 'country-' + iso);
+    if (country) country.aliases = ((country.aliases || '') + ' ' + l.native + ' ' + l.en).trim();
+});
+
 /* باقي اللغات + الدول: مرتبين بالأبجدية الإنجليزية */
 const OTHER_ENTRIES = ALL_LANGUAGES
-    .concat(buildCountryEntries(COUNTRIES_FR, 'fr'), buildCountryEntries(COUNTRIES_RU, 'ru'),
-            buildCountryEntries(COUNTRIES_ES, 'es'))
+    .filter(l => !LANG_MERGED_INTO_COUNTRY[l.code])
+    .concat(COUNTRY_ENTRIES)
     .sort((a, b) => a.en.localeCompare(b.en));
 
 /* القائمة الكاملة: اللغات الستة، الأمازيغية، اللهجات العربية، ثم باقي اللغات والدول */
