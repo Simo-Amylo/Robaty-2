@@ -41,7 +41,8 @@
             en:  '🌐 Choose your preferred language and dialect',
             fr:  '🌐 Choisis ta langue et ton dialecte préférés',
             es:  '🌐 Elige tu idioma y dialecto preferidos',
-            ru:  '🌐 Выбери любимый язык и диалект'
+            ru:  '🌐 Выбери любимый язык и диалект',
+            tzm: '🌐 ⵅⵜⴰⵔⵉ ⵍⵖⵜⴽ ⵡ ⵍⵀⵊⵜⴽ ⵍⵎⴼⴹⵍⴰ'
         },
         sub: {
             ma:  'لأتكلم معك بها 🤍',
@@ -49,7 +50,8 @@
             en:  'so I can talk to you in them 🤍',
             fr:  'afin que je te parle avec 🤍',
             es:  'para hablar contigo en ellos 🤍',
-            ru:  'чтобы я говорила с тобой на них 🤍'
+            ru:  'чтобы я говорила с тобой на них 🤍',
+            tzm: 'ⴱⴰⵛ ⵏⵀⴹⵔ ⵎⵄⴰⴽ ⴱⵉⵀⴰ 🤍'
         },
         other: {
             ma:  'اختاري لغة أخرى',
@@ -57,7 +59,8 @@
             en:  'Choose another language',
             fr:  'Choisis une autre langue',
             es:  'Elige otro idioma',
-            ru:  'Выбери другой язык'
+            ru:  'Выбери другой язык',
+            tzm: 'ⵅⵜⴰⵔⵉ ⵍⵖⴰ ⵓⵅⵔⴰ'
         },
         enter: {
             ma:  'دخلي عندي مرحبا بيك',
@@ -65,21 +68,23 @@
             en:  'Come in, you’re welcome',
             fr:  'Entre chez moi, sois la bienvenue',
             es:  'Pasa, bienvenida',
-            ru:  'Заходи, добро пожаловать'
+            ru:  'Заходи, добро пожаловать',
+            tzm: 'ⴷⵅⵍⵉ ⵄⵏⴷⵉ ⵎⵔⵃⴱⴰ ⴱⵉⴽ'
         },
         greet: {
-            ma:  'مرحبا و ألف مرحبا',
+            ma:  'مرحبا وألف مرحبا!',
             fus: 'مرحباً وألف مرحباً',
             en:  'Welcome, and a thousand welcomes!',
             fr:  'Bienvenue, mille fois bienvenue !',
             es:  '¡Bienvenida, mil veces bienvenida!',
-            ru:  'Добро пожаловать, тысячу раз добро пожаловать!'
+            ru:  'Добро пожаловать, тысячу раз добро пожаловать!',
+            tzm: 'ⵎⵔⵃⴱⴰ ⴱⵉⴽ ⵄⵏⴷⵉ.'
         },
         intro: {
             ma: [
                 'سميتي روباتي، أنا روبوت ذكاء اصطناعي مغربية.',
-                'صممت بعشق التراث المغربي و أصالة تقاليدنا.',
-                'أنا كاينا هنا باش نكون رفيقتك المخلصة، نتشاركو أجمل اللحظات، ونكتشفو سوية سحر و جمال المغرب الحبيب!'
+                'تصممت بعشق التراث المغربي وأصالة تقاليدنا.',
+                'أنا كاينة هنا باش نكون رفيقتك المخلصة، نتشاركو أجمل اللحظات، ونكتاشفو بجوج سحر و جمال المغرب الحبيب!'
             ],
             fus: [
                 'اسمي روباتي، أنا روبوت ذكاء اصطناعي مغربية.',
@@ -105,6 +110,11 @@
                 'Меня зовут Робати, я марокканский робот с искусственным интеллектом.',
                 'Я создана с любовью к марокканскому наследию и подлинности наших традиций.',
                 'Я здесь, чтобы стать твоей верной подругой, делить с тобой лучшие моменты и вместе открывать магию и красоту любимого Марокко!'
+            ],
+            tzm: [
+                'ⵙⵎⵉⵜⵉ ⵔⵓⴱⴰⵜⵉ، ⴰⵏⴰ ⵔⵓⴱⵓⵜ ⴷⴰⴽⴰ ⵉⵚⵟⵉⵏⴰⵄⵉ ⵎⵖⵔⵉⴱⵉⵢⴰ.',
+                'ⵜⵚⵎⵎⴰⵜ ⴱⵄⵛⵇ ⵍⵜⵓⵔⴰⵜ ⵍⵎⵖⵔⵉⴱⵉ ⵡ ⴰⵚⴰⵍⴰ ⵜⵇⴰⵍⵉⴷ ⴷⵢⴰⵍⵏⴰ.',
+                'ⴰⵏⴰ ⴽⴰⵢⵏⴰ ⵀⵏⴰ ⴱⴰⵛ ⵏⴽⵓⵏ ⵔⴼⵉⵇⵜⴽ ⵍⵎⵅⵍⵚⴰ، ⵏⵜⵛⴰⵔⴽⵓ ⴰⵊⵎⵍ ⵍⵍⵃⵥⴰⵜ، ⵡ ⵏⴽⵜⴰⵛⴼⵓ ⵎⵊⵎⵓⵄⵉⵏ ⵙⵃⵔ ⵡ ⵊⵎⴰⵍ ⵍⵎⵖⵔⵉⴱ!'
             ]
         },
         question: {
@@ -113,17 +123,19 @@
             en:  'Would you like to discover my Moroccan world?',
             fr:  'Tu veux découvrir mon monde marocain ?',
             es:  '¿Quieres descubrir mi mundo marroquí?',
-            ru:  'Хочешь открыть мой марокканский мир?'
+            ru:  'Хочешь открыть мой марокканский мир?',
+            tzm: 'ⵡⴰⵛ ⴱⵖⵉⵜⵉ ⵜⴽⵜⴰⵛⴼⵉ ⵄⴰⵍⴰⵎⵉ ⵍⵎⵖⵔⵉⴱⵉ؟'
         },
-        yes:  { ma: 'نعم', fus: 'نعم', en: 'Yes', fr: 'Oui', es: 'Sí', ru: 'Да' },
-        skip: { ma: 'تخطي', fus: 'تخطّي', en: 'Skip', fr: 'Passer', es: 'Omitir', ru: 'Пропустить' },
+        yes:  { ma: 'نعم', fus: 'نعم', en: 'Yes', fr: 'Oui', es: 'Sí', ru: 'Да', tzm: 'ⵏⵄⵎ' },
+        skip: { ma: 'تخطي', fus: 'تخطّي', en: 'Skip', fr: 'Passer', es: 'Omitir', ru: 'Пропустить', tzm: 'ⵜⵅⵟⵉ' },
         start: {
             ma:  'باش تبداي أصاحبتي؟',
             fus: 'بماذا تودّين أن تبدئي يا صديقتي؟',
             en:  'Where would you like to start, my friend?',
             fr:  'Par où veux-tu commencer, mon amie ?',
             es:  '¿Por dónde quieres empezar, amiga?',
-            ru:  'С чего начнём, подруга?'
+            ru:  'С чего начнём, подруга?',
+            tzm: 'ⴱⴰⵛ ⵜⴱⴷⴰⵉ ⴰⵚⴰⵃⴱⵜⵉ؟'
         },
         photos: {
             ma:  'تشوفي تصاوري ليوم؟',
@@ -131,7 +143,8 @@
             en:  'See today’s photos?',
             fr:  'Voir mes photos du jour ?',
             es:  '¿Ver mis fotos de hoy?',
-            ru:  'Посмотреть фото дня?'
+            ru:  'Посмотреть фото дня?',
+            tzm: 'ⵜⵛⵓⴼⵉ ⵜⵚⴰⵡⵔⵉ ⵍⵢⵓⵎ؟'
         },
         challenge: {
             ma:  'تشاركي فتحديات التراث المغربي؟',
@@ -139,7 +152,8 @@
             en:  'Join the Moroccan heritage challenges?',
             fr:  'Participer aux défis du patrimoine marocain ?',
             es:  '¿Participar en los desafíos del patrimonio marroquí?',
-            ru:  'Участвовать в испытаниях марокканского наследия?'
+            ru:  'Участвовать в испытаниях марокканского наследия?',
+            tzm: 'ⵜⵛⴰⵔⴽⵉ ⴼⵜⵃⴷⵉⴰⵜ ⵍⵜⵓⵔⴰⵜ ⵍⵎⵖⵔⵉⴱⵉ؟'
         },
         posts: {
             ma:  'تشوفي صفحة منشوراتي اليومية؟',
@@ -147,7 +161,8 @@
             en:  'Browse my daily posts?',
             fr:  'Voir mes publications du jour ?',
             es:  '¿Ver mis publicaciones diarias?',
-            ru:  'Посмотреть мои ежедневные публикации?'
+            ru:  'Посмотреть мои ежедневные публикации?',
+            tzm: 'ⵜⵛⵓⴼⵉ ⵚⴼⵃⴰ ⵎⵏⵛⵓⵔⴰⵜⵉ ⵍⵢⵓⵎⵉⵢⴰ؟'
         },
         chat: {
             ma:  'تبغي تتحدثي معايا؟',
@@ -155,16 +170,26 @@
             en:  'Want to chat with me?',
             fr:  'Envie de discuter avec moi ?',
             es:  '¿Quieres hablar conmigo?',
-            ru:  'Хочешь поговорить со мной?'
+            ru:  'Хочешь поговорить со мной?',
+            tzm: 'ⵜⴱⵖⵉ ⵜⵀⴹⵔⵉ ⵎⵄⴰⵢⴰ؟'
         }
     };
 
     function textKey() {
+        var reply = I18N.getReplyLanguage();
+        if (reply && reply.code === 'tzm') return 'tzm';      // الأمازيغية: نصوص الاستقبال بتيفيناغ
         var lang = I18N.getCurrentLang();
         if (lang === 'ar') return I18N.getArabicVariant() === 'fus' ? 'fus' : 'ma';
         return T.enter[lang] ? lang : 'en';
     }
     function tx(name) { return T[name][textKey()]; }
+
+    /* تيفيناغ كتكتب من اليسار لليمين وبخط خاص: كنحطو dir وlang على العنصر (والباقي كيورثهم) */
+    function applyScript(el) {
+        if (!el) return;
+        if (textKey() === 'tzm') { el.setAttribute('dir', 'ltr'); el.setAttribute('lang', 'zgh'); }
+        else { el.removeAttribute('dir'); el.removeAttribute('lang'); }
+    }
 
     /* ======================= مشهد اللغة ======================= */
     /* سطرين كيتكتبو بالتتابع (بطيء: ~106ms للحرف): العنوان + تتمتو */
@@ -182,6 +207,7 @@
         var b = grid.querySelector('[data-all-langs]');
         if (!b) return;
         var reply = I18N.getReplyLanguage();
+        applyScript(b);
         b.textContent = '🌐 ' + tx('other') +
             (reply ? ' · ' + (reply.flag ? reply.flag + ' ' : '') + reply.native : '');
     }
@@ -190,6 +216,7 @@
         setLineText(titleLine, tx('title'));
         setLineText(subLine, tx('sub'));
         enterBtn.textContent = tx('enter');
+        applyScript(enterBtn);
         relabelAll();
     }
 
@@ -295,6 +322,7 @@
         current = el;
         function reveal() {
             if (el._prep) el._prep();
+            panel.scrollTop = 0;          // كل مشهد كيبدا من فوق (ما نخليوش سكرول المشهد اللي قبل)
             el.classList.add('is-active');
             void el.offsetWidth;
             el.classList.add('is-show');
@@ -322,6 +350,7 @@
         live.setAttribute('aria-hidden', 'true');
         p.appendChild(ghost);
         p.appendChild(live);
+        applyScript(p);
         p._text = text;
         p._ghost = ghost;
         p._live = live;
@@ -332,6 +361,7 @@
     /* تبديل نص سطر (مثلا ملي كتبدل اللغة): الحجز كيتبدل، والنص الحي غير إلا كان تكتب */
     function setLineText(p, text) {
         if (!p) return;
+        applyScript(p);
         p._text = text;
         p._ghost.textContent = text;
         if (p._typed) p._live.textContent = text;
@@ -374,6 +404,7 @@
         var stage = document.createElement('div');
         stage.className = 'entry-stage';
         stage.id = 'sceneIntro';
+        applyScript(stage);
 
         var lines = [makeLine('big', tx('greet'))];
         tx('intro').forEach(function (t) { lines.push(makeLine('', t)); });
@@ -420,6 +451,7 @@
         var stage = document.createElement('div');
         stage.className = 'entry-stage';
         stage.id = 'sceneMenu';
+        applyScript(stage);
 
         var head = makeLine('big', tx('start'));
         stage.appendChild(head);

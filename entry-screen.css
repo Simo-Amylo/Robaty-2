@@ -172,7 +172,7 @@ html.entry-first .entry-panel { display: flex; }
 
 /* ---------- الكتابة باليد (مشهد التعريف + مشهد البداية) ---------- */
 .entry-hand {
-    font-family: "Caveat", "Aref Ruqaa", "Segoe UI", Tahoma, cursive;
+    font-family: "Caveat", "Aref Ruqaa", "Noto Sans Tifinagh", "Segoe UI", Tahoma, cursive;
     color: #f5ecdc;
     text-align: center;
     font-size: 19px;
@@ -316,3 +316,15 @@ html.entry-first .entry-panel { display: flex; }
     #splash.chosen .entry-enter::after { animation: none; display: none; }
     .entry-stage, .entry-choices, .entry-menu-btn, .entry-menu-skip, .entry-enter { transition: opacity .2s ease; transform: none; }
 }
+
+/* الأمازيغية (تيفيناغ): خط خاص + حروف أخف */
+.entry-panel :lang(zgh) {
+    font-family: "Noto Sans Tifinagh", "Segoe UI", system-ui, sans-serif;
+}
+
+/* حروف تيفيناغ أعرض: كنصغروها شوية باش النص يتسع */
+.entry-panel .entry-hand:lang(zgh)       { font-size: 16px; line-height: 1.55; }
+.entry-panel .entry-hand.big:lang(zgh)   { font-size: 21px; }
+.entry-panel .entry-head-title:lang(zgh) { font-size: 16px; }
+.entry-panel .entry-head-sub:lang(zgh)   { font-size: 14px; }
+.entry-panel .entry-menu-btn:lang(zgh)   { font-size: 14px; }

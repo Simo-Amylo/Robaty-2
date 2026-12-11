@@ -199,6 +199,29 @@ const COUNTRIES_RU = [
     ['TM', 'Туркменистан', 'Turkmenistan', 'تركمانستان']
 ];
 
+const COUNTRIES_ES = [
+    ['MX', 'México', 'Mexico', 'المكسيك'],
+    ['GT', 'Guatemala', 'Guatemala', 'غواتيمالا'],
+    ['HN', 'Honduras', 'Honduras', 'هندوراس'],
+    ['SV', 'El Salvador', 'El Salvador', 'السلفادور'],
+    ['NI', 'Nicaragua', 'Nicaragua', 'نيكاراغوا'],
+    ['CR', 'Costa Rica', 'Costa Rica', 'كوستاريكا'],
+    ['PA', 'Panamá', 'Panama', 'بنما'],
+    ['CU', 'Cuba', 'Cuba', 'كوبا'],
+    ['DO', 'República Dominicana', 'Dominican Republic', 'جمهورية الدومينيكان'],
+    ['CO', 'Colombia', 'Colombia', 'كولومبيا'],
+    ['VE', 'Venezuela', 'Venezuela', 'فنزويلا'],
+    ['EC', 'Ecuador', 'Ecuador', 'الإكوادور'],
+    ['PE', 'Perú', 'Peru', 'بيرو'],
+    ['BO', 'Bolivia', 'Bolivia', 'بوليفيا'],
+    ['CL', 'Chile', 'Chile', 'تشيلي'],
+    ['AR', 'Argentina', 'Argentina', 'الأرجنتين'],
+    ['UY', 'Uruguay', 'Uruguay', 'أوروغواي الأوروغواي الأورغواي'],
+    ['ES', 'España', 'Spain', 'إسبانيا اسبانيا'],
+    ['PR', 'Puerto Rico', 'Puerto Rico', 'بورتوريكو'],
+    ['PY', 'Paraguay', 'Paraguay', 'باراغواي']
+];
+
 function buildCountryEntries(rows, ui) {
     return rows.map(r => ({
         code: 'country-' + r[0], native: r[1], en: r[2], ar: r[3],
@@ -215,8 +238,7 @@ const UI_LANGUAGES = [
       aliases: 'United Kingdom UK Britain England USA United States America Ireland Australia New Zealand بريطانيا انجلترا المملكة المتحدة الولايات المتحدة أمريكا ايرلندا أيرلندا أستراليا نيوزيلندا' },
     { code: 'ui-fr', native: 'Français', en: 'French', ar: 'الفرنسية', flag: '🇫🇷', ui: 'fr',
       aliases: 'France فرنسا' },
-    { code: 'ui-es', native: 'Español', en: 'Spanish', ar: 'الإسبانية', flag: '🇪🇸', ui: 'es',
-      aliases: 'Spain España Mexico México Argentina Colombia Chile Peru Perú Venezuela Ecuador Guatemala Cuba Bolivia Dominican Republic Honduras Paraguay El Salvador Nicaragua Costa Rica Panama Panamá Uruguay Puerto Rico إسبانيا اسبانيا المكسيك الأرجنتين كولومبيا تشيلي بيرو فنزويلا الإكوادور غواتيمالا كوبا بوليفيا الدومينيكان هندوراس باراغواي السلفادور نيكاراغوا كوستاريكا بنما أوروغواي بورتوريكو' },
+    { code: 'ui-es', native: 'Español', en: 'Spanish', ar: 'الإسبانية', flag: '🇪🇸', ui: 'es'},
     { code: 'ui-ma', native: 'المغربية', en: 'Moroccan Arabic (Darija)', ar: 'الدارجة المغربية', flag: '🇲🇦', ui: 'ar', variant: 'ma',
       aliases: 'Morocco Maroc Darija Moroccan المغرب' },
     { code: 'ui-ar', native: 'العربية', en: 'Arabic (Modern Standard)', ar: 'العربية الفصحى', flag: '🌍', ui: 'ar', variant: 'fus',
@@ -225,7 +247,8 @@ const UI_LANGUAGES = [
 
 /* باقي اللغات + الدول: مرتبين بالأبجدية الإنجليزية */
 const OTHER_ENTRIES = ALL_LANGUAGES
-    .concat(buildCountryEntries(COUNTRIES_FR, 'fr'), buildCountryEntries(COUNTRIES_RU, 'ru'))
+    .concat(buildCountryEntries(COUNTRIES_FR, 'fr'), buildCountryEntries(COUNTRIES_RU, 'ru'),
+            buildCountryEntries(COUNTRIES_ES, 'es'))
     .sort((a, b) => a.en.localeCompare(b.en));
 
 /* القائمة الكاملة: اللغات الستة، الأمازيغية، اللهجات العربية، ثم باقي اللغات والدول */
