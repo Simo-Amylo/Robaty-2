@@ -18,12 +18,12 @@
     var glow = splash && splash.querySelector('.splash-glow');
     var panel = document.getElementById('entryPanel');
     var sceneLang = document.getElementById('sceneLang');
-    var titleEl = document.getElementById('entryTitle');
+    var headEl = document.getElementById('entryHead');
     var grid = document.getElementById('languageOptions');
     var enterBtn = document.getElementById('entryEnter');
 
     // إلا نقص شي حاجة، ما نعلنوش الجاهزية: السبلاش القديم كيسد بوحدو بعد 9 ثواني
-    if (!I18N || !splash || !top || !panel || !sceneLang || !titleEl || !grid || !enterBtn) return;
+    if (!I18N || !splash || !top || !panel || !sceneLang || !headEl || !grid || !enterBtn) return;
     window.__robatyEntryReady = true;
 
     /* الوجهات (غير هنا إلا تبدلات سميات الصفحات) */
@@ -42,6 +42,14 @@
             fr:  '🌐 Choisis ta langue et ton dialecte préférés',
             es:  '🌐 Elige tu idioma y dialecto preferidos',
             ru:  '🌐 Выбери любимый язык и диалект'
+        },
+        sub: {
+            ma:  'لأتكلم معك بها 🤍',
+            fus: 'لأتكلم معكِ بها 🤍',
+            en:  'so I can talk to you in them 🤍',
+            fr:  'afin que je te parle avec 🤍',
+            es:  'para hablar contigo en ellos 🤍',
+            ru:  'чтобы я говорила с тобой на них 🤍'
         },
         other: {
             ma:  'اختاري لغة أخرى',
@@ -159,6 +167,17 @@
     function tx(name) { return T[name][textKey()]; }
 
     /* ======================= مشهد اللغة ======================= */
+    /* سطرين كيتكتبو بالتتابع (بطيء: ~106ms للحرف): العنوان + تتمتو */
+    var LANG_TYPE_MS = 106;
+    var titleLine = null, subLine = null;
+    (function buildHead() {
+        // makeLine/typeLine معرّفين تحت (function hoisting)
+        titleLine = makeLine('entry-head-title', T.title.ma, true);
+        subLine = makeLine('entry-head-sub', T.sub.ma, true);
+        headEl.appendChild(titleLine);
+        headEl.appendChild(subLine);
+    })();
+
     function relabelAll() {
         var b = grid.querySelector('[data-all-langs]');
         if (!b) return;
@@ -168,7 +187,8 @@
     }
 
     function refreshTexts() {
-        titleEl.textContent = tx('title');
+        setLineText(titleLine, tx('title'));
+        setLineText(subLine, tx('sub'));
         enterBtn.textContent = tx('enter');
         relabelAll();
     }
@@ -272,6 +292,7 @@
         var prev = current;
         current = el;
         function reveal() {
+            if (el._prep) el._prep();
             el.classList.add('is-active');
             void el.offsetWidth;
             el.classList.add('is-show');
@@ -288,9 +309,9 @@
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, reduced ? 0 : ms); }); }
 
     /* سطر "كيتكتب": النص الكامل مخبي (كيحجز المكان) والنص الحي كيتكتب فوقو حرف بحرف */
-    function makeLine(cls, text) {
+    function makeLine(cls, text, plain) {
         var p = document.createElement('p');
-        p.className = 'entry-line entry-hand ' + (cls || '');
+        p.className = 'entry-line ' + (plain ? '' : 'entry-hand ') + (cls || '');
         var ghost = document.createElement('span');
         ghost.className = 'ghost';
         ghost.textContent = text;
@@ -300,18 +321,32 @@
         p.appendChild(ghost);
         p.appendChild(live);
         p._text = text;
+        p._ghost = ghost;
         p._live = live;
+        p._typed = false;
         return p;
     }
 
+    /* تبديل نص سطر (مثلا ملي كتبدل اللغة): الحجز كيتبدل، والنص الحي غير إلا كان تكتب */
+    function setLineText(p, text) {
+        if (!p) return;
+        p._text = text;
+        p._ghost.textContent = text;
+        if (p._typed) p._live.textContent = text;
+    }
+
     var skipTyping = false;
-    function typeLine(p) {
+    function typeLine(p, speed) {
         return new Promise(function (resolve) {
             var chars = Array.from(p._text), i = 0;
             (function tick() {
-                if (skipTyping || reduced || i >= chars.length) { p._live.textContent = p._text; return resolve(); }
+                if (skipTyping || reduced || i >= chars.length) {
+                    p._live.textContent = p._text;
+                    p._typed = true;
+                    return resolve();
+                }
                 p._live.textContent = chars.slice(0, ++i).join('');
-                setTimeout(tick, 34);
+                setTimeout(tick, speed || 34);
             })();
         });
     }
@@ -363,6 +398,7 @@
     function openIntro() {
         var run = ++introRun;
         var s = buildIntro();
+        s.stage._prep = function () { setPanelTop(TOUR_SCALE, 10); };   // اللوحة كتطلع غير ملي كيختفى مشهد اللغة
         skipTyping = false;
         showScene(s.stage, function () {
             (async function () {
@@ -430,48 +466,82 @@
         entering = true;
         enterBtn.disabled = true;
         store('robaty_entry_done', '1');
-        placeTop(TOUR_SCALE);      // الصورة كتصغر شوية أخرى باش يتسع نص التعريف
+        placeTop(TOUR_SCALE, 700);      // الصورة كتصغر شوية أخرى باش يتسع نص التعريف
         openIntro();
     });
 
     /* ======================= الانتقال: الصورة + الهالة كيطلعو للفوق ======================= */
     var TOP_MARGIN = 28;
+    var MOVE_MS = 1800;                 // حركة الصورة من الوسط للأعلى
     var topRect = null;
 
-    /* كيحط المجموعة (الصورة + الاسم + الجملة + الهالة) بحجم scale، وكيحرك اللوحة لتحتها */
-    function placeTop(scale) {
-        var dy = TOP_MARGIN - topRect.top;
-        top.style.transform = 'translateY(' + dy + 'px) scale(' + scale + ')';
-        panel.style.top = Math.round(TOP_MARGIN + topRect.height * scale + 10) + 'px';
+    /* كيحط المجموعة (الصورة + الاسم + الجملة + الهالة) بحجم scale. ms = مدة الحركة */
+    function placeTop(scale, ms) {
+        var dur = (reduced ? 0 : ms) + 'ms';
+        top.style.transition = 'transform ' + dur + ' cubic-bezier(.45,.05,.2,1)';
+        top.style.transform = 'translateY(' + (TOP_MARGIN - topRect.top) + 'px) scale(' + scale + ')';
         if (glow) {
             /* الهالة كتتبع مركز الصورة (121px من فوق المجموعة) */
-            var logoCenter = TOP_MARGIN + 121 * scale;
-            glow.style.translate = '0 ' + Math.round(logoCenter - window.innerHeight / 2) + 'px';
+            glow.style.transition = 'translate ' + dur + ' cubic-bezier(.45,.05,.2,1), scale ' + dur + ' cubic-bezier(.45,.05,.2,1)';
+            glow.style.translate = '0 ' + Math.round(TOP_MARGIN + 121 * scale - window.innerHeight / 2) + 'px';
             glow.style.scale = String(scale);
         }
+    }
+    /* اللوحة كتبدا تحت المجموعة بمسافة gap */
+    function setPanelTop(scale, gap) {
+        panel.style.top = Math.round(TOP_MARGIN + topRect.height * scale + gap) + 'px';
     }
 
     /* مرحلة اللغة: كيصغر غير بـ10%. مرحلة الجولة: كيصغر أكثر باش النص يتسع */
     var LANG_SCALE = window.innerHeight < 680 ? 0.75 : 0.9;
     var TOUR_SCALE = window.innerHeight < 680 ? 0.5 : 0.6;
 
+    /* الفراغ بين العناصر = ارتفاع زر لغة (كيتقاس من الشاشة) */
+    function measureGap() {
+        var b = grid.querySelector('.lang-option');
+        var h = b ? Math.round(b.getBoundingClientRect().height) : 0;
+        var gap = h >= 30 ? h : 44;
+        panel.style.setProperty('--entry-gap', gap + 'px');
+        return gap;
+    }
+
+    /* مشهد اللغة: العنوان ← تتمتو ← لوحة اللغات (بالتتابع بعد ما تسالي الحركة) */
+    function runLangIntro() {
+        skipTyping = false;
+        (async function () {
+            await typeLine(titleLine, LANG_TYPE_MS);
+            await sleep(250);
+            await typeLine(subLine, LANG_TYPE_MS);
+            await sleep(350);
+            grid.classList.add('show');
+        })();
+    }
+
     document.addEventListener('splash:entry', function () {
         splash.removeAttribute('aria-hidden');
         refreshTexts();
         topRect = top.getBoundingClientRect();
-
+        var gap = measureGap();
         var resume = root.classList.contains('entry-resume');
-        placeTop(resume ? TOUR_SCALE : LANG_SCALE);
+
+        if (resume) {
+            placeTop(TOUR_SCALE, MOVE_MS);
+            setPanelTop(TOUR_SCALE, 10);
+        } else {
+            placeTop(LANG_SCALE, MOVE_MS);
+            setPanelTop(LANG_SCALE, gap);     // فراغ بحجم زر تحت «سفيرة التراث المغربي»
+        }
 
         splash.classList.add('entry-on');
-        if (reduced) { top.style.transition = 'none'; if (glow) glow.style.transition = 'none'; }
 
-        // رجعات للجولة بعد ما اختارت اللغة: كنقفزو لمشهد التعريف
         if (resume) {
+            // رجعات للجولة بعد ما اختارات اللغة: كنقفزو لمشهد التعريف
             splash.classList.add('chosen');
-            sceneLang.classList.remove('is-active', 'is-show');   // مشهد اللغة ما كيبانش فالرجوع للجولة
+            sceneLang.classList.remove('is-active', 'is-show');
             current = null;
-            setTimeout(openIntro, reduced ? 0 : 550);
+            setTimeout(openIntro, reduced ? 0 : MOVE_MS + 150);
+        } else {
+            setTimeout(runLangIntro, reduced ? 0 : MOVE_MS + 150);   // الكتابة كتبدا بعد ما تسالي الحركة
         }
     }, { once: true });
 

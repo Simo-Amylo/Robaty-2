@@ -16,7 +16,7 @@
 }
 #splash.entry-on .splash-top {
     will-change: transform;
-    transition: transform .45s cubic-bezier(.45, .05, .2, 1);
+    transition: transform 1.8s cubic-bezier(.45, .05, .2, 1);
 }
 
 /* ---------- الهالة: كتبان مع الجملة، كتتنفس، وكتطلع مع الصورة ---------- */
@@ -27,7 +27,7 @@ html.entry-first #splash.go .splash-glow {
 }
 #splash.entry-on .splash-glow {
     /* translate/scale خاصين (ماشي transform) باش ما يتعارضوش مع أنيميشن التنفس */
-    transition: translate .45s cubic-bezier(.45, .05, .2, 1), scale .45s cubic-bezier(.45, .05, .2, 1);
+    transition: translate 1.8s cubic-bezier(.45, .05, .2, 1), scale 1.8s cubic-bezier(.45, .05, .2, 1);
 }
 @keyframes entryGlowBreath {
     0%, 100% { transform: scale(1);    opacity: .75; }
@@ -47,6 +47,7 @@ html.entry-first #splash.go .splash-logo {
 
 /* ---------- اللوحة: المشاهد كتتوسط فالمساحة اللي تحت الصورة ---------- */
 .entry-panel {
+    --entry-gap: 44px;
     display: none;
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -74,27 +75,29 @@ html.entry-first .entry-panel { display: flex; }
 .entry-stage.is-show { opacity: 1; }
 
 /* ---------- مشهد اللغة ---------- */
-#sceneLang { position: relative; top: 22px; }
-@media (max-height: 700px) { #sceneLang { top: 0; } }
-.entry-title {
-    margin: 0 auto 16px;
-    text-align: center;
+#sceneLang { margin: 0 auto auto; }          /* كيبدا من تحت الفراغ ديال الصورة، ماشي متوسط */
+
+.entry-head .entry-line { margin: 0; text-align: center; }
+.entry-head-title {
     font: 700 19px/1.5 Cairo, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
     color: #e5b35c;
-    clip-path: inset(-24px 0 -24px 100%);
 }
-html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
-#splash.entry-on .entry-title { animation: reveal 1.6s steps(26, end) .5s forwards; }
+.entry-head-sub {
+    font: 500 16px/1.5 Cairo, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    color: #f5ecdc;
+}
 
 #splash .lang-options {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
+    margin-top: var(--entry-gap);
     opacity: 0;
     transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity .7s ease, transform .7s ease;
 }
-#splash.entry-on .lang-options { animation: entryRise .6s ease 2.2s forwards; }
-@keyframes entryRise { to { opacity: 1; transform: none; } }
+#splash .lang-options.show { opacity: 1; transform: none; pointer-events: auto; }
 
 #splash .lang-option {
     flex: none;
@@ -141,14 +144,15 @@ html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
 .entry-enter {
     position: relative;
     overflow: hidden;
-    margin-top: 18px;
+    margin-top: var(--entry-gap);
+    font-size: 20.4px;                 /* +20% */
     opacity: 0;
     transform: translateY(8px);
     pointer-events: none;
     transition: opacity .5s ease, transform .5s ease;
 }
 #splash.chosen .entry-enter { opacity: 1; transform: none; pointer-events: auto; }
-/* إضاءة عابرة بطيئة، كتعاود كل 4 ثواني (من ملي كيبان الزر) */
+/* إضاءة عابرة بطيئة (العبور 3.6 ثواني)، كتعاود كل 7 ثواني (من ملي كيبان الزر) */
 .entry-enter::after {
     content: '';
     position: absolute;
@@ -158,10 +162,10 @@ html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
     transform: translateX(-160%) skewX(-20deg);
     pointer-events: none;
 }
-#splash.chosen .entry-enter::after { animation: entrySheen 4s ease-in-out 1s infinite; }
+#splash.chosen .entry-enter::after { animation: entrySheen 7s ease-in-out 1s infinite; }
 @keyframes entrySheen {
     0%        { transform: translateX(-160%) skewX(-20deg); }
-    45%, 100% { transform: translateX(380%)  skewX(-20deg); }
+    51%, 100% { transform: translateX(380%)  skewX(-20deg); }
 }
 .entry-enter:active, .entry-yes:active { filter: brightness(1.08); }
 .entry-enter:disabled { opacity: .7; }
@@ -308,8 +312,7 @@ html[dir="ltr"] .entry-title { clip-path: inset(-24px 100% -24px 0); }
     #splash.entry-on .splash-top, #splash.entry-on .splash-glow { transition: none; }
     html.entry-first #splash.go .splash-glow,
     html.entry-first #splash.go .splash-logo { animation: none; opacity: 1; }
-    .entry-title, html[dir="ltr"] .entry-title { clip-path: none; animation: none !important; }
-    #splash .lang-options { opacity: 1; transform: none; animation: none !important; }
+    #splash .lang-options { transition: opacity .2s ease; transform: none; }
     #splash.chosen .entry-enter::after { animation: none; display: none; }
     .entry-stage, .entry-choices, .entry-menu-btn, .entry-menu-skip, .entry-enter { transition: opacity .2s ease; transform: none; }
 }
