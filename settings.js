@@ -80,11 +80,9 @@
         var list = overlay.querySelector('#pickerList');
 
         function render(filter) {
-            var q = (filter || '').trim().toLowerCase();
             var reply = i18n.getReplyLanguage();
             var items = i18n.getAllLanguages().filter(function (l) {
-                return !q || l.native.toLowerCase().indexOf(q) > -1 || l.en.toLowerCase().indexOf(q) > -1 ||
-                    (l.label || '').toLowerCase().indexOf(q) > -1;
+                return i18n.matchLanguage(l, filter);
             });
 
             list.innerHTML = '';
@@ -100,7 +98,12 @@
             items.forEach(function (l) {
                 var btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'lang-option' + (reply && reply.code === l.code ? ' active' : '');
+                /* اللغات الستة: مختارة إلا كانت هي لغة التطبيق. الدول ما كنبينوش ليها اختيار (بلدان بزاف كيشتركو فنفس اللغة) */
+                var isActive = l.ui
+                    ? (!l.country && !reply && i18n.getCurrentLang() === l.ui &&
+                        (!l.variant || i18n.getArabicVariant() === l.variant))
+                    : (reply && reply.code === l.code);
+                btn.className = 'lang-option' + (isActive ? ' active' : '');
                 var second = l.label || l.en;
                 btn.textContent = (l.flag ? l.flag + '  ' : '') + l.native + (l.native.toLowerCase() === second.toLowerCase() ? '' : ' · ' + second);
                 btn.addEventListener('click', function () {

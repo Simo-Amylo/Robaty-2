@@ -239,11 +239,9 @@
     }
 
     function renderList(filter) {
-        var q = (filter || '').trim().toLowerCase();
         var reply = I18N.getReplyLanguage();
         var items = I18N.getAllLanguages().filter(function (l) {
-            return !q || l.native.toLowerCase().indexOf(q) > -1 || l.en.toLowerCase().indexOf(q) > -1 ||
-                (l.label || '').toLowerCase().indexOf(q) > -1;
+            return I18N.matchLanguage(l, filter);
         });
 
         listEl.innerHTML = '';
@@ -258,7 +256,11 @@
         items.forEach(function (l) {
             var b = document.createElement('button');
             b.type = 'button';
-            b.className = 'entry-picker-item' + (reply && reply.code === l.code ? ' active' : '');
+            var isActive = !splash.classList.contains('chosen') ? false : l.ui   // قبل ما تختار: ما كنبينوش اللغة المكتشفة
+                ? (!l.country && !reply && I18N.getCurrentLang() === l.ui &&
+                    (!l.variant || I18N.getArabicVariant() === l.variant))
+                : (reply && reply.code === l.code);
+            b.className = 'entry-picker-item' + (isActive ? ' active' : '');
             var second = l.label || l.en;
             b.textContent = (l.flag ? l.flag + '  ' : '') + l.native +
                 (l.native.toLowerCase() === second.toLowerCase() ? '' : ' · ' + second);

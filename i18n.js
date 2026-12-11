@@ -93,7 +93,7 @@ const ALL_LANGUAGES = [
     { code: 'el', native: 'Ελληνικά', en: 'Greek', flag: '🇬🇷' },
     { code: 'gu', native: 'ગુજરાતી', en: 'Gujarati', flag: '🇮🇳' },
     { code: 'ha', native: 'Hausa', en: 'Hausa', flag: '🇳🇬' },
-    { code: 'he', native: 'עברית', en: 'Hebrew', flag: '🇮🇱', rtl: true },
+    { code: 'he', native: 'עברית', en: 'Hebrew', flag: '🇮🇱', rtl: true, ar: 'العبرية إسرائيل', aliases: 'Israel ישראל' },
     { code: 'hi', native: 'हिन्दी', en: 'Hindi', flag: '🇮🇳' },
     { code: 'hu', native: 'Magyar', en: 'Hungarian', flag: '🇭🇺' },
     { code: 'is', native: 'Íslenska', en: 'Icelandic', flag: '🇮🇸' },
@@ -143,7 +143,114 @@ const ALL_LANGUAGES = [
 ];
 
 /* القائمة الكاملة كما كتبان للمستخدمة: الأمازيغية، ثم اللهجات العربية، ثم باقي اللغات */
-const LANGUAGE_LIST = [AMAZIGH_LANGUAGE].concat(ARABIC_DIALECTS, ALL_LANGUAGES);
+/* ===== الدول =====
+   كل دولة كتبان فالقائمة بعلمها، واختيارها كيبدل لغة التطبيق ولغة Robaty فالمحادثات
+   لـ ui (الفرنسية ولا الروسية). الحقل ar = الاسم بالعربية (للبحث). */
+function isoFlag(iso) {
+    return String.fromCodePoint.apply(null, iso.toUpperCase().split('').map(c => 127397 + c.charCodeAt(0)));
+}
+
+/* [ISO, الاسم المحلي، بالإنجليزية، بالعربية] */
+const COUNTRIES_FR = [
+    ['BE', 'Belgique', 'Belgium', 'بلجيكا'],
+    ['CH', 'Suisse', 'Switzerland', 'سويسرا'],
+    ['LU', 'Luxembourg', 'Luxembourg', 'لوكسمبورغ'],
+    ['MC', 'Monaco', 'Monaco', 'موناكو'],
+    ['SN', 'Sénégal', 'Senegal', 'السنغال'],
+    ['CI', 'Côte d’Ivoire', 'Ivory Coast', 'ساحل العاج'],
+    ['ML', 'Mali', 'Mali', 'مالي'],
+    ['BF', 'Burkina Faso', 'Burkina Faso', 'بوركينا فاسو'],
+    ['NE', 'Niger', 'Niger', 'النيجر'],
+    ['GN', 'Guinée', 'Guinea', 'غينيا'],
+    ['BJ', 'Bénin', 'Benin', 'بنين'],
+    ['TG', 'Togo', 'Togo', 'توغو'],
+    ['CM', 'Cameroun', 'Cameroon', 'الكاميرون'],
+    ['GA', 'Gabon', 'Gabon', 'الغابون'],
+    ['CG', 'République du Congo', 'Republic of the Congo', 'جمهورية الكونغو'],
+    ['CD', 'RD Congo', 'DR Congo', 'جمهورية الكونغو الديمقراطية'],
+    ['CF', 'République centrafricaine', 'Central African Republic', 'جمهورية أفريقيا الوسطى'],
+    ['TD', 'Tchad', 'Chad', 'تشاد'],
+    ['GQ', 'Guinée équatoriale', 'Equatorial Guinea', 'غينيا الاستوائية'],
+    ['MG', 'Madagascar', 'Madagascar', 'مدغشقر'],
+    ['RW', 'Rwanda', 'Rwanda', 'رواندا'],
+    ['BI', 'Burundi', 'Burundi', 'بوروندي'],
+    ['DJ', 'Djibouti', 'Djibouti', 'جيبوتي'],
+    ['KM', 'Comores', 'Comoros', 'جزر القمر'],
+    ['SC', 'Seychelles', 'Seychelles', 'سيشيل'],
+    ['CA', 'Canada', 'Canada', 'كندا'],
+    ['HT', 'Haïti', 'Haiti', 'هايتي'],
+    ['VU', 'Vanuatu', 'Vanuatu', 'فانواتو']
+];
+
+const COUNTRIES_RU = [
+    ['BY', 'Беларусь', 'Belarus', 'بيلاروسيا'],
+    ['KZ', 'Казахстан', 'Kazakhstan', 'كازاخستان'],
+    ['KG', 'Кыргызстан', 'Kyrgyzstan', 'قيرغيزستان'],
+    ['TJ', 'Таджикистан', 'Tajikistan', 'طاجيكستان'],
+    ['UZ', 'Узбекистан', 'Uzbekistan', 'أوزبكستان'],
+    ['LV', 'Латвия', 'Latvia', 'لاتفيا'],
+    ['EE', 'Эстония', 'Estonia', 'إستونيا'],
+    ['LT', 'Литва', 'Lithuania', 'ليتوانيا'],
+    ['UA', 'Украина', 'Ukraine', 'أوكرانيا'],
+    ['MD', 'Молдова', 'Moldova', 'مولدوفا'],
+    ['AZ', 'Азербайджан', 'Azerbaijan', 'أذربيجان'],
+    ['AM', 'Армения', 'Armenia', 'أرمينيا'],
+    ['GE', 'Грузия', 'Georgia', 'جورجيا'],
+    ['TM', 'Туркменистан', 'Turkmenistan', 'تركمانستان']
+];
+
+function buildCountryEntries(rows, ui) {
+    return rows.map(r => ({
+        code: 'country-' + r[0], native: r[1], en: r[2], ar: r[3],
+        flag: isoFlag(r[0]), ui: ui, country: true
+    }));
+}
+
+/* اللغات الستة ديال التطبيق: خاصهم يبانو فالقائمة حتى هوما (للي ما ضغطاتش على الأزرار الستة).
+   aliases = أسماء دول كتهضر هاد اللغة (للبحث بإسم الدولة) */
+const UI_LANGUAGES = [
+    { code: 'ui-ru', native: 'Русский', en: 'Russian', ar: 'الروسية', flag: '🇷🇺', ui: 'ru',
+      aliases: 'Russia Россия روسيا' },
+    { code: 'ui-en', native: 'English', en: 'English', ar: 'الإنجليزية', flag: '🇬🇧', ui: 'en',
+      aliases: 'United Kingdom UK Britain England USA United States America Ireland Australia New Zealand بريطانيا انجلترا المملكة المتحدة الولايات المتحدة أمريكا ايرلندا أيرلندا أستراليا نيوزيلندا' },
+    { code: 'ui-fr', native: 'Français', en: 'French', ar: 'الفرنسية', flag: '🇫🇷', ui: 'fr',
+      aliases: 'France فرنسا' },
+    { code: 'ui-es', native: 'Español', en: 'Spanish', ar: 'الإسبانية', flag: '🇪🇸', ui: 'es',
+      aliases: 'Spain España Mexico México Argentina Colombia Chile Peru Perú Venezuela Ecuador Guatemala Cuba Bolivia Dominican Republic Honduras Paraguay El Salvador Nicaragua Costa Rica Panama Panamá Uruguay Puerto Rico إسبانيا اسبانيا المكسيك الأرجنتين كولومبيا تشيلي بيرو فنزويلا الإكوادور غواتيمالا كوبا بوليفيا الدومينيكان هندوراس باراغواي السلفادور نيكاراغوا كوستاريكا بنما أوروغواي بورتوريكو' },
+    { code: 'ui-ma', native: 'المغربية', en: 'Moroccan Arabic (Darija)', ar: 'الدارجة المغربية', flag: '🇲🇦', ui: 'ar', variant: 'ma',
+      aliases: 'Morocco Maroc Darija Moroccan المغرب' },
+    { code: 'ui-ar', native: 'العربية', en: 'Arabic (Modern Standard)', ar: 'العربية الفصحى', flag: '🌍', ui: 'ar', variant: 'fus',
+      aliases: 'Arabic Arabe Fusha MSA' }
+];
+
+/* باقي اللغات + الدول: مرتبين بالأبجدية الإنجليزية */
+const OTHER_ENTRIES = ALL_LANGUAGES
+    .concat(buildCountryEntries(COUNTRIES_FR, 'fr'), buildCountryEntries(COUNTRIES_RU, 'ru'))
+    .sort((a, b) => a.en.localeCompare(b.en));
+
+/* القائمة الكاملة: اللغات الستة، الأمازيغية، اللهجات العربية، ثم باقي اللغات والدول */
+const LANGUAGE_LIST = UI_LANGUAGES.concat([AMAZIGH_LANGUAGE], ARABIC_DIALECTS, OTHER_ENTRIES);
+
+/* البحث: كيتجاهل الحروف الكبيرة والتشكيل والهمزات واللهجات اللاتينية (é = e)، وكيقلب فكل الأسماء */
+function normalizeSearch(text) {
+    return String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[’'`\-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function matchLanguage(item, query) {
+    const q = normalizeSearch(query);
+    if (!q) return true;
+    const hay = normalizeSearch([item.native, item.en, item.label, item.ar, item.aliases, item.code].join(' '));
+    return q.split(' ').every(token => hay.indexOf(token) > -1);
+}
 
 
 /* الاسم ديال كل لغة بلغتها هي (ما كيتترجمش) */
@@ -2077,6 +2184,12 @@ function setReplyLanguage(code) {
     const item = LANGUAGE_LIST.find(l => l.code === code);
     if (!item) return;
 
+    /* لغة من اللغات الستة ولا دولة (الفرنسية/الروسية): الواجهة و Robaty كيتبدلو للغة ديالها مباشرة */
+    if (item.ui) {
+        setLanguage(item.ui, { variant: item.variant });
+        return;
+    }
+
     saveReplyLanguage({
         code: item.code,
         name: item.en,
@@ -2110,7 +2223,8 @@ window.RobatyI18n = {
     getReplyLanguage: getReplyLanguage,
     getAllLanguages: function () { return LANGUAGE_LIST.slice(); },
     setLanguage: setLanguage,
-    setReplyLanguage: setReplyLanguage
+    setReplyLanguage: setReplyLanguage,
+    matchLanguage: matchLanguage
 };
 
 
