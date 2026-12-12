@@ -32,7 +32,18 @@ const UI_AI_TRANSLATION = false;
 
 /* قائمة "جميع اللغات" (اسم اللغة بحروفها + بالإنجليزية للبحث) */
 /* الأمازيغية: دايما أول عنصر فالقائمة. label = الاسم اللي كيبان فالقائمة، و en = اسم اللغة اللي كيمشي للذكاء الاصطناعي */
-const AMAZIGH_LANGUAGE = { code: 'tzm', native: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', en: 'Tamazight (Amazigh, Tifinagh script)', label: 'الأمازيغية', flag: '🇲🇦', uiArabic: true };
+/* الأمازيغية: ثلاث لهجات مغربية. دابا Robaty كتجاوب بالدارجة المغربية مكتوبة بحروف تيفيناغ
+   (باش ما نخرجوش جمل أمازيغية فيها أخطاء)، وحتى تكون عندنا ترجمات موثوقة لكل لهجة. */
+const AMAZIGH_AI = 'الدارجة المغربية مكتوبة بالكامل بحروف تيفيناغ (ⵜⵉⴼⵉⵏⴰⵖ): نفس كلمات ونبرة الدارجة المغربية، لكن بحروف تيفيناغ فقط، بلا أي حرف عربي أو لاتيني (الإيموجي والأرقام وعلامات الترقيم مسموحة). مثال: «مرحبا بيك عندي» تتكتب «ⵎⵔⵃⴱⴰ ⴱⵉⴽ ⵄⵏⴷⵉ». جدول التحويل: ا/أ/ء/ة=ⴰ، ب=ⴱ، ت/ث=ⵜ، ج=ⵊ، ح=ⵃ، خ=ⵅ، د/ذ=ⴷ، ر=ⵔ، ز=ⵣ، س=ⵙ، ش=ⵛ، ص=ⵚ، ض=ⴹ، ط=ⵟ، ظ=ⵥ، ع=ⵄ، غ=ⵖ، ف=ⴼ، ق=ⵇ، ك=ⴽ، ل=ⵍ، م=ⵎ، ن=ⵏ، ه=ⵀ، و=ⵓ (حرف علة) ولا ⵡ (حرف ساكن)، ي=ⵉ (حرف علة) ولا ⵢ (حرف ساكن). كتفصلي الكلمات بفراغ وكتكتبي من اليسار لليمين.';
+const AMAZIGH_COMMON = { flag: '🇲🇦', uiArabic: true, ai: AMAZIGH_AI, ar: 'الأمازيغية', aliases: 'Amazigh Berber Imazighen بربر أمازيغ' };
+const AMAZIGH_LANGUAGES = [
+    Object.assign({ code: 'shi', native: 'ⵜⴰⵛⵍⵃⵉⵜ', en: 'Tashelhit (Souss, High Atlas)', label: 'تاشلحيت' }, AMAZIGH_COMMON,
+        { aliases: AMAZIGH_COMMON.aliases + ' Tachelhit Shilha Souss Agadir Taroudant Tiznit تاشلحيت الشلحة سوس أكادير تارودانت تيزنيت الأطلس الكبير' }),
+    Object.assign({ code: 'tzm', native: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', en: 'Tamazight (Central Atlas)', label: 'تمازيغت' }, AMAZIGH_COMMON,
+        { aliases: AMAZIGH_COMMON.aliases + ' Central Atlas Middle Atlas Khenifra Azilal Midelt Beni Mellal تمازيغت الأطلس المتوسط خنيفرة أزيلال ميدلت بني ملال' }),
+    Object.assign({ code: 'rif', native: 'ⵜⴰⵔⵉⴼⵉⵜ', en: 'Tarifit (Rif)', label: 'تاريفيت' }, AMAZIGH_COMMON,
+        { aliases: AMAZIGH_COMMON.aliases + ' Riffian Rif Nador Al Hoceima Berkane تاريفيت الريف الريفية الناظور الحسيمة بركان' })
+];
 
 /* اللهجات العربية: الواجهة كتبقى بالفصحى، و Robaty كتجاوب بلهجة البلد من أول رد.
    الحقل ai هو التعليمة اللي كتمشي للذكاء الاصطناعي (app.js). */
@@ -269,7 +280,7 @@ const OTHER_ENTRIES = ALL_LANGUAGES
     .sort((a, b) => a.en.localeCompare(b.en));
 
 /* القائمة الكاملة: اللغات الستة، الأمازيغية، اللهجات العربية، ثم باقي اللغات والدول */
-const LANGUAGE_LIST = UI_LANGUAGES.concat([AMAZIGH_LANGUAGE], ARABIC_DIALECTS, OTHER_ENTRIES);
+const LANGUAGE_LIST = UI_LANGUAGES.concat(AMAZIGH_LANGUAGES, ARABIC_DIALECTS, OTHER_ENTRIES);
 
 /* البحث: كيتجاهل الحروف الكبيرة والتشكيل والهمزات واللهجات اللاتينية (é = e)، وكيقلب فكل الأسماء */
 function normalizeSearch(text) {

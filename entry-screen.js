@@ -42,7 +42,7 @@
             fr:  '🌐 Choisis ta langue et ton dialecte préférés',
             es:  '🌐 Elige tu idioma y dialecto preferidos',
             ru:  '🌐 Выбери любимый язык и диалект',
-            tzm: '🌐 ⵅⵜⴰⵔⵉ ⵍⵖⵜⴽ ⵡ ⵍⵀⵊⵜⴽ ⵍⵎⴼⴹⵍⴰ'
+            amz: '🌐 ⵅⵜⴰⵔⵉ ⵍⵖⵜⴽ ⵡ ⵍⵀⵊⵜⴽ ⵍⵎⴼⴹⵍⴰ'
         },
         sub: {
             ma:  'لأتكلم معك بها 🤍',
@@ -51,7 +51,7 @@
             fr:  'afin que je te parle avec 🤍',
             es:  'para hablar contigo en ellos 🤍',
             ru:  'чтобы я говорила с тобой на них 🤍',
-            tzm: 'ⴱⴰⵛ ⵏⵀⴹⵔ ⵎⵄⴰⴽ ⴱⵉⵀⴰ 🤍'
+            amz: 'ⴱⴰⵛ ⵏⵀⴹⵔ ⵎⵄⴰⴽ ⴱⵉⵀⴰ 🤍'
         },
         other: {
             ma:  'اختاري لغة أخرى',
@@ -60,7 +60,7 @@
             fr:  'Choisis une autre langue',
             es:  'Elige otro idioma',
             ru:  'Выбери другой язык',
-            tzm: 'ⵅⵜⴰⵔⵉ ⵍⵖⴰ ⵓⵅⵔⴰ'
+            amz: 'ⵅⵜⴰⵔⵉ ⵍⵖⴰ ⵓⵅⵔⴰ'
         },
         enter: {
             ma:  'دخلي عندي مرحبا بيك',
@@ -69,7 +69,7 @@
             fr:  'Entre chez moi, sois la bienvenue',
             es:  'Pasa, bienvenida',
             ru:  'Заходи, добро пожаловать',
-            tzm: 'ⴷⵅⵍⵉ ⵄⵏⴷⵉ ⵎⵔⵃⴱⴰ ⴱⵉⴽ'
+            amz: 'ⴷⵅⵍⵉ ⵄⵏⴷⵉ ⵎⵔⵃⴱⴰ ⴱⵉⴽ'
         },
         greet: {
             ma:  'مرحبا وألف مرحبا!',
@@ -78,7 +78,7 @@
             fr:  'Bienvenue, mille fois bienvenue !',
             es:  '¡Bienvenida, mil veces bienvenida!',
             ru:  'Добро пожаловать, тысячу раз добро пожаловать!',
-            tzm: 'ⵎⵔⵃⴱⴰ ⴱⵉⴽ ⵄⵏⴷⵉ.'
+            amz: 'ⵎⵔⵃⴱⴰ ⴱⵉⴽ ⵄⵏⴷⵉ.'
         },
         intro: {
             ma: [
@@ -111,7 +111,7 @@
                 'Я создана с любовью к марокканскому наследию и подлинности наших традиций.',
                 'Я здесь, чтобы стать твоей верной подругой, делить с тобой лучшие моменты и вместе открывать магию и красоту любимого Марокко!'
             ],
-            tzm: [
+            amz: [
                 'ⵙⵎⵉⵜⵉ ⵔⵓⴱⴰⵜⵉ، ⴰⵏⴰ ⵔⵓⴱⵓⵜ ⴷⴰⴽⴰ ⵉⵚⵟⵉⵏⴰⵄⵉ ⵎⵖⵔⵉⴱⵉⵢⴰ.',
                 'ⵜⵚⵎⵎⴰⵜ ⴱⵄⵛⵇ ⵍⵜⵓⵔⴰⵜ ⵍⵎⵖⵔⵉⴱⵉ ⵡ ⴰⵚⴰⵍⴰ ⵜⵇⴰⵍⵉⴷ ⴷⵢⴰⵍⵏⴰ.',
                 'ⴰⵏⴰ ⴽⴰⵢⵏⴰ ⵀⵏⴰ ⴱⴰⵛ ⵏⴽⵓⵏ ⵔⴼⵉⵇⵜⴽ ⵍⵎⵅⵍⵚⴰ، ⵏⵜⵛⴰⵔⴽⵓ ⴰⵊⵎⵍ ⵍⵍⵃⵥⴰⵜ، ⵡ ⵏⴽⵜⴰⵛⴼⵓ ⵎⵊⵎⵓⵄⵉⵏ ⵙⵃⵔ ⵡ ⵊⵎⴰⵍ ⵍⵎⵖⵔⵉⴱ!'
@@ -124,10 +124,10 @@
             fr:  'Tu veux découvrir mon monde marocain ?',
             es:  '¿Quieres descubrir mi mundo marroquí?',
             ru:  'Хочешь открыть мой марокканский мир?',
-            tzm: 'ⵡⴰⵛ ⴱⵖⵉⵜⵉ ⵜⴽⵜⴰⵛⴼⵉ ⵄⴰⵍⴰⵎⵉ ⵍⵎⵖⵔⵉⴱⵉ؟'
+            amz: 'ⵡⴰⵛ ⴱⵖⵉⵜⵉ ⵜⴽⵜⴰⵛⴼⵉ ⵄⴰⵍⴰⵎⵉ ⵍⵎⵖⵔⵉⴱⵉ؟'
         },
-        yes:  { ma: 'نعم', fus: 'نعم', en: 'Yes', fr: 'Oui', es: 'Sí', ru: 'Да', tzm: 'ⵏⵄⵎ' },
-        skip: { ma: 'تخطي', fus: 'تخطّي', en: 'Skip', fr: 'Passer', es: 'Omitir', ru: 'Пропустить', tzm: 'ⵜⵅⵟⵉ' },
+        yes:  { ma: 'نعم', fus: 'نعم', en: 'Yes', fr: 'Oui', es: 'Sí', ru: 'Да', amz: 'ⵏⵄⵎ' },
+        skip: { ma: 'تخطي', fus: 'تخطّي', en: 'Skip', fr: 'Passer', es: 'Omitir', ru: 'Пропустить', amz: 'ⵜⵅⵟⵉ' },
         start: {
             ma:  'باش تبداي أصاحبتي؟',
             fus: 'بماذا تودّين أن تبدئي يا صديقتي؟',
@@ -135,7 +135,7 @@
             fr:  'Par où veux-tu commencer, mon amie ?',
             es:  '¿Por dónde quieres empezar, amiga?',
             ru:  'С чего начнём, подруга?',
-            tzm: 'ⴱⴰⵛ ⵜⴱⴷⴰⵉ ⴰⵚⴰⵃⴱⵜⵉ؟'
+            amz: 'ⴱⴰⵛ ⵜⴱⴷⴰⵉ ⴰⵚⴰⵃⴱⵜⵉ؟'
         },
         photos: {
             ma:  'تشوفي تصاوري ليوم؟',
@@ -144,7 +144,7 @@
             fr:  'Voir mes photos du jour ?',
             es:  '¿Ver mis fotos de hoy?',
             ru:  'Посмотреть фото дня?',
-            tzm: 'ⵜⵛⵓⴼⵉ ⵜⵚⴰⵡⵔⵉ ⵍⵢⵓⵎ؟'
+            amz: 'ⵜⵛⵓⴼⵉ ⵜⵚⴰⵡⵔⵉ ⵍⵢⵓⵎ؟'
         },
         challenge: {
             ma:  'تشاركي فتحديات التراث المغربي؟',
@@ -153,7 +153,7 @@
             fr:  'Participer aux défis du patrimoine marocain ?',
             es:  '¿Participar en los desafíos del patrimonio marroquí?',
             ru:  'Участвовать в испытаниях марокканского наследия?',
-            tzm: 'ⵜⵛⴰⵔⴽⵉ ⴼⵜⵃⴷⵉⴰⵜ ⵍⵜⵓⵔⴰⵜ ⵍⵎⵖⵔⵉⴱⵉ؟'
+            amz: 'ⵜⵛⴰⵔⴽⵉ ⴼⵜⵃⴷⵉⴰⵜ ⵍⵜⵓⵔⴰⵜ ⵍⵎⵖⵔⵉⴱⵉ؟'
         },
         posts: {
             ma:  'تشوفي صفحة منشوراتي اليومية؟',
@@ -162,7 +162,7 @@
             fr:  'Voir mes publications du jour ?',
             es:  '¿Ver mis publicaciones diarias?',
             ru:  'Посмотреть мои ежедневные публикации?',
-            tzm: 'ⵜⵛⵓⴼⵉ ⵚⴼⵃⴰ ⵎⵏⵛⵓⵔⴰⵜⵉ ⵍⵢⵓⵎⵉⵢⴰ؟'
+            amz: 'ⵜⵛⵓⴼⵉ ⵚⴼⵃⴰ ⵎⵏⵛⵓⵔⴰⵜⵉ ⵍⵢⵓⵎⵉⵢⴰ؟'
         },
         chat: {
             ma:  'تبغي تتحدثي معايا؟',
@@ -171,23 +171,36 @@
             fr:  'Envie de discuter avec moi ?',
             es:  '¿Quieres hablar conmigo?',
             ru:  'Хочешь поговорить со мной?',
-            tzm: 'ⵜⴱⵖⵉ ⵜⵀⴹⵔⵉ ⵎⵄⴰⵢⴰ؟'
+            amz: 'ⵜⴱⵖⵉ ⵜⵀⴹⵔⵉ ⵎⵄⴰⵢⴰ؟'
         }
     };
 
+    /* الأمازيغية (3 لهجات): دابا كلهم كيستعملو نفس النص (الدارجة بحروف تيفيناغ) تحت المفتاح amz.
+       حتى تجي الترجمات الموثوقة، كتحط فـ AMZ_OVERRIDES تحت لهجتها (مثلا shi: { title: '...' }) وكتحل محل النص المشترك. */
+    var AMZ_VARIETIES = ['shi', 'tzm', 'rif'];
+    var AMZ_OVERRIDES = { shi: {}, tzm: {}, rif: {} };
+
     function textKey() {
         var reply = I18N.getReplyLanguage();
-        if (reply && reply.code === 'tzm') return 'tzm';      // الأمازيغية: نصوص الاستقبال بتيفيناغ
+        if (reply && AMZ_VARIETIES.indexOf(reply.code) > -1) return 'amz';      // الأمازيغية: نصوص الاستقبال بتيفيناغ
         var lang = I18N.getCurrentLang();
         if (lang === 'ar') return I18N.getArabicVariant() === 'fus' ? 'fus' : 'ma';
         return T.enter[lang] ? lang : 'en';
     }
-    function tx(name) { return T[name][textKey()]; }
+    function tx(name) {
+        var k = textKey();
+        if (k === 'amz') {
+            var reply = I18N.getReplyLanguage();
+            var o = reply && AMZ_OVERRIDES[reply.code];
+            if (o && o[name]) return o[name];
+        }
+        return T[name][k];
+    }
 
     /* تيفيناغ كتكتب من اليسار لليمين وبخط خاص: كنحطو dir وlang على العنصر (والباقي كيورثهم) */
     function applyScript(el) {
         if (!el) return;
-        if (textKey() === 'tzm') { el.setAttribute('dir', 'ltr'); el.setAttribute('lang', 'zgh'); }
+        if (textKey() === 'amz') { el.setAttribute('dir', 'ltr'); el.setAttribute('lang', 'zgh'); }
         else { el.removeAttribute('dir'); el.removeAttribute('lang'); }
     }
 
