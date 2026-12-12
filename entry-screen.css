@@ -206,7 +206,7 @@ html.entry-first .entry-panel { display: flex; }
 }
 
 /* ---------- الأزرار الأربعة ---------- */
-.entry-menu { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.entry-menu { display: flex; flex-direction: column; gap: 20px; margin-top: 14px; }   /* المسافة بين الأزرار: ضعف 10px */
 .entry-menu-btn {
     display: flex;
     align-items: center;
@@ -247,6 +247,7 @@ html.entry-first .entry-panel { display: flex; }
 
 @media (max-height: 700px) {
     .entry-menu-btn { min-height: 52px; font-size: 15px; }
+    .entry-menu { gap: 14px; }
     .entry-hand { font-size: 17px; line-height: 1.5; }
     .entry-hand.big { font-size: 22px; }
 }

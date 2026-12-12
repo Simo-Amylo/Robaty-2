@@ -45,13 +45,13 @@
             amz: '🌐 ⵅⵜⴰⵔⵉ ⵍⵖⵜⴽ ⵡ ⵍⵀⵊⵜⴽ ⵍⵎⴼⴹⵍⴰ'
         },
         sub: {
-            ma:  'لأتكلم معك بها 🤍',
+            ma:  'باش نهضر معاك بها 🤍',
             fus: 'لأتكلم معكِ بها 🤍',
             en:  'so I can talk to you in them 🤍',
             fr:  'afin que je te parle avec 🤍',
             es:  'para hablar contigo en ellos 🤍',
             ru:  'чтобы я говорила с тобой на них 🤍',
-            amz: 'ⴱⴰⵛ ⵏⵀⴹⵔ ⵎⵄⴰⴽ ⴱⵉⵀⴰ 🤍'
+            amz: 'ⴱⴰⵛ ⵏⵀⴹⵔ ⵎⵄⴰⴽ ⴱⵀⴰ 🤍'
         },
         other: {
             ma:  'اختاري لغة أخرى',
@@ -63,22 +63,22 @@
             amz: 'ⵅⵜⴰⵔⵉ ⵍⵖⴰ ⵓⵅⵔⴰ'
         },
         enter: {
-            ma:  'دخلي عندي مرحبا بيك',
+            ma:  'دخلي عندي، مرحبا بيك',
             fus: 'تفضّلي بالدخول، أهلاً بكِ',
             en:  'Come in, you’re welcome',
             fr:  'Entre chez moi, sois la bienvenue',
             es:  'Pasa, bienvenida',
             ru:  'Заходи, добро пожаловать',
-            amz: 'ⴷⵅⵍⵉ ⵄⵏⴷⵉ ⵎⵔⵃⴱⴰ ⴱⵉⴽ'
+            amz: 'ⴷⵅⵍⵉ ⵄⵏⴷⵉ، ⵎⵔⵃⴱⴰ ⴱⵉⴽ'
         },
         greet: {
-            ma:  'مرحبا وألف مرحبا!',
-            fus: 'مرحباً وألف مرحباً',
-            en:  'Welcome, and a thousand welcomes!',
-            fr:  'Bienvenue, mille fois bienvenue !',
-            es:  '¡Bienvenida, mil veces bienvenida!',
-            ru:  'Добро пожаловать, тысячу раз добро пожаловать!',
-            amz: 'ⵎⵔⵃⴱⴰ ⴱⵉⴽ ⵄⵏⴷⵉ.'
+            ma:  'مرحبا وألف مرحبا! 💐',
+            fus: 'مرحباً وألف مرحباً! 💐',
+            en:  'Welcome, and a thousand welcomes! 💐',
+            fr:  'Bienvenue, mille fois bienvenue ! 💐',
+            es:  '¡Bienvenida, mil veces bienvenida! 💐',
+            ru:  'Добро пожаловать, тысячу раз добро пожаловать! 💐',
+            amz: 'ⵎⵔⵃⴱⴰ ⴱⵉⴽ ⵄⵏⴷⵉ. 💐'
         },
         intro: {
             ma: [
@@ -129,13 +129,13 @@
         yes:  { ma: 'نعم', fus: 'نعم', en: 'Yes', fr: 'Oui', es: 'Sí', ru: 'Да', amz: 'ⵏⵄⵎ' },
         skip: { ma: 'تخطي', fus: 'تخطّي', en: 'Skip', fr: 'Passer', es: 'Omitir', ru: 'Пропустить', amz: 'ⵜⵅⵟⵉ' },
         start: {
-            ma:  'باش تبداي أصاحبتي؟',
-            fus: 'بماذا تودّين أن تبدئي يا صديقتي؟',
-            en:  'Where would you like to start, my friend?',
-            fr:  'Par où veux-tu commencer, mon amie ?',
-            es:  '¿Por dónde quieres empezar, amiga?',
-            ru:  'С чего начнём, подруга?',
-            amz: 'ⴱⴰⵛ ⵜⴱⴷⴰⵉ ⴰⵚⴰⵃⴱⵜⵉ؟'
+            ma:  'باش تبداي أ صاحبتي؟ 🤍',
+            fus: 'بماذا تودّين أن تبدئي يا صديقتي؟ 🤍',
+            en:  'Where would you like to start, my friend? 🤍',
+            fr:  'Par où veux-tu commencer, mon amie ? 🤍',
+            es:  '¿Por dónde quieres empezar, amiga? 🤍',
+            ru:  'С чего начнём, подруга? 🤍',
+            amz: 'ⴱⴰⵛ ⵜⴱⴷⴰⵉ ⴰ ⵚⴰⵃⴱⵜⵉ؟ 🤍'
         },
         photos: {
             ma:  'تشوفي تصاوري ليوم؟',
@@ -397,7 +397,11 @@
     }
 
     // لمسة وحدة فالشاشة كتكمل الكتابة فورا
-    panel.addEventListener('click', function () { skipTyping = true; });
+    panel.addEventListener('click', function (e) {
+        // نقرة على زر (مثلا «دخلي عندي» ولا «نعم») ما كتوقفش الكتابة، وإلا المشهد الجديد كيبان كامل دفعة وحدة
+        if (e.target.closest && e.target.closest('button')) return;
+        skipTyping = true;
+    });
 
     function setTourDone() { store('robaty_tour_done', '1'); }
 
@@ -413,6 +417,20 @@
 
     /* ---------- مشهد التعريف ---------- */
     var introRun = 0;
+
+    /* المغربية والعربية والأمازيغية: النص قصير، فكنرفعو لوسط الشاشة (باقي اللغات: نصها كيعمر الشاشة، ما كنبدلو والو) */
+    function liftIntro(s) {
+        var k = textKey();
+        if (k !== 'ma' && k !== 'fus' && k !== 'amz') return;
+        var tb = s.textBlock.getBoundingClientRect();
+        var st = s.stage.getBoundingClientRect();
+        var pn = panel.getBoundingClientRect();
+        var dy = window.innerHeight / 2 - (tb.top + tb.height / 2);      // باش وسط النص يطابق وسط الشاشة
+        if (dy >= 0) return;
+        dy = Math.max(dy, -(st.top - pn.top - 4));                       // ما نطلعوش فوق الصورة
+        s.stage.style.transition = 'opacity .4s ease';                   // الحركة فورية، غير الظهور كيتدرج
+        s.stage.style.transform = 'translateY(' + Math.round(dy) + 'px)';
+    }
     function buildIntro() {
         var stage = document.createElement('div');
         stage.className = 'entry-stage';
@@ -421,8 +439,12 @@
 
         var lines = [makeLine('big', tx('greet'))];
         tx('intro').forEach(function (t) { lines.push(makeLine('', t)); });
-        lines.push(makeLine('entry-question', tx('question')));
-        lines.forEach(function (l) { stage.appendChild(l); });
+        var textBlock = document.createElement('div');          // التحية + الأسطر الثلاثة (الجزء اللي كنرفعو)
+        lines.forEach(function (l) { textBlock.appendChild(l); });
+        stage.appendChild(textBlock);
+        var q = makeLine('entry-question', tx('question'));
+        lines.push(q);
+        stage.appendChild(q);
 
         var choices = document.createElement('div');
         choices.className = 'entry-choices';
@@ -438,7 +460,7 @@
         yes.addEventListener('click', function () { openMenu(); });
         skip.addEventListener('click', function () { go(LINKS.skip); });
 
-        return { stage: stage, lines: lines, choices: choices };
+        return { stage: stage, lines: lines, choices: choices, textBlock: textBlock };
     }
 
     function openIntro() {
@@ -447,6 +469,7 @@
         s.stage._prep = function () { setPanelTop(TOUR_SCALE, 10); };   // اللوحة كتطلع غير ملي كيختفى مشهد اللغة
         skipTyping = false;
         showScene(s.stage, function () {
+            liftIntro(s);
             (async function () {
                 for (var i = 0; i < s.lines.length; i++) {
                     if (run !== introRun) return;
@@ -502,6 +525,11 @@
         panel.appendChild(stage);
         skipTyping = false;
         showScene(stage, function () {
+            stage.style.transition = 'opacity .4s ease';
+            // القائمة طالعة شوية (حتى 26px)، ولكن ما كتقربش للصورة إلا كان المحتوى كبير
+            var room = stage.getBoundingClientRect().top - panel.getBoundingClientRect().top - 4;
+            var lift = Math.max(0, Math.min(26, room));
+            stage.style.transform = 'translateY(' + (-Math.round(lift)) + 'px)';
             typeLine(head).then(function () { menu.classList.add('show'); });
         });
     }
