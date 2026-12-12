@@ -1840,14 +1840,16 @@ function saveLang(lang) {
 
 function detectBrowserLang() {
 
-    const browserLangs = navigator.languages || [navigator.language || 'ar'];
+    const browserLangs = navigator.languages || [navigator.language || ''];
 
     for (const raw of browserLangs) {
-        const code = raw.slice(0, 2).toLowerCase();
+        const code = String(raw).slice(0, 2).toLowerCase();
         if (SUPPORTED_LANGS.includes(code)) return code;
     }
 
-    return 'ar';
+    /* لغة الجهاز ماشي من اللغات المدعومة (ألمانية، تركية...): الإنجليزية، حيث هي الأقرب فهما للزائرات الأجنبيات.
+       (العربية كتتكشف قبل، وكتبقى مغربية ولا فصحى حسب المنطقة) */
+    return 'en';
 }
 
 
