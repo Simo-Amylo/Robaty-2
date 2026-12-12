@@ -381,6 +381,21 @@
     }
 
     var skipTyping = false;
+    function introSpeed() {
+        var k = textKey();
+        return (k === 'ma' || k === 'fus') ? 44 : (k === 'amz' ? 48 : 34);
+    }
+    /* انتظار يتقطع إلا لمس المستخدمة الشاشة (باش تكمل الكتابة فورا) */
+    function waitOrSkip(ms) {
+        return new Promise(function (resolve) {
+            if (reduced || skipTyping) return resolve();
+            var t0 = Date.now();
+            (function poll() {
+                if (skipTyping || Date.now() - t0 >= ms) return resolve();
+                setTimeout(poll, 100);
+            })();
+        });
+    }
     function typeLine(p, speed) {
         return new Promise(function (resolve) {
             var chars = Array.from(p._text), i = 0;
@@ -418,19 +433,6 @@
     /* ---------- مشهد التعريف ---------- */
     var introRun = 0;
 
-    /* المغربية والعربية والأمازيغية: النص قصير، فكنرفعو لوسط الشاشة (باقي اللغات: نصها كيعمر الشاشة، ما كنبدلو والو) */
-    function liftIntro(s) {
-        var k = textKey();
-        if (k !== 'ma' && k !== 'fus' && k !== 'amz') return;
-        var tb = s.textBlock.getBoundingClientRect();
-        var st = s.stage.getBoundingClientRect();
-        var pn = panel.getBoundingClientRect();
-        var dy = window.innerHeight / 2 - (tb.top + tb.height / 2);      // باش وسط النص يطابق وسط الشاشة
-        if (dy >= 0) return;
-        dy = Math.max(dy, -(st.top - pn.top - 4));                       // ما نطلعوش فوق الصورة
-        s.stage.style.transition = 'opacity .4s ease';                   // الحركة فورية، غير الظهور كيتدرج
-        s.stage.style.transform = 'translateY(' + Math.round(dy) + 'px)';
-    }
     function buildIntro() {
         var stage = document.createElement('div');
         stage.className = 'entry-stage';
@@ -469,12 +471,12 @@
         s.stage._prep = function () { setPanelTop(TOUR_SCALE, 10); };   // اللوحة كتطلع غير ملي كيختفى مشهد اللغة
         skipTyping = false;
         showScene(s.stage, function () {
-            liftIntro(s);
             (async function () {
                 for (var i = 0; i < s.lines.length; i++) {
                     if (run !== introRun) return;
-                    await typeLine(s.lines[i]);
-                    await sleep(i === 0 ? 450 : 300);
+                    await typeLine(s.lines[i], introSpeed());
+                    // بعد التحية: وقفة 3 ثواني قبل ما يبدا باقي النص
+                    if (i === 0) await waitOrSkip(3000); else await sleep(300);
                 }
                 s.choices.classList.add('show');
             })();
@@ -530,7 +532,7 @@
             var room = stage.getBoundingClientRect().top - panel.getBoundingClientRect().top - 4;
             var lift = Math.max(0, Math.min(26, room));
             stage.style.transform = 'translateY(' + (-Math.round(lift)) + 'px)';
-            typeLine(head).then(function () { menu.classList.add('show'); });
+            typeLine(head, introSpeed()).then(function () { menu.classList.add('show'); });
         });
     }
 

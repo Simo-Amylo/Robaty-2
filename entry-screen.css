@@ -329,3 +329,12 @@ html.entry-first .entry-panel { display: flex; }
 .entry-panel .entry-head-title:lang(zgh) { font-size: 16px; }
 .entry-panel .entry-head-sub:lang(zgh)   { font-size: 14px; }
 .entry-panel .entry-menu-btn:lang(zgh)   { font-size: 14px; }
+
+/* مشهد التعريف: العناصر (النص، السؤال، الأزرار) كتتوزع بالتساوي على المساحة اللي تحت الصورة،
+   باش ما يبقاش فراغ كبير تحت (فاللغات اللي نصها قصير: المغربية، العربية، الأمازيغية).
+   فاللغات اللي نصها كيعمر الشاشة ما كيتبدل والو. */
+#sceneIntro.entry-stage {
+    flex: 1 1 auto;
+    margin: 0 auto;
+    justify-content: space-evenly;
+}
