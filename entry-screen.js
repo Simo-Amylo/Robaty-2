@@ -72,13 +72,13 @@
             amz: 'ⴷⵅⵍⵉ ⵄⵏⴷⵉ، ⵎⵔⵃⴱⴰ ⴱⵉⴽ'
         },
         greet: {
-            ma:  'مرحبا وألف مرحبا! 💐',
-            fus: 'مرحباً وألف مرحباً! 💐',
-            en:  'Welcome, and a thousand welcomes! 💐',
-            fr:  'Bienvenue, mille fois bienvenue ! 💐',
-            es:  '¡Bienvenida, mil veces bienvenida! 💐',
-            ru:  'Добро пожаловать, тысячу раз добро пожаловать! 💐',
-            amz: 'ⵎⵔⵃⴱⴰ ⴱⵉⴽ ⵄⵏⴷⵉ. 💐'
+            ma:  'مرحبا وألف مرحبا!',
+            fus: 'مرحباً وألف مرحباً!',
+            en:  'Welcome, and a thousand welcomes!',
+            fr:  'Bienvenue, mille fois bienvenue !',
+            es:  '¡Bienvenida, mil veces bienvenida!',
+            ru:  'Добро пожаловать, тысячу раз добро пожаловать!',
+            amz: 'ⵎⵔⵃⴱⴰ ⴱⵉⴽ ⵄⵏⴷⵉ.'
         },
         intro: {
             ma: [
@@ -439,14 +439,27 @@
         stage.id = 'sceneIntro';
         applyScript(stage);
 
+        var k = textKey();
+        if (k === 'ma' || k === 'fus' || k === 'amz') stage.classList.add('roomy');   // نص قصير: مسافات أكبر بين الجمل
+
         var lines = [makeLine('big', tx('greet'))];
         tx('intro').forEach(function (t) { lines.push(makeLine('', t)); });
-        var textBlock = document.createElement('div');          // التحية + الأسطر الثلاثة (الجزء اللي كنرفعو)
-        lines.forEach(function (l) { textBlock.appendChild(l); });
+        var textBlock = document.createElement('div');          // التحية + باقة الورود + الأسطر الثلاثة
+        textBlock.className = 'entry-textblock';
+        textBlock.appendChild(lines[0]);
+        var flower = document.createElement('p');                // 💐 تحت التحية، كتبان بعد ثانية ونصف من كتابتها
+        flower.className = 'entry-flower';
+        flower.setAttribute('aria-hidden', 'true');
+        flower.textContent = '💐';
+        textBlock.appendChild(flower);
+        for (var li = 1; li < lines.length; li++) textBlock.appendChild(lines[li]);
         stage.appendChild(textBlock);
+
+        var bottom = document.createElement('div');             // السؤال + الأزرار: قريبين من بعضهم، تحت
+        bottom.className = 'entry-bottom';
         var q = makeLine('entry-question', tx('question'));
         lines.push(q);
-        stage.appendChild(q);
+        bottom.appendChild(q);
 
         var choices = document.createElement('div');
         choices.className = 'entry-choices';
@@ -456,13 +469,14 @@
         skip.type = 'button'; skip.className = 'entry-skip'; skip.textContent = tx('skip');
         choices.appendChild(yes);
         choices.appendChild(skip);
-        stage.appendChild(choices);
+        bottom.appendChild(choices);
+        stage.appendChild(bottom);
         panel.appendChild(stage);
 
         yes.addEventListener('click', function () { openMenu(); });
         skip.addEventListener('click', function () { go(LINKS.skip); });
 
-        return { stage: stage, lines: lines, choices: choices, textBlock: textBlock };
+        return { stage: stage, lines: lines, choices: choices, textBlock: textBlock, flower: flower };
     }
 
     function openIntro() {
@@ -475,8 +489,12 @@
                 for (var i = 0; i < s.lines.length; i++) {
                     if (run !== introRun) return;
                     await typeLine(s.lines[i], introSpeed());
-                    // بعد التحية: وقفة 3 ثواني قبل ما يبدا باقي النص
-                    if (i === 0) await waitOrSkip(3000); else await sleep(300);
+                    // بعد التحية: ثانية ونصف ← باقة الورود 💐 ← ثانية ونصف ← يبدا باقي النص
+                    if (i === 0) {
+                        await waitOrSkip(1500);
+                        s.flower.classList.add('show');
+                        await waitOrSkip(1500);
+                    } else await sleep(300);
                 }
                 s.choices.classList.add('show');
             })();

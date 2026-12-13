@@ -104,6 +104,9 @@
                         (!l.variant || i18n.getArabicVariant() === l.variant))
                     : (reply && reply.code === l.code);
                 btn.className = 'lang-option' + (isActive ? ' active' : '');
+                /* الاسم كيبدا بالعلم ومن اليسار، فكل لغات الواجهة (حتى العربية) */
+                btn.style.direction = 'ltr';
+                btn.style.textAlign = 'left';
                 var second = l.label || l.en;
                 btn.textContent = (l.flag ? l.flag + '  ' : '') + l.native + (l.native.toLowerCase() === second.toLowerCase() ? '' : ' · ' + second);
                 btn.addEventListener('click', function () {

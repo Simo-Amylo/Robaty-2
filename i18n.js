@@ -274,13 +274,17 @@ ALL_LANGUAGES.forEach(l => {
 });
 
 /* باقي اللغات + الدول: مرتبين بالأبجدية الإنجليزية */
+/* الترتيب فالقائمة: العربية، المغربية، الأمازيغية الثلاثة، اللهجات العربية كاملة،
+   ثم باقي اللغات والدول (بما فيهم الروسية والإنجليزية والفرنسية والإسبانية) بالترتيب الأبجدي */
+const UI_FIRST = ['ui-ar', 'ui-ma'].map(code => UI_LANGUAGES.find(l => l.code === code));
+const UI_OTHERS = UI_LANGUAGES.filter(l => l.code !== 'ui-ar' && l.code !== 'ui-ma');
+
 const OTHER_ENTRIES = ALL_LANGUAGES
     .filter(l => !LANG_MERGED_INTO_COUNTRY[l.code])
-    .concat(COUNTRY_ENTRIES)
+    .concat(COUNTRY_ENTRIES, UI_OTHERS)
     .sort((a, b) => a.en.localeCompare(b.en));
 
-/* القائمة الكاملة: اللغات الستة، الأمازيغية، اللهجات العربية، ثم باقي اللغات والدول */
-const LANGUAGE_LIST = UI_LANGUAGES.concat(AMAZIGH_LANGUAGES, ARABIC_DIALECTS, OTHER_ENTRIES);
+const LANGUAGE_LIST = UI_FIRST.concat(AMAZIGH_LANGUAGES, ARABIC_DIALECTS, OTHER_ENTRIES);
 
 /* البحث: كيتجاهل الحروف الكبيرة والتشكيل والهمزات واللهجات اللاتينية (é = e)، وكيقلب فكل الأسماء */
 function normalizeSearch(text) {
