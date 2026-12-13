@@ -347,8 +347,8 @@ html.entry-first .entry-panel { display: flex; }
     font-size: 34px;
     line-height: 1.2;
     opacity: 0;
-    transform: scale(.5);
-    transition: opacity .6s ease, transform .6s cubic-bezier(.3, 1.6, .5, 1);
+    transform: scale(.85);
+    transition: opacity 1.8s ease, transform 1.8s ease;      /* كتبان ببطء، كأنها كتخرج من العدم */
 }
 .entry-flower.show { opacity: 1; transform: none; }
 
@@ -357,9 +357,25 @@ html.entry-first .entry-panel { display: flex; }
 
 /* السؤال قريب من الأزرار السفلية */
 .entry-bottom { display: flex; flex-direction: column; }
-.entry-bottom .entry-question { margin: 0; }
+.entry-bottom .entry-question { margin: 0; position: relative; top: -13px; }   /* طالع على الأزرار (المسافة ضعف) والأزرار ما تحركاتش */
 .entry-bottom .entry-choices { margin-top: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
     .entry-flower { transition: opacity .2s ease; transform: none; }
+}
+
+/* القلب 🤍: كيبان ببطء من العدم، وكينبض مرة وحدة (ثانية) */
+.line-heart {
+    display: inline-block;
+    margin-inline-start: .28em;
+    opacity: 0;
+}
+.line-heart.show {
+    animation: heartIn 1.4s ease forwards, heartBeat 1s ease-in-out 1.4s 1;
+}
+.line-heart.shown { opacity: 1; }
+@keyframes heartIn   { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) {
+    .line-heart.show { animation: none; opacity: 1; }
 }

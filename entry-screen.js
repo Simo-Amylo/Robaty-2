@@ -351,6 +351,24 @@
 
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, reduced ? 0 : ms); }); }
 
+    /* القلب 🤍 فآخر الجملة كيتفصل على النص: كيتكتب النص وحدو، وبعد ثانية القلب كيبان ببطء وكينبض مرة */
+    function splitHeart(text) {
+        var m = /^([\s\S]*?)\s*🤍$/.exec(text);
+        return m ? { body: m[1], heart: true } : { body: text, heart: false };
+    }
+    function addHeart(p) {
+        var h = document.createElement('span');
+        h.className = 'line-heart' + (p._heartShown ? ' shown' : '');
+        h.textContent = '🤍';
+        p._live.appendChild(h);
+        p._heart = h;
+    }
+    function revealHeart(p) {
+        if (!p || !p._heart || p._heartShown) return;
+        p._heartShown = true;
+        p._heart.classList.add('show');
+    }
+
     /* سطر "كيتكتب": النص الكامل مخبي (كيحجز المكان) والنص الحي كيتكتب فوقو حرف بحرف */
     function makeLine(cls, text, plain) {
         var p = document.createElement('p');
@@ -361,13 +379,20 @@
         var live = document.createElement('span');
         live.className = 'live';
         live.setAttribute('aria-hidden', 'true');
+        var node = document.createTextNode('');
+        live.appendChild(node);
         p.appendChild(ghost);
         p.appendChild(live);
         applyScript(p);
+        var parts = splitHeart(text);
         p._text = text;
+        p._body = parts.body;
         p._ghost = ghost;
         p._live = live;
+        p._node = node;
         p._typed = false;
+        p._heartShown = false;
+        if (parts.heart) addHeart(p);
         return p;
     }
 
@@ -375,9 +400,13 @@
     function setLineText(p, text) {
         if (!p) return;
         applyScript(p);
+        var parts = splitHeart(text);
         p._text = text;
+        p._body = parts.body;
         p._ghost.textContent = text;
-        if (p._typed) p._live.textContent = text;
+        if (p._typed) p._node.nodeValue = parts.body;
+        if (parts.heart && !p._heart) addHeart(p);
+        if (!parts.heart && p._heart) { p._heart.parentNode.removeChild(p._heart); p._heart = null; }
     }
 
     var skipTyping = false;
@@ -398,14 +427,14 @@
     }
     function typeLine(p, speed) {
         return new Promise(function (resolve) {
-            var chars = Array.from(p._text), i = 0;
+            var chars = Array.from(p._body), i = 0;
             (function tick() {
                 if (skipTyping || reduced || i >= chars.length) {
-                    p._live.textContent = p._text;
+                    p._node.nodeValue = p._body;
                     p._typed = true;
                     return resolve();
                 }
-                p._live.textContent = chars.slice(0, ++i).join('');
+                p._node.nodeValue = chars.slice(0, ++i).join('');
                 setTimeout(tick, speed || 34);
             })();
         });
@@ -488,7 +517,9 @@
             (async function () {
                 for (var i = 0; i < s.lines.length; i++) {
                     if (run !== introRun) return;
-                    await typeLine(s.lines[i], introSpeed());
+                    // التحية والسؤال: بنفس سرعة «اختاري لغتك و لهجتك المفضلة»؛ الأسطر الوسطى: سرعة التعريف
+                    var spd = (i === 0 || i === s.lines.length - 1) ? LANG_TYPE_MS : introSpeed();
+                    await typeLine(s.lines[i], spd);
                     // بعد التحية: ثانية ونصف ← باقة الورود 💐 ← ثانية ونصف ← يبدا باقي النص
                     if (i === 0) {
                         await waitOrSkip(1500);
@@ -550,7 +581,12 @@
             var room = stage.getBoundingClientRect().top - panel.getBoundingClientRect().top - 4;
             var lift = Math.max(0, Math.min(26, room));
             stage.style.transform = 'translateY(' + (-Math.round(lift)) + 'px)';
-            typeLine(head, introSpeed()).then(function () { menu.classList.add('show'); });
+            typeLine(head, LANG_TYPE_MS).then(async function () {
+                await waitOrSkip(1000);      // بعد ثانية: القلب كيبان ببطء وكينبض مرة
+                revealHeart(head);
+                await waitOrSkip(800);
+                menu.classList.add('show');
+            });
         });
     }
 
@@ -607,7 +643,9 @@
             await typeLine(titleLine, LANG_TYPE_MS);
             await sleep(250);
             await typeLine(subLine, LANG_TYPE_MS);
-            await sleep(350);
+            await waitOrSkip(1000);          // بعد ثانية: القلب كيبان ببطء وكينبض مرة
+            revealHeart(subLine);
+            await waitOrSkip(800);
             grid.classList.add('show');
         })();
     }
