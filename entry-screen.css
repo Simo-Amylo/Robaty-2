@@ -379,3 +379,7 @@ html.entry-first .entry-panel { display: flex; }
 @media (prefers-reduced-motion: reduce) {
     .line-heart.show { animation: none; opacity: 1; }
 }
+
+/* الروسية: النص طويل (التحية سطرين)، فكنقلصو المسافات حول التحية وباقة الورود باش تبان الأزرار السفلية */
+#sceneIntro.tight .entry-line.big { line-height: 1.2; }
+#sceneIntro.tight .entry-flower { margin: 0; font-size: 26px; line-height: 1.15; }

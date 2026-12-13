@@ -26,6 +26,16 @@
     if (!I18N || !splash || !top || !panel || !sceneLang || !headEl || !grid || !enterBtn) return;
     window.__robatyEntryReady = true;
 
+    /* احتياط: إلا entry-screen.css ما تحملش (ما تحطّش على الموقع، ولا النشر ما سالاش)،
+       كنخليو السبلاش العادي يكمل ويدخل للمحادثة، باش ما تبقاش المستخدمة قدام شاشة مكسورة.
+       ما كنسجلوش robaty_entry_done، فالمرة الجاية كنعاودو المحاولة. */
+    if (window.getComputedStyle(panel).display !== 'flex') {
+        document.addEventListener('splash:entry', function () {
+            document.dispatchEvent(new Event('entry:done'));
+        }, { once: true });
+        return;
+    }
+
     /* الوجهات (غير هنا إلا تبدلات سميات الصفحات) */
     var LINKS = { photos: 'moments.html', challenge: 'concours.html', posts: 'profile.html', skip: 'moments.html' };
 
@@ -462,6 +472,17 @@
     /* ---------- مشهد التعريف ---------- */
     var introRun = 0;
 
+    /* إلا النص طويل (مثلا الروسية) وكيخرج من الشاشة، كنصغرو النص والمسافات شوية شوية حتى تبان الأزرار السفلية.
+       فاللغات اللي كتسع، ما كيتبدل والو. */
+    function fitIntro(s) {
+        var z = 1;
+        while (panel.scrollHeight > panel.clientHeight + 1 && z > 0.7) {
+            z = Math.round((z - 0.04) * 100) / 100;
+            s.textBlock.style.zoom = String(z);
+            s.stage.querySelector('.entry-question').style.zoom = String(z);
+        }
+    }
+
     function buildIntro() {
         var stage = document.createElement('div');
         stage.className = 'entry-stage';
@@ -470,6 +491,7 @@
 
         var k = textKey();
         if (k === 'ma' || k === 'fus' || k === 'amz') stage.classList.add('roomy');   // نص قصير: مسافات أكبر بين الجمل
+        if (k === 'ru') stage.classList.add('tight');                                  // الروسية: النص طويل، مسافات أصغر باش تبان الأزرار
 
         var lines = [makeLine('big', tx('greet'))];
         tx('intro').forEach(function (t) { lines.push(makeLine('', t)); });
@@ -514,6 +536,7 @@
         s.stage._prep = function () { setPanelTop(TOUR_SCALE, 10); };   // اللوحة كتطلع غير ملي كيختفى مشهد اللغة
         skipTyping = false;
         showScene(s.stage, function () {
+            fitIntro(s);
             (async function () {
                 for (var i = 0; i < s.lines.length; i++) {
                     if (run !== introRun) return;
