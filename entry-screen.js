@@ -39,7 +39,7 @@
     /* الوجهات (غير هنا إلا تبدلات سميات الصفحات) */
     var LINKS = { photos: 'moments.html', challenge: 'concours.html', posts: 'profile.html', skip: 'moments.html' };
 
-    new Image().src = 'bouquet.webp';   // تحميل مسبق باش الباقة تكون واجدة
+    new Image().src = 'roses.webp';   // تحميل مسبق باش الباقة تكون واجدة
 
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -505,9 +505,9 @@
         flower.setAttribute('aria-hidden', 'true');
         var bouquet = new Image();
         bouquet.alt = '';
-        bouquet.width = 420; bouquet.height = 384;               // كتحجز المكان قبل ما تتحمل الصورة (مهم لـ fitIntro)
+        bouquet.width = 420; bouquet.height = 353;               // كتحجز المكان قبل ما تتحمل الصورة (مهم لـ fitIntro)
         bouquet.onerror = function () { flower.textContent = '💐'; };   // إلا ما تلقاتش الصورة: كيرجع الإيموجي
-        bouquet.src = 'bouquet.webp';
+        bouquet.src = 'roses.webp';
         flower.appendChild(bouquet);
         textBlock.appendChild(flower);
         for (var li = 1; li < lines.length; li++) textBlock.appendChild(lines[li]);
