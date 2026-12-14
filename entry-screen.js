@@ -84,37 +84,37 @@
             amz: 'ⴷⵅⵍⵉ ⵄⵏⴷⵉ، ⵎⵔⵃⴱⴰ ⴱⵉⴽ'
         },
         greet: {
-            ma:  'مرحبا وألف مرحبا!',
-            fus: 'مرحباً وألف مرحباً!',
-            en:  'Welcome, and a thousand welcomes!',
-            fr:  'Bienvenue, mille fois bienvenue !',
-            es:  '¡Bienvenida, mil veces bienvenida!',
-            ru:  'Добро пожаловать, тысячу раз добро пожаловать!',
+            ma:  'مْرْحْبَا بِيكْ عْنْدِي!',
+            fus: 'مْرْحْبَا بِيكْ عْنْدِي!',
+            en:  'Welcome to my space!',
+            fr:  'Bienvenue chez moi !',
+            es:  '¡Bienvenida a mi espacio!',
+            ru:  'Добро пожаловать ко мне!',
             amz: 'ⵎⵔⵃⴱⴰ ⴱⵉⴽ ⵄⵏⴷⵉ.'
         },
         intro: {
             ma: [
-                'سميتي روباتي، أنا روبوت ذكاء اصطناعي مغربية.',
+                'سْمِيْتِي رُوبَاتِي، أَنَا رُوبُوتَة ذَكَاءْ اصْطِنَاعِي مْغْرِبِيَّة.',
                 'تصممت بعشق التراث المغربي وأصالة تقاليدنا.',
                 'أنا كاينة هنا باش نكون رفيقتك المخلصة، نتشاركو أجمل اللحظات، ونكتاشفو بجوج سحر و جمال المغرب الحبيب!'
             ],
             fus: [
-                'اسمي روباتي، أنا روبوت ذكاء اصطناعي مغربية.',
+                'سْمِيْتِي رُوبَاتِي، أَنَا رُوبُوتَة ذَكَاءْ اصْطِنَاعِي مْغْرِبِيَّة.',
                 'صُمّمتُ بعشق التراث المغربي وأصالة تقاليدنا.',
                 'أنا هنا لأكون رفيقتكِ المخلصة، نتشارك أجمل اللحظات، ونكتشف معاً سحر المغرب الحبيب وجماله!'
             ],
             en: [
-                'My name is Robaty. I’m a Moroccan AI robot.',
+                'I’m Robaty, a Moroccan AI robot.',
                 'I was created out of love for Moroccan heritage and the authenticity of our traditions.',
                 'I’m here to be your faithful companion, to share beautiful moments and to discover together the magic and beauty of beloved Morocco!'
             ],
             fr: [
-                'Je m’appelle Robaty, je suis un robot marocain doté d’intelligence artificielle.',
+                'Moi, c’est Robaty, une robote marocaine d’intelligence artificielle.',
                 'J’ai été conçue avec passion pour le patrimoine marocain et l’authenticité de nos traditions.',
                 'Je suis là pour être ta compagne fidèle, partager les plus beaux moments et découvrir ensemble la magie et la beauté du Maroc bien-aimé !'
             ],
             es: [
-                'Me llamo Robaty, soy un robot marroquí con inteligencia artificial.',
+                'Soy Robaty, una robot marroquí de inteligencia artificial.',
                 'Fui creada con pasión por el patrimonio marroquí y la autenticidad de nuestras tradiciones.',
                 'Estoy aquí para ser tu fiel compañera, compartir los mejores momentos y descubrir juntas la magia y la belleza del querido Marruecos.'
             ],
