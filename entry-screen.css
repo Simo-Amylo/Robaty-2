@@ -360,7 +360,7 @@ html.entry-first .entry-panel { display: flex; }
     mask: url('roses.webp') center / 100% 100% no-repeat;       /* الضوء كيبان غير فوق الورود */
     animation: bouquetShine 7s ease-in-out 2s infinite;
 }
-@keyframes bouquetShine { 0% { background-position: 100% 0; } 22%, 100% { background-position: 0 0; } }
+@keyframes bouquetShine { 0% { background-position: 100% 0; } 44%, 100% { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .bouquet-shine::after { display: none; } }
 #sceneIntro .entry-textblock .entry-line.airy { line-height: 1.95; }
 #sceneIntro.tight .entry-flower { margin-bottom: 6px; }
