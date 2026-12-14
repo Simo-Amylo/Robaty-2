@@ -39,6 +39,8 @@
     /* الوجهات (غير هنا إلا تبدلات سميات الصفحات) */
     var LINKS = { photos: 'moments.html', challenge: 'concours.html', posts: 'profile.html', skip: 'moments.html' };
 
+    new Image().src = 'bouquet.webp';   // تحميل مسبق باش الباقة تكون واجدة
+
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -501,7 +503,12 @@
         var flower = document.createElement('p');                // 💐 تحت التحية، كتبان بعد ثانية ونصف من كتابتها
         flower.className = 'entry-flower';
         flower.setAttribute('aria-hidden', 'true');
-        flower.textContent = '💐';
+        var bouquet = new Image();
+        bouquet.alt = '';
+        bouquet.width = 420; bouquet.height = 384;               // كتحجز المكان قبل ما تتحمل الصورة (مهم لـ fitIntro)
+        bouquet.onerror = function () { flower.textContent = '💐'; };   // إلا ما تلقاتش الصورة: كيرجع الإيموجي
+        bouquet.src = 'bouquet.webp';
+        flower.appendChild(bouquet);
         textBlock.appendChild(flower);
         for (var li = 1; li < lines.length; li++) textBlock.appendChild(lines[li]);
         stage.appendChild(textBlock);
@@ -533,7 +540,7 @@
     function openIntro() {
         var run = ++introRun;
         var s = buildIntro();
-        s.stage._prep = function () { setPanelTop(TOUR_SCALE, 10); };   // اللوحة كتطلع غير ملي كيختفى مشهد اللغة
+        s.stage._prep = function () { setPanelTop(TOUR_SCALE, textKey() === 'ru' ? 0 : 10); };   // الروسية: التحية طالعة شوية   // اللوحة كتطلع غير ملي كيختفى مشهد اللغة
         skipTyping = false;
         showScene(s.stage, function () {
             fitIntro(s);

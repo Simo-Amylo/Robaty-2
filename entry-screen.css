@@ -351,6 +351,8 @@ html.entry-first .entry-panel { display: flex; }
     transition: opacity 1.8s ease, transform 1.8s ease;      /* كتبان ببطء، كأنها كتخرج من العدم */
 }
 .entry-flower.show { opacity: 1; transform: none; }
+.entry-flower img { display: block; width: auto; height: 90px; margin: 0 auto; }
+@media (max-height: 700px) { .entry-flower img { height: 70px; } }
 
 /* المغربية/العربية/الأمازيغية: مسافة أكبر بين الجمل الثلاثة */
 #sceneIntro.roomy .entry-textblock .entry-line:not(.big) { margin-bottom: 22px; }
@@ -383,3 +385,5 @@ html.entry-first .entry-panel { display: flex; }
 /* الروسية: النص طويل (التحية سطرين)، فكنقلصو المسافات حول التحية وباقة الورود باش تبان الأزرار السفلية */
 #sceneIntro.tight .entry-line.big { line-height: 1.2; }
 #sceneIntro.tight .entry-flower { margin: 0; font-size: 26px; line-height: 1.15; }
+#sceneIntro.tight .entry-flower img { height: 66px; }
+#sceneIntro.tight .entry-textblock .entry-line:not(.big) { line-height: 1.42; margin-bottom: 5px; }   /* كنربحو مساحة للباقة */
