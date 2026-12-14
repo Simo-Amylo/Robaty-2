@@ -351,7 +351,7 @@ html.entry-first .entry-panel { display: flex; }
     transition: opacity 1.8s ease, transform 1.8s ease;      /* كتبان ببطء، كأنها كتخرج من العدم */
 }
 .entry-flower.show { opacity: 1; transform: none; }
-.entry-flower img { display: block; width: auto; height: 66px; margin: 0 auto; transform: rotate(5deg); }   /* ميلان خفيف: كأنها مهداة */
+.entry-flower img { display: block; width: auto; height: 66px; margin: 0 auto; transform: rotate(-10deg); }   /* ميلان خفيف: كأنها مهداة */
 
 /* المغربية/العربية/الأمازيغية: مسافة أكبر بين الجمل الثلاثة */
 #sceneIntro.roomy .entry-textblock .entry-line:not(.big) { margin-bottom: 22px; }
