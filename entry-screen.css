@@ -358,9 +358,11 @@ html.entry-first .entry-panel { display: flex; }
     background: linear-gradient(105deg, transparent 40%, rgba(255, 246, 214, .7) 50%, transparent 60%) 100% 0 / 250% 100% no-repeat;
     -webkit-mask: url('roses.webp') center / 100% 100% no-repeat;
     mask: url('roses.webp') center / 100% 100% no-repeat;       /* الضوء كيبان غير فوق الورود */
-    animation: bouquetShine 7s ease-in-out 2s infinite;
+    /* جوج دوزات بيناتهم 7 ثواني، ومن الثالثة كل 12 ثانية */
+    animation: bouquetShine 7s ease-in-out 2s 2, bouquetShineSlow 12s ease-in-out 21s infinite;
 }
 @keyframes bouquetShine { 0% { background-position: 100% 0; } 44%, 100% { background-position: 0 0; } }
+@keyframes bouquetShineSlow { 0% { background-position: 100% 0; } 25.7%, 100% { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .bouquet-shine::after { display: none; } }
 #sceneIntro .entry-textblock .entry-line.airy { line-height: 1.95; }
 #sceneIntro.tight .entry-flower { margin-bottom: 6px; }
