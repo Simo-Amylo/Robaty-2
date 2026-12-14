@@ -48,8 +48,8 @@
     /* ======================= النصوص (6 نسخ) ======================= */
     var T = {
         title: {
-            ma:  '🌐 اختاري لغتك و لهجتك المفضلة',
-            fus: '🌐 اختاري لغتك و لهجتك المفضلة',
+            ma:  '🌐 اختاري لغتك ولهجتك المفضلة',
+            fus: '🌐 اختاري لغتك ولهجتك المفضلة',
             en:  '🌐 Choose your preferred language and dialect',
             fr:  '🌐 Choisis ta langue et ton dialecte préférés',
             es:  '🌐 Elige tu idioma y dialecto preferidos',
@@ -60,7 +60,7 @@
             ma:  'باش نهضر معاك بها 🤍',
             fus: 'لأتكلم معكِ بها 🤍',
             en:  'so I can talk to you in them 🤍',
-            fr:  'afin que je te parle avec 🤍',
+            fr:  'pour que je te parle dans ta langue 🤍',
             es:  'para hablar contigo en ellos 🤍',
             ru:  'чтобы я говорила с тобой на них 🤍',
             amz: 'ⴱⴰⵛ ⵏⵀⴹⵔ ⵎⵄⴰⴽ ⴱⵀⴰ 🤍'
@@ -96,7 +96,7 @@
             ma: [
                 'سْمِيْتِي رُوبَاتِي، أَنَا رُوبُوتَة ذَكَاءْ اصْطِنَاعِي مْغْرِبِيَّة.',
                 'تصممت بعشق التراث المغربي وأصالة تقاليدنا.',
-                'أنا كاينة هنا باش نكون رفيقتك المخلصة، نتشاركو أجمل اللحظات، ونكتاشفو بجوج سحر و جمال المغرب الحبيب!'
+                'أنا كاينة هنا باش نكون رفيقتك المخلصة، نتشاركو أجمل اللحظات، ونكتاشفو بجوج سحر وجمال المغرب الحبيب!'
             ],
             fus: [
                 'سْمِيْتِي رُوبَاتِي، أَنَا رُوبُوتَة ذَكَاءْ اصْطِنَاعِي مْغْرِبِيَّة.',
@@ -119,7 +119,7 @@
                 'Estoy aquí para ser tu fiel compañera, compartir los mejores momentos y descubrir juntas la magia y la belleza del querido Marruecos.'
             ],
             ru: [
-                'Меня зовут Робати, я марокканский робот с искусственным интеллектом.',
+                'Я Робати, марокканский робот с искусственным интеллектом.',
                 'Я создана с любовью к марокканскому наследию и подлинности наших традиций.',
                 'Я здесь, чтобы стать твоей верной подругой, делить с тобой лучшие моменты и вместе открывать магию и красоту любимого Марокко!'
             ],
@@ -497,6 +497,7 @@
 
         var lines = [makeLine('big', tx('greet'))];
         tx('intro').forEach(function (t) { lines.push(makeLine('', t)); });
+        if (k === 'ma' || k === 'fus') lines[lines.length - 1].classList.add('airy');   // فراغ أكبر بين أسطر الفقرة الأخيرة
         var textBlock = document.createElement('div');          // التحية + باقة الورود + الأسطر الثلاثة
         textBlock.className = 'entry-textblock';
         textBlock.appendChild(lines[0]);
@@ -508,7 +509,10 @@
         bouquet.width = 420; bouquet.height = 353;               // كتحجز المكان قبل ما تتحمل الصورة (مهم لـ fitIntro)
         bouquet.onerror = function () { flower.textContent = '💐'; };   // إلا ما تلقاتش الصورة: كيرجع الإيموجي
         bouquet.src = 'roses.webp';
-        flower.appendChild(bouquet);
+        var shine = document.createElement('span');              // غلاف الباقة: عليه الميلان والضوء
+        shine.className = 'bouquet-shine';
+        shine.appendChild(bouquet);
+        flower.appendChild(shine);
         textBlock.appendChild(flower);
         for (var li = 1; li < lines.length; li++) textBlock.appendChild(lines[li]);
         stage.appendChild(textBlock);
@@ -547,7 +551,7 @@
             (async function () {
                 for (var i = 0; i < s.lines.length; i++) {
                     if (run !== introRun) return;
-                    // التحية والسؤال: بنفس سرعة «اختاري لغتك و لهجتك المفضلة»؛ الأسطر الوسطى: سرعة التعريف
+                    // التحية والسؤال: بنفس سرعة «اختاري لغتك ولهجتك المفضلة»؛ الأسطر الوسطى: سرعة التعريف
                     var spd = (i === 0 || i === s.lines.length - 1) ? LANG_TYPE_MS : introSpeed();
                     await typeLine(s.lines[i], spd);
                     // بعد التحية: ثانية ونصف ← باقة الورود 💐 ← ثانية ونصف ← يبدا باقي النص

@@ -351,7 +351,19 @@ html.entry-first .entry-panel { display: flex; }
     transition: opacity 1.8s ease, transform 1.8s ease;      /* كتبان ببطء، كأنها كتخرج من العدم */
 }
 .entry-flower.show { opacity: 1; transform: none; }
-.entry-flower img { display: block; width: auto; height: 66px; margin: 0 auto; transform: rotate(-15deg); }   /* ميلان خفيف: كأنها مهداة */
+.entry-flower img { display: block; width: auto; height: 66px; margin: 0 auto; }
+.bouquet-shine { display: inline-block; position: relative; vertical-align: top; transform: rotate(-15deg); }   /* ميلان خفيف: كأنها مهداة */
+.bouquet-shine::after {                       /* ضوء خفيف كيدوز على الورود كل 7 ثواني */
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 246, 214, .7) 50%, transparent 60%) 100% 0 / 250% 100% no-repeat;
+    -webkit-mask: url('roses.webp') center / 100% 100% no-repeat;
+    mask: url('roses.webp') center / 100% 100% no-repeat;       /* الضوء كيبان غير فوق الورود */
+    animation: bouquetShine 7s ease-in-out 2s infinite;
+}
+@keyframes bouquetShine { 0% { background-position: 100% 0; } 22%, 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .bouquet-shine::after { display: none; } }
+#sceneIntro .entry-textblock .entry-line.airy { line-height: 1.95; }
+#sceneIntro.tight .entry-flower { margin-bottom: 6px; }
 
 /* المغربية/العربية/الأمازيغية: مسافة أكبر بين الجمل الثلاثة */
 #sceneIntro.roomy .entry-textblock .entry-line:not(.big) { margin-bottom: 22px; }
