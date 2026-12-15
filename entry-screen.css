@@ -418,7 +418,7 @@ html.entry-first .entry-panel { display: flex; }
 /* نبضة الضغط: نفس chatBeat ديال moments.css (زر «جاهزة للتحدي؟») */
 @keyframes entryBeat {
     0%   { transform: scale(1); }
-    40%  { transform: scale(1.0245); box-shadow: 0 0 14px rgba(229, 179, 92, 0.455), 0 0 26px rgba(229, 179, 92, 0.21); }   /* أخف بـ 30% */
+    40%  { transform: scale(1.018); box-shadow: 0 0 14px rgba(229, 179, 92, 0.455), 0 0 26px rgba(229, 179, 92, 0.21); }   /* التكبير 1.8% والتوهج كيف كان */
     100% { transform: scale(1); }
 }
 .entry-menu.show .entry-menu-btn.beat:nth-child(n) { animation: entryBeat 0.38s ease-out 0s 1; }
@@ -427,3 +427,13 @@ html.entry-first .entry-panel { display: flex; }
 /* حذف المستطيل الأزرق الشفاف عند الضغط */
 .entry-menu-btn { -webkit-tap-highlight-color: transparent; }
 .entry-menu-btn:focus:not(:focus-visible) { outline: none; }
+
+/* نفس النبضة لأزرار «دخلي عندي» و «نعم» و «تخطي» */
+.entry-enter.beat, .entry-yes.beat, .entry-skip.beat { animation: entryBeat 0.38s ease-out 0s 1; }
+/* أزرار اللغات: نبضة 1% بلا توهج */
+@keyframes entryBeatLang { 40% { transform: scale(1.01); } }
+#splash .lang-option.beat { animation: entryBeatLang 0.38s ease-out 0s 1; }
+@media (prefers-reduced-motion: reduce) { .entry-enter.beat, .entry-yes.beat, .entry-skip.beat, #splash .lang-option.beat { animation: none; } }
+/* بلا مستطيل أزرق عند اللمس فجميع أزرار الدخول */
+#splash, #splash *, .entry-stage, .entry-stage *, .entry-picker, .entry-picker * { -webkit-tap-highlight-color: transparent; }
+#splash button:focus:not(:focus-visible), .entry-stage button:focus:not(:focus-visible), .entry-picker button:focus:not(:focus-visible) { outline: none; }

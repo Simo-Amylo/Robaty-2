@@ -298,6 +298,13 @@
             (reply ? ' · ' + (reply.flag ? reply.flag + ' ' : '') + reply.native : '');
     }
 
+    function langBeat(btn) {            // نبضة خفيفة (1%) بلا توهج لأزرار اللغات
+        if (!btn) return;
+        btn.classList.remove('beat'); void btn.offsetWidth;
+        btn.classList.add('beat');
+        btn.addEventListener('animationend', function done() { btn.classList.remove('beat'); btn.removeEventListener('animationend', done); });
+    }
+
     function refreshTexts() {
         setLineText(titleLine, tx('title'));
         setLineText(subLine, tx('sub'));
@@ -310,12 +317,26 @@
     new MutationObserver(refreshTexts).observe(grid, { childList: true });
     refreshTexts();
 
+    /* نبضة الضغط: كنزيدو الكلاس beat، وكنتسناو تكمل النبضة (380ms) قبل ما نكملو الخدمة */
+    function beatThen(btn, fn) {
+        if (btn.__beating) return;
+        btn.__beating = true;
+        btn.classList.add('beat');
+        setTimeout(function () { btn.__beating = false; btn.classList.remove('beat'); fn(); }, 380);
+    }
+
     function markChosen() { splash.classList.add('chosen'); refreshTexts(); }
 
     grid.addEventListener('click', function (e) {
         var b = e.target.closest ? e.target.closest('.lang-option') : null;
-        if (!b || b.hasAttribute('data-all-langs')) return;
+        if (!b) return;
+        if (b.hasAttribute('data-all-langs')) { langBeat(b); return; }
+        var lang = b.getAttribute('data-lang'), variant = b.getAttribute('data-variant');
         markChosen();
+        setTimeout(function () {         // i18n.js كيعاود يرسم الأزرار: كنلقاو الزر الجديد ونبضو ليه
+            var sel = '.lang-option[data-lang="' + lang + '"]' + (variant ? '[data-variant="' + variant + '"]' : '');
+            langBeat(grid.querySelector(sel));
+        }, 40);
     });
 
     /* ---------- نافذة «اختاري لغة أخرى» (نفس منطق نافذة الإعدادات) ---------- */
@@ -596,8 +617,9 @@
         stage.appendChild(bottom);
         panel.appendChild(stage);
 
-        yes.addEventListener('click', function () { openMenu(); });
-        skip.addEventListener('click', function () { go(LINKS.skip); });
+        var introPressed = false;
+        yes.addEventListener('click', function () { if (introPressed) return; introPressed = true; beatThen(yes, openMenu); });
+        skip.addEventListener('click', function () { if (introPressed) return; introPressed = true; beatThen(skip, function () { go(LINKS.skip); }); });
 
         return { stage: stage, lines: lines, choices: choices, textBlock: textBlock, flower: flower };
     }
@@ -689,10 +711,12 @@
     enterBtn.addEventListener('click', function () {
         if (entering) return;
         entering = true;
-        enterBtn.disabled = true;
-        store('robaty_entry_done', '1');
-        placeTop(TOUR_SCALE, 700);      // الصورة كتصغر شوية أخرى باش يتسع نص التعريف
-        openIntro();
+        beatThen(enterBtn, function () {
+            enterBtn.disabled = true;
+            store('robaty_entry_done', '1');
+            placeTop(TOUR_SCALE, 700);      // الصورة كتصغر شوية أخرى باش يتسع نص التعريف
+            openIntro();
+        });
     });
 
     /* ======================= الانتقال: الصورة + الهالة كيطلعو للفوق ======================= */
