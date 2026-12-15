@@ -437,3 +437,7 @@ html.entry-first .entry-panel { display: flex; }
 /* بلا مستطيل أزرق عند اللمس فجميع أزرار الدخول */
 #splash, #splash *, .entry-stage, .entry-stage *, .entry-picker, .entry-picker * { -webkit-tap-highlight-color: transparent; }
 #splash button:focus:not(:focus-visible), .entry-stage button:focus:not(:focus-visible), .entry-picker button:focus:not(:focus-visible) { outline: none; }
+
+/* مواضع أزرار اللغات ثابتة (ما كتتبدلش يمين/يسار مع اتجاه اللغة)، وكل نص كيتتبع اتجاه حروفو */
+#splash .lang-options { direction: ltr; }
+#splash .lang-option { unicode-bidi: plaintext; text-align: center; }

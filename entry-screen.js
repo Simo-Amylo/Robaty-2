@@ -57,7 +57,7 @@
         title: {
             ma:  '🌐 اختاري لغتك ولهجتك المفضلة',
             fus: '🌐 اختاري لغتك ولهجتك المفضلة',
-            en:  '🌐 Choose your preferred language and dialect',
+            en:  '🌐 Choose your preferred language',
             fr:  '🌐 Choisis ta langue et ton dialecte préférés',
             es:  '🌐 Elige tu idioma y dialecto preferidos',
             ru:  '🌐 Выбери любимый язык и диалект',
@@ -66,7 +66,7 @@
         sub: {
             ma:  'باش نهضر معاك بها 🤍',
             fus: 'لأتكلم معكِ بها 🤍',
-            en:  'so I can talk to you in them 🤍',
+            en:  'so I can talk to you in it 🤍',
             fr:  'pour que je te parle dans ta langue 🤍',
             es:  'para hablar contigo en ellos 🤍',
             ru:  'чтобы я говорила с тобой на них 🤍',
@@ -419,7 +419,15 @@
     function closePicker() { if (picker) picker.hidden = true; }
 
     // i18n.js كيناديه ملي كتضغط على زر «لغة أخرى» (فالإعدادات كيتعرّف فـ settings.js)
-    window.RobatyLangPicker = { open: openPicker, close: closePicker };
+    var pickerOpening = false;
+    window.RobatyLangPicker = {
+        open: function () {                         // كنتسناو تكمل النبضة (380ms) قبل ما تنفتح النافذة
+            if (pickerOpening) return;
+            pickerOpening = true;
+            setTimeout(function () { pickerOpening = false; openPicker(); }, 380);
+        },
+        close: closePicker
+    };
 
     /* ======================= المشاهد ======================= */
     var current = sceneLang;
