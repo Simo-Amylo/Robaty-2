@@ -640,6 +640,7 @@
 
         var menu = document.createElement('div');
         menu.className = 'entry-menu';
+        var menuPressed = false;
         [
             ['photos', 'photos',    function () { go(LINKS.photos); }],
             ['challenge', 'challenge', function () { go(LINKS.challenge); }],
@@ -656,7 +657,12 @@
             label.textContent = tx(it[1]);
             b.appendChild(ico);
             b.appendChild(label);
-            b.addEventListener('click', it[2]);
+            b.addEventListener('click', function () {
+                if (menuPressed) return;
+                menuPressed = true;
+                b.classList.add('beat');                       // نبضة الزر (نفس زر «جاهزة للتحدي؟» فـ Moments)
+                setTimeout(it[2], 380);                        // كنتسناو تكمل النبضة قبل الانتقال
+            });
             menu.appendChild(b);
         });
         stage.appendChild(menu);
