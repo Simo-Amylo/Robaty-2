@@ -661,13 +661,6 @@
         });
         stage.appendChild(menu);
 
-        var skip = document.createElement('button');
-        skip.type = 'button';
-        skip.className = 'entry-menu-skip';
-        skip.textContent = tx('skip');
-        skip.addEventListener('click', function () { go(LINKS.skip); });
-        stage.appendChild(skip);
-
         panel.appendChild(stage);
         skipTyping = false;
         showScene(stage, function () {
