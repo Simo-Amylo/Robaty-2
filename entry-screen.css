@@ -394,22 +394,23 @@ html.entry-first .entry-panel { display: flex; }
 .entry-menu-btn:active .menu-icon { color: #F5D58A; transform: scale(1.08); }
 
 /* سهم صغير فطرف كل زر (› كيتقلب بوحدو فالعربية) */
-.entry-menu-btn { position: relative; padding-inline: 30px; }
+.entry-menu-btn { position: relative; padding-inline: 52px; }   /* تماثل: النص فالوسط */
+.entry-menu-btn .ico { position: absolute; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); }   /* الأيقونات الأربعة فنفس العمود */
 .entry-menu-btn::after {
     content: '\203A'; position: absolute; inset-inline-end: 13px; top: 50%;
     transform: translateY(-54%); color: #DDB15E; font: 400 26px/1 Cairo, Arial, sans-serif; pointer-events: none;
 }
 /* توهج ذهبي خفيف عند الضغط */
-.entry-menu-btn { transition: opacity .5s ease, transform .5s ease, box-shadow .35s ease; }
+.entry-menu-btn { transition: opacity 1s ease, transform 1s ease, box-shadow .35s ease; }
 .entry-menu.show .entry-menu-btn:nth-child(n) { transition-property: opacity, transform, box-shadow; }
-.entry-menu.show .entry-menu-btn:nth-child(2) { transition-delay: .12s, .12s, 0s; }
-.entry-menu.show .entry-menu-btn:nth-child(3) { transition-delay: .24s, .24s, 0s; }
-.entry-menu.show .entry-menu-btn:nth-child(4) { transition-delay: .36s, .36s, 0s; }
+.entry-menu.show .entry-menu-btn:nth-child(2) { transition-delay: .24s, .24s, 0s; }
+.entry-menu.show .entry-menu-btn:nth-child(3) { transition-delay: .48s, .48s, 0s; }
+.entry-menu.show .entry-menu-btn:nth-child(4) { transition-delay: .72s, .72s, 0s; }
 .entry-menu.show .entry-menu-btn:active { box-shadow: 0 0 22px rgba(245, 213, 138, .55), inset 0 0 12px rgba(245, 213, 138, .18); }
 /* نبضة ضوء وحدة ملي كيبانو الأزرار، وحدة من ورا وحدة */
 @keyframes menuPulse { 50% { box-shadow: 0 0 24px rgba(245, 213, 138, .65); border-color: #F5D58A; } }
-.entry-menu.show .entry-menu-btn { animation: menuPulse 1s ease-in-out .7s 1; }
-.entry-menu.show .entry-menu-btn:nth-child(2) { animation-delay: .85s; }
-.entry-menu.show .entry-menu-btn:nth-child(3) { animation-delay: 1s; }
-.entry-menu.show .entry-menu-btn:nth-child(4) { animation-delay: 1.15s; }
+.entry-menu.show .entry-menu-btn { animation: menuPulse 2s ease-in-out 1.4s 1; }
+.entry-menu.show .entry-menu-btn:nth-child(2) { animation-delay: 1.7s; }
+.entry-menu.show .entry-menu-btn:nth-child(3) { animation-delay: 2s; }
+.entry-menu.show .entry-menu-btn:nth-child(4) { animation-delay: 2.3s; }
 @media (prefers-reduced-motion: reduce) { .entry-menu.show .entry-menu-btn { animation: none; } }
