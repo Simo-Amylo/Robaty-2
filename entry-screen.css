@@ -399,3 +399,8 @@ html.entry-first .entry-panel { display: flex; }
 #sceneIntro.tight .entry-line.big { line-height: 1.2; }
 #sceneIntro.tight .entry-flower { margin: 0; font-size: 26px; line-height: 1.15; }
 #sceneIntro.tight .entry-textblock .entry-line:not(.big) { line-height: 1.42; margin-bottom: 5px; }   /* كنربحو مساحة للباقة */
+
+/* أيقونات أزرار المشهد الأخير */
+.entry-menu-btn .ico { display: flex; flex-shrink: 0; }
+.menu-icon { width: 30px; height: 30px; color: #DDB15E; flex-shrink: 0; transition: all 0.3s ease; }
+.entry-menu-btn:active .menu-icon { color: #F5D58A; transform: scale(1.08); }

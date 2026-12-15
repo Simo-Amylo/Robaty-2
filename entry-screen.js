@@ -41,6 +41,13 @@
 
     new Image().src = 'roses.webp';   // تحميل مسبق باش الباقة تكون واجدة
 
+    var ICONS = {   // أيقونات أزرار المشهد الأخير
+        photos: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+        challenge: '<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a4 4 0 0 0 4 4"/><path d="M17 6h3v2a4 4 0 0 1-4 4"/><path d="M9 2h6"/>',
+        posts: '<path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z"/><path d="M14 2v7h7"/><path d="M8 15h8"/><path d="M8 18h5"/><path d="M8 11h2"/>',
+        chat: '<path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/><circle cx="8" cy="11" r=".7" fill="currentColor"/><circle cx="12" cy="11" r=".7" fill="currentColor"/><circle cx="16" cy="11" r=".7" fill="currentColor"/>'
+    };
+
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -634,17 +641,17 @@
         var menu = document.createElement('div');
         menu.className = 'entry-menu';
         [
-            ['🖼️', 'photos',    function () { go(LINKS.photos); }],
-            ['🏆', 'challenge', function () { go(LINKS.challenge); }],
-            ['📝', 'posts',     function () { go(LINKS.posts); }],
-            ['💬', 'chat',      endToChat]
+            ['photos', 'photos',    function () { go(LINKS.photos); }],
+            ['challenge', 'challenge', function () { go(LINKS.challenge); }],
+            ['posts', 'posts',     function () { go(LINKS.posts); }],
+            ['chat', 'chat',      endToChat]
         ].forEach(function (it) {
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'entry-menu-btn';
             var ico = document.createElement('span');
             ico.className = 'ico';
-            ico.textContent = it[0];
+            ico.innerHTML = '<svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[it[0]] + '</svg>';
             var label = document.createElement('span');
             label.textContent = tx(it[1]);
             b.appendChild(ico);
