@@ -18,7 +18,7 @@
 
     /* ---- رجوع ---- */
     $('settingsBack').addEventListener('click', function () {
-        window.location.href = 'index.html';
+        setTimeout(function () { window.location.href = 'index.html'; }, 380);   // كنتسناو النبضة تكمل
     });
 
     /* ---- إشعار صغير ---- */
@@ -135,7 +135,15 @@
         search.addEventListener('input', function () { render(search.value); });
         overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
 
-        window.RobatyLangPicker = { open: open, close: close };
+        var opening = false;
+        window.RobatyLangPicker = {
+            open: function () {                       // كنتسناو النبضة (380ms) قبل ما تنفتح اللائحة
+                if (opening) return;
+                opening = true;
+                setTimeout(function () { opening = false; open(); }, 380);
+            },
+            close: close
+        };
     })();
 
     /* ---- مجموعة أزرار اختيار واحد ---- */
@@ -278,6 +286,24 @@
     document.addEventListener('DOMContentLoaded', function () {
         document.title = 'Robaty - ' + tt('settings_title').replace(/^[^\w\u0600-\u06FF\u0400-\u04FF]+/, '');
     });
+
+    /* ---- نبضة الضغط (للداخل، بحال واجهات الدخول): الأزرار الكبيرة 1.8% مع توهج ذهبي، وأزرار الاختيار 1% بلا توهج ---- */
+    (function () {
+        var ACTION = '.s-btn, .s-share, .s-danger, .s-header button, .s-header a';
+        var SKIP = '.s-toggle, [role="switch"], input, select, textarea';
+        document.addEventListener('click', function (e) {
+            var b = e.target.closest ? e.target.closest('button, .s-btn, .s-share') : null;
+            if (!b || b.disabled || b.matches(SKIP)) return;
+            var cls = b.matches(ACTION) ? 'beat-glow' : 'beat-soft';
+            b.classList.remove('beat-glow', 'beat-soft');
+            void b.offsetWidth;                         // باش النبضة تعاود حتى ملي كيتضغط بسرعة
+            b.classList.add(cls);
+            b.addEventListener('animationend', function done() {
+                b.classList.remove(cls);
+                b.removeEventListener('animationend', done);
+            });
+        }, true);
+    })();
 
     /* ---- رقم الإصدار ---- */
     $('appVersion').textContent = 'Robaty v' + APP_VERSION;

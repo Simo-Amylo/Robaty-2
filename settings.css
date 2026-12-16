@@ -411,3 +411,18 @@ body[data-color-mode="whatsapp"] .s-toast {
 
 /* إصلاح: المربعات (overflow:hidden) كانت كتنكمش حتى تولي خط بوحدو ملي المحتوى كيفوق الشاشة */
 .s-scroll > * { flex-shrink: 0; }
+
+/* ==========================================================================
+   نبضة الضغط (نفس واجهات الدخول): كتدخل للداخل. الأزرار الكبيرة 1.8% مع توهج ذهبي،
+   وأزرار الاختيار (اللغات، الألوان، الحجم...) 1% بلا توهج. كتتفعل بـ press-beat.js
+   ========================================================================== */
+button, .s-btn, .s-share { -webkit-tap-highlight-color: transparent; }
+button:focus:not(:focus-visible), .s-btn:focus:not(:focus-visible), .s-share:focus:not(:focus-visible) { outline: none; }
+
+@keyframes pbGlow {
+    40% { transform: scale(0.982); box-shadow: 0 0 14px rgba(229, 179, 92, 0.455), 0 0 26px rgba(229, 179, 92, 0.21); }
+}
+@keyframes pbSoft { 40% { transform: scale(0.99); } }
+.beat-glow { animation: pbGlow 0.38s ease-out 0s 1; }
+.beat-soft { animation: pbSoft 0.38s ease-out 0s 1; }
+@media (prefers-reduced-motion: reduce) { .beat-glow, .beat-soft { animation: none; } }
