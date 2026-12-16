@@ -762,6 +762,25 @@
         return gap;
     }
 
+    /* إلا الشاشة قصيرة (مثلا فتح التطبيق من متصفح فيه شريط) وعمرات اللوحة، كنقصو الفراغات (وإلا بقا، كنصغرو الصورة شوية)
+       حتى يتسع كلشي بلا سكرول. كيتحسب قبل حركة الصورة باش الشاشة تبقى ثابتة. */
+    function fitLangLayout(gap) {
+        var scale = LANG_SCALE, g = gap;
+        var had = sceneLang.classList.contains('is-active');
+        if (!had) sceneLang.classList.add('is-active');
+        for (var i = 0; i < 40; i++) {
+            panel.style.setProperty('--entry-gap', g + 'px');
+            setPanelTop(scale, g);
+            var over = panel.scrollHeight - panel.clientHeight;
+            if (over <= 0) break;
+            if (g > 14) g = Math.max(14, g - Math.ceil(over / 3));      // 3 فراغات كيتقصو
+            else if (scale > 0.6) scale = Math.round((scale - 0.02) * 100) / 100;
+            else break;
+        }
+        if (!had) sceneLang.classList.remove('is-active');
+        return { scale: scale, gap: g };
+    }
+
     /* مشهد اللغة: العنوان ← تتمتو ← لوحة اللغات (بالتتابع بعد ما تسالي الحركة) */
     function runLangIntro() {
         skipTyping = false;
@@ -787,8 +806,9 @@
             placeTop(TOUR_SCALE, MOVE_MS);
             setPanelTop(TOUR_SCALE, 10);
         } else {
-            placeTop(LANG_SCALE, MOVE_MS);
-            setPanelTop(LANG_SCALE, gap);     // فراغ بحجم زر تحت «سفيرة التراث المغربي»
+            var fit = fitLangLayout(gap);
+            placeTop(fit.scale, MOVE_MS);
+            setPanelTop(fit.scale, fit.gap);  // فراغ بحجم زر تحت «سفيرة التراث المغربي» (وكيتقص فالشاشات القصيرة)
         }
 
         splash.classList.add('entry-on');

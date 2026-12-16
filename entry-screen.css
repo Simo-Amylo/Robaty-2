@@ -485,3 +485,38 @@ html.entry-first .entry-panel { display: flex; }
         linear-gradient(90deg, transparent, rgba(255, 214, 140, 1) 25%, rgba(255, 214, 140, 1) 75%, transparent);
 }
 #splash:not(.chosen) .lang-option.active::after { background: linear-gradient(180deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0)); }
+
+/* ==========================================================================
+   نفس الستيل الزجاجي المعدني على باقي أزرار الدخول: «دخلي عندي» و«نعم» (ذهبية)،
+   و«تخطي» والأزرار الأربعة (داكنة). الأحجام والنصوص والنبضات بلا تغيير.
+   ========================================================================== */
+.entry-menu-btn, .entry-skip {
+    position: relative;
+    --fill: linear-gradient(180deg, #1d1912 0%, #0c0a07 48%, #050403 100%);
+    --metal: linear-gradient(135deg, #f8de9e 0%, #b98332 36%, #8b5b1d 55%, #ecc56e 100%);
+    border: 1px solid transparent;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 46%) padding-box, var(--fill) padding-box, var(--metal) border-box;
+    box-shadow: 0 0 12px rgba(229, 179, 92, .20), inset 0 1px 0 rgba(255, 220, 150, .30), inset 0 -12px 18px rgba(0, 0, 0, .45);
+}
+.entry-menu-btn::before, .entry-skip::before {      /* خط ذهبي مضيء + نقطة لمعان فالحافة العليا */
+    content: ''; position: absolute; top: 1px; left: 14%; right: 14%; height: 2px; pointer-events: none;
+    background:
+        radial-gradient(closest-side, rgba(255, 252, 238, 1), rgba(255, 232, 170, 0)) center / 44px 100% no-repeat,
+        linear-gradient(90deg, transparent, rgba(255, 214, 140, 1) 25%, rgba(255, 214, 140, 1) 75%, transparent);
+    box-shadow: 0 0 9px rgba(255, 205, 120, .6);
+}
+.entry-enter, .entry-yes {
+    position: relative;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .30) 0%, rgba(255, 255, 255, 0) 50%) padding-box,
+        linear-gradient(135deg, #ffc875 0%, #b57a2a 100%) padding-box,
+        linear-gradient(135deg, #fff2cf, #e2ab55 50%, #fff2cf) border-box;
+    box-shadow: 0 0 14px rgba(255, 200, 117, .35), inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -10px 16px rgba(120, 70, 10, .25);
+}
+.entry-enter::before, .entry-yes::before {
+    content: ''; position: absolute; top: 1px; left: 14%; right: 14%; height: 2px; pointer-events: none;
+    background:
+        radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0)) center / 44px 100% no-repeat,
+        linear-gradient(90deg, transparent, rgba(255, 250, 235, .95) 25%, rgba(255, 250, 235, .95) 75%, transparent);
+}
