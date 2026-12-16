@@ -441,3 +441,27 @@ html.entry-first .entry-panel { display: flex; }
 /* مواضع أزرار اللغات ثابتة (ما كتتبدلش يمين/يسار مع اتجاه اللغة)، وكل نص كيتتبع اتجاه حروفو */
 #splash .lang-options { direction: ltr; }
 #splash .lang-option { unicode-bidi: plaintext; text-align: center; }
+
+/* لمسة مستقبلية على أزرار اللغات: أقواس HUD فالزوايا + نقش زليج باهت داخل الزر (الشكل والألوان والنصوص بلا تغيير) */
+#splash .lang-option { position: relative; isolation: isolate; }
+#splash .lang-option::before {              /* أقواس الزوايا الأربعة */
+    content: ''; position: absolute; inset: 6px; pointer-events: none;
+    --hud: rgba(255, 200, 117, .8);
+    background:
+        linear-gradient(var(--hud), var(--hud)) top left / 8px 1px no-repeat,
+        linear-gradient(var(--hud), var(--hud)) top left / 1px 8px no-repeat,
+        linear-gradient(var(--hud), var(--hud)) top right / 8px 1px no-repeat,
+        linear-gradient(var(--hud), var(--hud)) top right / 1px 8px no-repeat,
+        linear-gradient(var(--hud), var(--hud)) bottom left / 8px 1px no-repeat,
+        linear-gradient(var(--hud), var(--hud)) bottom left / 1px 8px no-repeat,
+        linear-gradient(var(--hud), var(--hud)) bottom right / 8px 1px no-repeat,
+        linear-gradient(var(--hud), var(--hud)) bottom right / 1px 8px no-repeat;
+}
+#splash .lang-option::after {               /* نقش زليج (نجمة ثمانية) باهت جداً */
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23E5B35C' stroke-opacity='.11' stroke-width='1'><rect x='5.5' y='5.5' width='13' height='13'/><rect x='5.5' y='5.5' width='13' height='13' transform='rotate(45 12 12)'/><circle cx='12' cy='12' r='2'/></svg>") center / 22px 22px;
+}
+#splash .lang-option.active::before { --hud: rgba(255, 248, 230, .9); }
+#splash .lang-option.active::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23FFF6DC' stroke-opacity='.26' stroke-width='1'><rect x='5.5' y='5.5' width='13' height='13'/><rect x='5.5' y='5.5' width='13' height='13' transform='rotate(45 12 12)'/><circle cx='12' cy='12' r='2'/></svg>"); }
+#splash:not(.chosen) .lang-option.active::before { --hud: rgba(255, 200, 117, .8); }
+#splash:not(.chosen) .lang-option.active::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23E5B35C' stroke-opacity='.11' stroke-width='1'><rect x='5.5' y='5.5' width='13' height='13'/><rect x='5.5' y='5.5' width='13' height='13' transform='rotate(45 12 12)'/><circle cx='12' cy='12' r='2'/></svg>"); }
