@@ -388,6 +388,8 @@
         splash.appendChild(picker);
     }
 
+    var pickerPicking = false;
+
     function renderList(filter) {
         var reply = I18N.getReplyLanguage();
         var items = I18N.getAllLanguages().filter(function (l) {
@@ -415,9 +417,17 @@
             b.textContent = (l.flag ? l.flag + '  ' : '') + l.native +
                 (l.native.toLowerCase() === second.toLowerCase() ? '' : ' · ' + second);
             b.addEventListener('click', function () {
-                I18N.setReplyLanguage(l.code);
-                closePicker();
-                markChosen();
+                if (pickerPicking) return;                       // ضغطة وحدة كاتحسب
+                pickerPicking = true;
+                var items = listEl.querySelectorAll('.entry-picker-item');
+                for (var i = 0; i < items.length; i++) items[i].classList.remove('active');
+                b.classList.add('active');                       // الزر المختار كيولي ذهبي...
+                setTimeout(function () {                         // ...وكيبقى باين ثانية قبل ما ننتقلو
+                    pickerPicking = false;
+                    I18N.setReplyLanguage(l.code);
+                    closePicker();
+                    markChosen();
+                }, 1000);
             });
             listEl.appendChild(b);
         });
