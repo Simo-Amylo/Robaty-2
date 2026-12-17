@@ -73,8 +73,8 @@
             amz: 'ⴱⴰⵛ ⵏⵀⴹⵔ ⵎⵄⴰⴽ ⴱⵀⴰ 🤍'
         },
         other: {
-            ma:  'اختاري لغة أخرى',
-            fus: 'اختاري لغة أخرى',
+            ma:  'اختاري لغة أو لهجة أخرى',
+            fus: 'اختاري لغة أو لهجة أخرى',
             en:  'Choose another language',
             fr:  'Choisis une autre langue',
             es:  'Elige otro idioma',
@@ -427,7 +427,7 @@
                     I18N.setReplyLanguage(l.code);
                     closePicker();
                     markChosen();
-                }, 1000);
+                }, 500);
             });
             listEl.appendChild(b);
         });
