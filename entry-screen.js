@@ -41,38 +41,6 @@
 
     new Image().src = 'roses.webp';   // تحميل مسبق باش الباقة تكون واجدة
 
-    /* ترحاب صوتي بصوت روباتي (16 ثانية): كيشتغل عند الضغط على «دخلي عندي»، بالتزامن مع كتابة التحية والجملة الأولى.
-       الضغطة هي اللي كتسمح للمتصفح بتشغيل الصوت. كيشتغل غير بالمغربية/الفصحى (الصوت بالدارجة).
-       باش تقدمي ولا تأخري الصوت بالنسبة للكتابة: بدلي WELCOME_DELAY_MS (ميلي ثانية). */
-    var WELCOME_SRC = 'robaty-welcome.mp3';
-    var WELCOME_DELAY_MS = 0;
-    var welcome = null;
-    try { welcome = new Audio(WELCOME_SRC); welcome.preload = 'auto'; } catch (e) { welcome = null; }
-
-    function playWelcome() {
-        if (!welcome) return;
-        var k = textKey();
-        if (k !== 'ma' && k !== 'fus') return;
-        setTimeout(function () {
-            try {
-                welcome.currentTime = 0;
-                var pr = welcome.play();
-                if (pr && pr.catch) pr.catch(function () {});   // إلا المتصفح منع الصوت: كنكملو بلا صوت
-            } catch (e) {}
-        }, WELCOME_DELAY_MS);
-    }
-    /* تخفيض الصوت شوية شوية ثم الإيقاف (مثلا ملي كتضغط «نعم» ولا «تخطي» قبل نهاية الترحاب) */
-    function stopWelcome() {
-        if (!welcome || welcome.paused) return;
-        var a = welcome, v = a.volume;
-        (function fade() {
-            v -= 0.1;
-            if (v <= 0.02) { a.pause(); a.volume = 1; return; }
-            a.volume = v;
-            setTimeout(fade, 40);
-        })();
-    }
-
     var ICONS = {   // أيقونات أزرار المشهد الأخير
         photos: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
         challenge: '<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a4 4 0 0 0 4 4"/><path d="M17 6h3v2a4 4 0 0 1-4 4"/><path d="M9 2h6"/>',
@@ -684,8 +652,8 @@
         panel.appendChild(stage);
 
         var introPressed = false;
-        yes.addEventListener('click', function () { if (introPressed) return; introPressed = true; stopWelcome(); beatThen(yes, openMenu); });
-        skip.addEventListener('click', function () { if (introPressed) return; introPressed = true; stopWelcome(); beatThen(skip, function () { go(LINKS.skip); }); });
+        yes.addEventListener('click', function () { if (introPressed) return; introPressed = true; beatThen(yes, openMenu); });
+        skip.addEventListener('click', function () { if (introPressed) return; introPressed = true; beatThen(skip, function () { go(LINKS.skip); }); });
 
         return { stage: stage, lines: lines, choices: choices, textBlock: textBlock, flower: flower };
     }
@@ -780,7 +748,6 @@
         beatThen(enterBtn, function () {
             enterBtn.disabled = true;
             store('robaty_entry_done', '1');
-            playWelcome();
             placeTop(TOUR_SCALE, 700);      // الصورة كتصغر شوية أخرى باش يتسع نص التعريف
             openIntro();
         });
