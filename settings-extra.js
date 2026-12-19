@@ -26,6 +26,7 @@
             expe: 'ما كاينش شي محادثة باش تتصدر.',
             exph: 'محادثاتي مع روباتي',
             me: 'أنا',
+            instd: '✅ تثبتات! دابا فتحيها من أيقونة روباتي فالشاشة الرئيسية.',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         fus: {
@@ -46,6 +47,7 @@
             expe: 'لا توجد محادثة للتصدير.',
             exph: 'محادثاتي مع روباتي',
             me: 'أنا',
+            instd: '✅ تم التثبيت! افتحيها الآن من أيقونة روباتي في الشاشة الرئيسية.',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         en: {
@@ -66,6 +68,7 @@
             expe: 'There is no conversation to export.',
             exph: 'My conversations with Robaty',
             me: 'Me',
+            instd: '✅ Installed! Now open it from the Robaty icon on your home screen.',
             privLink: 'Read the full policy', termsLink: 'Read the full terms'
         },
         fr: {
@@ -86,6 +89,7 @@
             expe: 'Aucune conversation à exporter.',
             exph: 'Mes conversations avec Robaty',
             me: 'Moi',
+            instd: '✅ Installée ! Ouvre-la maintenant depuis l\u2019icône Robaty de ton écran d\u2019accueil.',
             privLink: 'Lire la politique complète', termsLink: 'Lire les conditions complètes'
         },
         es: {
@@ -106,6 +110,7 @@
             expe: 'No hay ninguna conversación para exportar.',
             exph: 'Mis conversaciones con Robaty',
             me: 'Yo',
+            instd: '✅ ¡Instalada! Ábrela ahora desde el icono de Robaty en tu pantalla de inicio.',
             privLink: 'Leer la política completa', termsLink: 'Leer los términos completos'
         },
         ru: {
@@ -126,6 +131,7 @@
             expe: 'Нет беседы для экспорта.',
             exph: 'Мои беседы с Robaty',
             me: 'Я',
+            instd: '✅ Установлено! Откройте приложение значком Robaty на главном экране.',
             privLink: 'Читать политику полностью', termsLink: 'Читать условия полностью'
         }
     };
@@ -197,6 +203,7 @@
 
     // ---- تثبيت التطبيق ----
     var deferred = null;
+    var installedNow = false;
     var isStandalone = function () {
         return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     };
@@ -210,7 +217,10 @@
         $('installTitle').textContent = t.inst;
         var btn = $('installBtn');
         if (isStandalone()) { card.hidden = true; return; }
-        if (deferred) {
+        if (installedNow) {
+            $('installBody').textContent = t.instd;
+            btn.hidden = true;
+        } else if (deferred) {
             $('installBody').textContent = t.instb;
             btn.textContent = t.instbtn;
             btn.hidden = false;
@@ -221,7 +231,7 @@
         card.hidden = false;
     }
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; renderInstall(); });
-    window.addEventListener('appinstalled', function () { deferred = null; renderInstall(); });
+    window.addEventListener('appinstalled', function () { deferred = null; installedNow = true; renderInstall(); });
     if ($('installBtn')) $('installBtn').addEventListener('click', function () {
         if (!deferred) return;
         deferred.prompt();

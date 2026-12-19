@@ -65,6 +65,13 @@
 
         <main class="s-scroll">
 
+            <!-- تثبيت التطبيق (فالأول، وكيبان غير إلا كان التثبيت ممكن) -->
+            <section class="s-card" id="installCard" hidden>
+                <p class="s-card-title" id="installTitle">📲 ثبتي روباتي على الشاشة</p>
+                <p class="s-install-text" id="installBody"></p>
+                <button type="button" class="s-btn" id="installBtn" hidden></button>
+            </section>
+
             <!-- 1) اللغة -->
             <section class="s-card">
                 <p class="s-card-title" data-i18n="st_lang_title">🌐 اختاري لغتك المفضلة</p>
@@ -137,13 +144,6 @@
                 <p class="s-quota-text" id="quotaText"></p>
                 <div class="s-quota-bar" id="quotaBar" role="progressbar" aria-labelledby="quotaTitle"><span id="quotaFill"></span></div>
                 <p class="s-note" id="quotaNote"></p>
-            </section>
-
-            <!-- تثبيت التطبيق (كيبان غير إلا كان التثبيت ممكن) -->
-            <section class="s-card" id="installCard" hidden>
-                <p class="s-card-title" id="installTitle">📲 ثبتي روباتي على الشاشة</p>
-                <p class="s-install-text" id="installBody"></p>
-                <button type="button" class="s-btn" id="installBtn" hidden></button>
             </section>
 
             <!-- الشفافية والمصداقية -->
