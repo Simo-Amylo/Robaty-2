@@ -278,6 +278,14 @@
             toast(L().saved);
         }
         paint(); input.value = current();
+        /* إعادة الرسم ملي كتبدل اللغة: i18n.js كيبدل lang/dir على <html> بلا ما يعيط لهاد البطاقة */
+        try {
+            new MutationObserver(function () { paint(); })
+                .observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+        } catch (e) {}
+        document.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('.lang-option')) setTimeout(paint, 0);
+        });
         saveBtn.addEventListener('click', save);
         input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); save(); } });
     })();
