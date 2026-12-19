@@ -26,7 +26,7 @@
             expe: 'ما كاينش شي محادثة باش تتصدر.',
             exph: 'محادثاتي مع روباتي',
             me: 'أنا',
-            instd: '✅ تثبتات! دابا فتحيها من أيقونة روباتي فالشاشة الرئيسية.',
+            instd: '✅ تثبت التطبيق فهاتفك، فتحيه دابا من أيقونة روباتي فالشاشة الرئيسية ديال هاتفك.',
             instdt: 'تثبتات بنجاح 🎉',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
@@ -48,7 +48,7 @@
             expe: 'لا توجد محادثة للتصدير.',
             exph: 'محادثاتي مع روباتي',
             me: 'أنا',
-            instd: '✅ تم التثبيت! افتحيها الآن من أيقونة روباتي في الشاشة الرئيسية.',
+            instd: '✅ تم تثبيت التطبيق على هاتفك، افتحيه الآن من أيقونة روباتي في الشاشة الرئيسية لهاتفك.',
             instdt: 'تم التثبيت بنجاح 🎉',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
@@ -70,7 +70,7 @@
             expe: 'There is no conversation to export.',
             exph: 'My conversations with Robaty',
             me: 'Me',
-            instd: '✅ Installed! Now open it from the Robaty icon on your home screen.',
+            instd: '✅ The app is now installed on your phone. Open it from the Robaty icon on your phone’s home screen.',
             instdt: 'Installed successfully 🎉',
             privLink: 'Read the full policy', termsLink: 'Read the full terms'
         },
@@ -92,7 +92,7 @@
             expe: 'Aucune conversation à exporter.',
             exph: 'Mes conversations avec Robaty',
             me: 'Moi',
-            instd: '✅ Installée ! Ouvre-la maintenant depuis l\u2019icône Robaty de ton écran d\u2019accueil.',
+            instd: '✅ L\u2019app est installée sur ton téléphone. Ouvre-la maintenant depuis l\u2019icône Robaty de l\u2019écran d\u2019accueil de ton téléphone.',
             instdt: 'Installée avec succès 🎉',
             privLink: 'Lire la politique complète', termsLink: 'Lire les conditions complètes'
         },
@@ -114,7 +114,7 @@
             expe: 'No hay ninguna conversación para exportar.',
             exph: 'Mis conversaciones con Robaty',
             me: 'Yo',
-            instd: '✅ ¡Instalada! Ábrela ahora desde el icono de Robaty en tu pantalla de inicio.',
+            instd: '✅ La app ya está instalada en tu teléfono. Ábrela ahora desde el icono de Robaty en la pantalla de inicio de tu teléfono.',
             instdt: '¡Instalada con éxito! 🎉',
             privLink: 'Leer la política completa', termsLink: 'Leer los términos completos'
         },
@@ -136,7 +136,7 @@
             expe: 'Нет беседы для экспорта.',
             exph: 'Мои беседы с Robaty',
             me: 'Я',
-            instd: '✅ Установлено! Откройте приложение значком Robaty на главном экране.',
+            instd: '✅ Приложение установлено на вашем телефоне. Откройте его значком Robaty на главном экране телефона.',
             instdt: 'Успешно установлено 🎉',
             privLink: 'Читать политику полностью', termsLink: 'Читать условия полностью'
         }
