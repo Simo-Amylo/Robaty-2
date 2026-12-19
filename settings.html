@@ -33,7 +33,8 @@
           media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap"
           rel="stylesheet" media="print" onload="this.media='all'">
-    <style>.s-name-row{display:flex;gap:8px;align-items:stretch}.s-name-row .gold-input{flex:1;min-width:0}</style>
+    <style>.s-name-row{display:flex;gap:8px;align-items:stretch}.s-name-row .gold-input{flex:1;min-width:0}
+.s-quota-bar{height:8px;border-radius:99px;overflow:hidden;background:rgba(128,128,128,.28);margin:10px 0 8px}.s-quota-bar>span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c99a3f,#f0cf84);transition:width .4s}.s-quota-text{font-weight:700;margin:6px 0 0}</style>
     <!-- الشاشة ثابتة: بلا تكبير بالأصبعين ولا بالنقر المزدوج (التمرير يبقى خدام) -->
     <style>
         html, body { touch-action: pan-x pan-y; }
@@ -120,6 +121,14 @@
                 </div>
             </section>
 
+            <!-- حصة الرسائل اليومية (كتبان غير ملي تكون مسجلة الدخول) -->
+            <section class="s-card" id="quotaCard" hidden>
+                <p class="s-card-title" id="quotaTitle">💬 رسائلك ديال اليوم</p>
+                <p class="s-quota-text" id="quotaText"></p>
+                <div class="s-quota-bar" id="quotaBar" role="progressbar" aria-labelledby="quotaTitle"><span id="quotaFill"></span></div>
+                <p class="s-note" id="quotaNote"></p>
+            </section>
+
             <!-- الشفافية والمصداقية -->
             <p class="s-trust-title" data-i18n="st_trust">الشفافية والمصداقية</p>
 
@@ -140,6 +149,7 @@
                         <li data-i18n="st_privacy_3">يمكنك مسح ذاكرتك في أي وقت من قسم «حذف الذاكرة».</li>
                         <li data-i18n="st_privacy_4">يُستخدم تسجيل الدخول بـ Google فقط للتعليق والإعجاب والمتابعة. تظهر التعليقات للجميع باسمك وصورتك من حساب Google، وتُحذف كلها عند حذف الحساب.</li>
                     </ul>
+                    <a class="s-btn" id="privacyFullLink" href="privacy.html">قراءة السياسة كاملة</a>
                 </div>
             </details>
 
@@ -152,6 +162,7 @@
                         <li data-i18n="st_terms_3">يرجى عدم إدخال معلومات شديدة الحساسية في المحادثة.</li>
                         <li data-i18n="st_terms_4">باستعمالك التطبيق فأنتِ توافقين على هذه الشروط.</li>
                     </ul>
+                    <a class="s-btn" id="termsFullLink" href="privacy.html#terms">قراءة الشروط كاملة</a>
                 </div>
             </details>
 
@@ -221,7 +232,9 @@
 <script src="firebase-config.js"></script>
 <script src="moderation.js"></script>
 <script src="settings.js"></script>
+<script src="robaty-auth.js"></script>
 <script src="settings-account.js"></script>
+<script src="settings-extra.js"></script>
 
 </body>
 </html>
