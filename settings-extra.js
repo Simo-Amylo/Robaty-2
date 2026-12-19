@@ -14,6 +14,7 @@
             none: 'سالاو ليك رسائل اليوم، ارجعي غدا 💛',
             renew: 'الحصة كتتجدد كل نهار.',
             wp: 'حصة الترحيب مفعلة', wu: 'حتى',
+            snd: '🔊 الموسيقى والأصوات', mot: '✨ تقليل الحركة والتوهج',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         fus: {
@@ -22,6 +23,7 @@
             none: 'انتهت رسائل اليوم، عودي غداً 💛',
             renew: 'تتجدد الحصة كل يوم.',
             wp: 'حصة الترحيب مفعّلة', wu: 'حتى',
+            snd: '🔊 الموسيقى والأصوات', mot: '✨ تقليل الحركة والتوهج',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         en: {
@@ -30,6 +32,7 @@
             none: 'No messages left today. Come back tomorrow 💛',
             renew: 'Your quota renews every day.',
             wp: 'Welcome quota active', wu: 'until',
+            snd: '🔊 Music & sounds', mot: '✨ Reduce motion',
             privLink: 'Read the full policy', termsLink: 'Read the full terms'
         },
         fr: {
@@ -38,6 +41,7 @@
             none: 'Plus de messages aujourd\u2019hui. Reviens demain 💛',
             renew: 'Le quota se renouvelle chaque jour.',
             wp: 'Quota de bienvenue actif', wu: 'jusqu\u2019au',
+            snd: '🔊 Musique et sons', mot: '✨ Réduire les animations',
             privLink: 'Lire la politique complète', termsLink: 'Lire les conditions complètes'
         },
         es: {
@@ -46,6 +50,7 @@
             none: 'Hoy ya no quedan mensajes. Vuelve mañana 💛',
             renew: 'La cuota se renueva cada día.',
             wp: 'Cuota de bienvenida activa', wu: 'hasta el',
+            snd: '🔊 Música y sonidos', mot: '✨ Reducir animaciones',
             privLink: 'Leer la política completa', termsLink: 'Leer los términos completos'
         },
         ru: {
@@ -54,6 +59,7 @@
             none: 'Сообщения на сегодня закончились. Возвращайтесь завтра 💛',
             renew: 'Лимит обновляется каждый день.',
             wp: 'Приветственный лимит действует', wu: 'до',
+            snd: '🔊 Музыка и звуки', mot: '✨ Меньше анимации',
             privLink: 'Читать политику полностью', termsLink: 'Читать условия полностью'
         }
     };
@@ -119,11 +125,28 @@
         var p = $('privacyFullLink'), m = $('termsFullLink');
         if (p) p.textContent = t.privLink;
         if (m) m.textContent = t.termsLink;
+        if ($('soundLabel')) $('soundLabel').textContent = t.snd;
+        if ($('motionLabel')) $('motionLabel').textContent = t.mot;
     }
 
     function paint() { paintLinks(); renderQuota(); }
 
     paint();
+
+    // الموسيقى والأصوات + تقليل الحركة
+    var P = window.RobatyPrefs;
+    function bindToggle(id, getOn, setOn) {
+        var el = $(id);
+        if (!el || !P) return;
+        el.setAttribute('aria-checked', getOn() ? 'true' : 'false');
+        el.addEventListener('click', function () {
+            var next = el.getAttribute('aria-checked') !== 'true';
+            el.setAttribute('aria-checked', next ? 'true' : 'false');
+            setOn(next);
+        });
+    }
+    bindToggle('soundToggle', function () { return P.soundOn(); }, function (on) { P.setSound(on); });
+    bindToggle('motionToggle', function () { return P.reduceMotion(); }, function (on) { P.setReduceMotion(on); });
 
     // الحصة
     var A = window.RobatyAuth;

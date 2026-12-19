@@ -421,3 +421,18 @@ body[data-color-mode="whatsapp"] .app-container {
         linear-gradient(var(--wa-screen-bg), var(--wa-screen-bg));
     background-size: 24px 24px, cover;
 }
+
+/* ==========================================================================
+   تقليل الحركة (إعداد المستخدمة أو إعداد الهاتف): كل الحركات كتوصل لحالتها
+   النهائية فوراً، بلا نبض ولا توهج ولا انتقالات. (data-reduce-motion كيحطو prefs.js)
+   ========================================================================== */
+html[data-reduce-motion="on"] *,
+html[data-reduce-motion="on"] *::before,
+html[data-reduce-motion="on"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+}

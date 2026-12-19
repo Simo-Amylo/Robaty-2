@@ -13,6 +13,7 @@
 
     var OFF_KEY = 'robaty_moments_music_off';     // المستخدمة أوقفتها
     var START_KEY = 'robaty_moments_music_start'; // رقم مقطع البداية في الزيارة القادمة
+    var SOUND_KEY = 'robaty_sound_off';           // '1' = المستخدمة طفات الموسيقى والأصوات من الإعدادات
     var TARGET_VOLUME = 0.35;
     var FADE_MS = 1500;
 
@@ -25,6 +26,8 @@
             else localStorage.setItem(key, value);
         } catch (e) { /* التخزين غير متاح: لا مشكلة */ }
     }
+
+    function soundOff() { return readStored(SOUND_KEY) === '1'; }
 
     // ── ترتيب الدوران: زيارة 1 → (1,2,3)، زيارة 2 → (2,3,1)، زيارة 3 → (3,1,2)... ──
     var stored = parseInt(readStored(START_KEY), 10);
@@ -72,7 +75,7 @@
 
     // يعيد Promise: true إذا بدأ التشغيل فعلاً، false إذا رفضه المتصفح
     function startMusic() {
-        if (userPaused) return Promise.resolve(false);
+        if (userPaused || soundOff()) return Promise.resolve(false);
         var p;
         try { p = audio.play(); } catch (e) { return Promise.resolve(false); }
         if (!p || !p.then) return Promise.resolve(true);
@@ -87,7 +90,7 @@
         current = (current + 1) % TRACKS.length;
         audio.src = TRACKS[current];
         audio.volume = TARGET_VOLUME;   // المقاطع تبدأ بتدرّج صوتي قصير مدمج فيها
-        if (!userPaused) {
+        if (!userPaused && !soundOff()) {
             var p = audio.play();
             if (p && p.catch) p.catch(function () { /* المتصفح رفض: يبقى الزر للمستخدمة */ });
         }
@@ -120,7 +123,7 @@
         if (trying) return;
         // الضغط على زر الموسيقى يعالجه مستمع الزر نفسه
         if (event.target && event.target.closest && event.target.closest(BTN_SELECTOR)) return;
-        if (userPaused) { removeListeners(); return; }
+        if (userPaused || soundOff()) { removeListeners(); return; }
         trying = true;
         startMusic().then(function (ok) {
             trying = false;
@@ -146,6 +149,7 @@
         }
         userPaused = false;
         writeStored(OFF_KEY, null);
+        writeStored(SOUND_KEY, null);   // الضغط على زر الصوت كيرجع تشغيل الموسيقى من الإعدادات
         startMusic();
     }, true);
 

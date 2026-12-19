@@ -20,6 +20,7 @@
     var SKIP_SECONDS = 5.4;        // مدة الرنة (متساوية في المقاطع الخمسة): لا تتكرر عند الانتقال بين المقاطع
 
     var OFF_KEY = 'robaty_moments_music_off';   // نفس مفتاح Moments: اختيار المستخدمة مشترك
+    var SOUND_KEY = 'robaty_sound_off';           // '1' = المستخدمة طفات الموسيقى والأصوات من الإعدادات
     var ROT_KEY = 'robaty_concours_music_rot';  // يدوّر ترتيب اللغات بعد الأولى في كل زيارة
 
     var VOLUME = 0.30;        // المستوى العادي
@@ -54,6 +55,8 @@
         }
         return [first].concat(others).map(function (k) { return CLIPS[k]; });
     }
+
+    function soundOff() { return readStored(SOUND_KEY) === '1'; }
 
     var PLAYLIST = buildPlaylist();
     var index = 0;
@@ -99,7 +102,7 @@
         audioHasPlayedOnce = true;
         loadClip((index + 1) % PLAYLIST.length);
         audio.volume = 0;
-        if (!userPaused) {
+        if (!userPaused && !soundOff()) {
             var p = audio.play();
             if (p && p.then) p.then(function () { rampTo(targetVolume(), 80); }, function () {});   // تدرّج قصير جداً حتى لا يضيع أول حرف من الترحيب
         }
@@ -124,7 +127,7 @@
 
     // يعيد Promise: true إذا بدأ التشغيل فعلاً، false إذا رفضه المتصفح
     function startMusic() {
-        if (userPaused) return Promise.resolve(false);
+        if (userPaused || soundOff()) return Promise.resolve(false);
         audio.volume = targetVolume();   // المقطع الأول يبدأ بمستواه مباشرة حتى لا يضيع أول الرنة
         var p;
         try { p = audio.play(); } catch (e) { return Promise.resolve(false); }
@@ -156,7 +159,7 @@
     function onInteraction(event) {
         if (trying) return;
         if (event.target && event.target.closest && event.target.closest(BTN_SELECTOR)) return;
-        if (userPaused) { removeListeners(); return; }
+        if (userPaused || soundOff()) { removeListeners(); return; }
         trying = true;
         startMusic().then(function (ok) {
             trying = false;
@@ -182,6 +185,7 @@
         }
         userPaused = false;
         writeStored(OFF_KEY, null);
+        writeStored(SOUND_KEY, null);   // الضغط على زر الصوت كيرجع تشغيل الموسيقى من الإعدادات
         startMusic();
     }, true);
 
