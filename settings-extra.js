@@ -27,6 +27,7 @@
             exph: 'محادثاتي مع روباتي',
             me: 'أنا',
             instd: '✅ تثبتات! دابا فتحيها من أيقونة روباتي فالشاشة الرئيسية.',
+            instdt: 'تثبتات بنجاح 🎉',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         fus: {
@@ -48,6 +49,7 @@
             exph: 'محادثاتي مع روباتي',
             me: 'أنا',
             instd: '✅ تم التثبيت! افتحيها الآن من أيقونة روباتي في الشاشة الرئيسية.',
+            instdt: 'تم التثبيت بنجاح 🎉',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         en: {
@@ -69,6 +71,7 @@
             exph: 'My conversations with Robaty',
             me: 'Me',
             instd: '✅ Installed! Now open it from the Robaty icon on your home screen.',
+            instdt: 'Installed successfully 🎉',
             privLink: 'Read the full policy', termsLink: 'Read the full terms'
         },
         fr: {
@@ -90,6 +93,7 @@
             exph: 'Mes conversations avec Robaty',
             me: 'Moi',
             instd: '✅ Installée ! Ouvre-la maintenant depuis l\u2019icône Robaty de ton écran d\u2019accueil.',
+            instdt: 'Installée avec succès 🎉',
             privLink: 'Lire la politique complète', termsLink: 'Lire les conditions complètes'
         },
         es: {
@@ -111,6 +115,7 @@
             exph: 'Mis conversaciones con Robaty',
             me: 'Yo',
             instd: '✅ ¡Instalada! Ábrela ahora desde el icono de Robaty en tu pantalla de inicio.',
+            instdt: '¡Instalada con éxito! 🎉',
             privLink: 'Leer la política completa', termsLink: 'Leer los términos completos'
         },
         ru: {
@@ -132,6 +137,7 @@
             exph: 'Мои беседы с Robaty',
             me: 'Я',
             instd: '✅ Установлено! Откройте приложение значком Robaty на главном экране.',
+            instdt: 'Успешно установлено 🎉',
             privLink: 'Читать политику полностью', termsLink: 'Читать условия полностью'
         }
     };
@@ -214,28 +220,34 @@
         var card = $('installCard');
         if (!card) return;
         var t = T[key()];
-        $('installTitle').textContent = t.inst;
-        var btn = $('installBtn');
+        var btn = $('installBtn'), body = $('installBody');
+        btn.textContent = t.instbtn;
+        $('installTitle').textContent = installedNow ? t.instdt : t.inst;
+        card.classList.toggle('is-done', installedNow);
+        body.classList.toggle('s-install-done', installedNow);
         if (isStandalone()) { card.hidden = true; return; }
         if (installedNow) {
-            $('installBody').textContent = t.instd;
+            body.textContent = t.instd;
             btn.hidden = true;
         } else if (deferred) {
-            $('installBody').textContent = t.instb;
-            btn.textContent = t.instbtn;
+            body.textContent = t.instb;
             btn.hidden = false;
         } else if (isIOS) {
-            $('installBody').textContent = t.insti;
+            body.textContent = t.insti;
             btn.hidden = true;
         } else { card.hidden = true; return; }
         card.hidden = false;
+        if (installedNow && card.scrollIntoView) { try { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }
     }
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; renderInstall(); });
     window.addEventListener('appinstalled', function () { deferred = null; installedNow = true; renderInstall(); });
     if ($('installBtn')) $('installBtn').addEventListener('click', function () {
         if (!deferred) return;
         deferred.prompt();
-        deferred.userChoice.then(function () { deferred = null; renderInstall(); }, function () {});
+        deferred.userChoice.then(function (c) {
+            if (c && c.outcome === 'accepted') installedNow = true;
+            deferred = null; renderInstall();
+        }, function () {});
     });
 
     // ---- تصدير المحادثات ----
