@@ -15,6 +15,17 @@
             renew: 'الحصة كتتجدد كل نهار.',
             wp: 'حصة الترحيب مفعلة', wu: 'حتى',
             snd: '🔊 الموسيقى والأصوات', mot: '✨ تقليل الحركة والتوهج',
+            inst: '📲 ثبتي روباتي على الشاشة',
+            instb: 'كتفتحيها بنقرة وحدة بحال أي تطبيق.',
+            instbtn: 'تثبيت التطبيق',
+            insti: 'فـ Safari: اضغطي على زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».',
+            exp: '📤 تصدير محادثاتي',
+            expb: 'كتحملي نسخة ديال محادثاتك مع روباتي فملف نصي. المحادثات كتبقى فجهازك، وهادي نسخة ليك أنتي.',
+            expbtn: 'تصدير المحادثات',
+            expn: 'كنصدرو آخر 40 رسالة، وهي اللي كتبقى فالجهاز.',
+            expe: 'ما كاينش شي محادثة باش تتصدر.',
+            exph: 'محادثاتي مع روباتي',
+            me: 'أنا',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         fus: {
@@ -24,6 +35,17 @@
             renew: 'تتجدد الحصة كل يوم.',
             wp: 'حصة الترحيب مفعّلة', wu: 'حتى',
             snd: '🔊 الموسيقى والأصوات', mot: '✨ تقليل الحركة والتوهج',
+            inst: '📲 ثبّتي روباتي على الشاشة',
+            instb: 'افتحيها بنقرة واحدة كأي تطبيق.',
+            instbtn: 'تثبيت التطبيق',
+            insti: 'في Safari: اضغطي على زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».',
+            exp: '📤 تصدير محادثاتي',
+            expb: 'نزّلي نسخة من محادثاتك مع روباتي في ملف نصي. تبقى المحادثات على جهازك، وهذه نسخة لك.',
+            expbtn: 'تصدير المحادثات',
+            expn: 'تُصدَّر آخر 40 رسالة، وهي التي تبقى على الجهاز.',
+            expe: 'لا توجد محادثة للتصدير.',
+            exph: 'محادثاتي مع روباتي',
+            me: 'أنا',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         en: {
@@ -33,6 +55,17 @@
             renew: 'Your quota renews every day.',
             wp: 'Welcome quota active', wu: 'until',
             snd: '🔊 Music & sounds', mot: '✨ Reduce motion',
+            inst: '📲 Install Robaty',
+            instb: 'Open it in one tap, like any app.',
+            instbtn: 'Install app',
+            insti: 'In Safari: tap Share, then “Add to Home Screen”.',
+            exp: '📤 Export my conversations',
+            expb: 'Download a copy of your conversations with Robaty as a text file. Conversations stay on your device; this is a copy for you.',
+            expbtn: 'Export conversations',
+            expn: 'The last 40 messages are exported, which is what is kept on the device.',
+            expe: 'There is no conversation to export.',
+            exph: 'My conversations with Robaty',
+            me: 'Me',
             privLink: 'Read the full policy', termsLink: 'Read the full terms'
         },
         fr: {
@@ -42,6 +75,17 @@
             renew: 'Le quota se renouvelle chaque jour.',
             wp: 'Quota de bienvenue actif', wu: 'jusqu\u2019au',
             snd: '🔊 Musique et sons', mot: '✨ Réduire les animations',
+            inst: '📲 Installer Robaty',
+            instb: 'Ouvre-la en un geste, comme n\u2019importe quelle app.',
+            instbtn: 'Installer l\u2019app',
+            insti: 'Dans Safari : touche Partager puis « Sur l\u2019écran d\u2019accueil ».',
+            exp: '📤 Exporter mes conversations',
+            expb: 'Télécharge une copie de tes conversations avec Robaty dans un fichier texte. Les conversations restent sur ton appareil ; c\u2019est une copie pour toi.',
+            expbtn: 'Exporter les conversations',
+            expn: 'Les 40 derniers messages sont exportés, ce sont ceux conservés sur l\u2019appareil.',
+            expe: 'Aucune conversation à exporter.',
+            exph: 'Mes conversations avec Robaty',
+            me: 'Moi',
             privLink: 'Lire la politique complète', termsLink: 'Lire les conditions complètes'
         },
         es: {
@@ -51,6 +95,17 @@
             renew: 'La cuota se renueva cada día.',
             wp: 'Cuota de bienvenida activa', wu: 'hasta el',
             snd: '🔊 Música y sonidos', mot: '✨ Reducir animaciones',
+            inst: '📲 Instala Robaty',
+            instb: 'Ábrela con un toque, como cualquier app.',
+            instbtn: 'Instalar la app',
+            insti: 'En Safari: toca Compartir y luego «Añadir a pantalla de inicio».',
+            exp: '📤 Exportar mis conversaciones',
+            expb: 'Descarga una copia de tus conversaciones con Robaty en un archivo de texto. Las conversaciones siguen en tu dispositivo; esta es una copia para ti.',
+            expbtn: 'Exportar conversaciones',
+            expn: 'Se exportan los últimos 40 mensajes, que son los que se guardan en el dispositivo.',
+            expe: 'No hay ninguna conversación para exportar.',
+            exph: 'Mis conversaciones con Robaty',
+            me: 'Yo',
             privLink: 'Leer la política completa', termsLink: 'Leer los términos completos'
         },
         ru: {
@@ -60,6 +115,17 @@
             renew: 'Лимит обновляется каждый день.',
             wp: 'Приветственный лимит действует', wu: 'до',
             snd: '🔊 Музыка и звуки', mot: '✨ Меньше анимации',
+            inst: '📲 Установить Robaty',
+            instb: 'Открывайте одним касанием, как любое приложение.',
+            instbtn: 'Установить приложение',
+            insti: 'В Safari: нажмите «Поделиться», затем «На экран “Домой”».',
+            exp: '📤 Экспорт моих чатов',
+            expb: 'Скачайте копию ваших бесед с Robaty в текстовом файле. Беседы остаются на вашем устройстве, это копия для вас.',
+            expbtn: 'Экспортировать чаты',
+            expn: 'Экспортируются последние 40 сообщений, именно они хранятся на устройстве.',
+            expe: 'Нет беседы для экспорта.',
+            exph: 'Мои беседы с Robaty',
+            me: 'Я',
             privLink: 'Читать политику полностью', termsLink: 'Читать условия полностью'
         }
     };
@@ -129,7 +195,84 @@
         if ($('motionLabel')) $('motionLabel').textContent = t.mot;
     }
 
-    function paint() { paintLinks(); renderQuota(); }
+    // ---- تثبيت التطبيق ----
+    var deferred = null;
+    var isStandalone = function () {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    };
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    function renderInstall() {
+        var card = $('installCard');
+        if (!card) return;
+        var t = T[key()];
+        $('installTitle').textContent = t.inst;
+        var btn = $('installBtn');
+        if (isStandalone()) { card.hidden = true; return; }
+        if (deferred) {
+            $('installBody').textContent = t.instb;
+            btn.textContent = t.instbtn;
+            btn.hidden = false;
+        } else if (isIOS) {
+            $('installBody').textContent = t.insti;
+            btn.hidden = true;
+        } else { card.hidden = true; return; }
+        card.hidden = false;
+    }
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; renderInstall(); });
+    window.addEventListener('appinstalled', function () { deferred = null; renderInstall(); });
+    if ($('installBtn')) $('installBtn').addEventListener('click', function () {
+        if (!deferred) return;
+        deferred.prompt();
+        deferred.userChoice.then(function () { deferred = null; renderInstall(); }, function () {});
+    });
+
+    // ---- تصدير المحادثات ----
+    var toastTimer;
+    function toast(msg) {
+        var el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+    }
+    function renderExport() {
+        var t = T[key()];
+        if ($('exportTitle')) $('exportTitle').textContent = t.exp;
+        if ($('exportBody')) $('exportBody').textContent = t.expb;
+        if ($('exportBtn')) $('exportBtn').textContent = t.expbtn;
+        if ($('exportNote')) $('exportNote').textContent = t.expn;
+    }
+    function exportChats() {
+        var t = T[key()], list = [];
+        try { list = JSON.parse(localStorage.getItem('robaty_chat_history') || '[]'); } catch (e) {}
+        if (!Array.isArray(list) || !list.length) { toast(t.expe); return; }
+        var lines = ['Robaty \u2014 ' + t.exph, new Date().toLocaleString(), ''];
+        list.forEach(function (m) {
+            var who = m && m.role === 'user' ? t.me : 'Robaty';
+            lines.push((m && m.time ? '[' + m.time + '] ' : '') + who + ': ' + String((m && m.text) || ''));
+            lines.push('');
+        });
+        var text = '\ufeff' + lines.join('\r\n');
+        var name = 'robaty-conversations-' + new Date().toISOString().slice(0, 10) + '.txt';
+        try {
+            var file = new File([text], name, { type: 'text/plain;charset=utf-8' });
+            if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file] }).catch(function () {});
+                return;
+            }
+            var url = URL.createObjectURL(file);
+            var a = document.createElement('a');
+            a.href = url; a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        } catch (e) { toast(t.expe); }
+    }
+    if ($('exportBtn')) $('exportBtn').addEventListener('click', exportChats);
+
+    function paint() { paintLinks(); renderQuota(); renderInstall(); renderExport(); }
 
     paint();
 

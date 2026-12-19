@@ -34,7 +34,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap"
           rel="stylesheet" media="print" onload="this.media='all'">
     <style>.s-name-row{display:flex;gap:8px;align-items:stretch}.s-name-row .gold-input{flex:1;min-width:0}
-.s-quota-bar{height:8px;border-radius:99px;overflow:hidden;background:rgba(128,128,128,.28);margin:10px 0 8px}.s-quota-bar>span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c99a3f,#f0cf84);transition:width .4s}.s-quota-text{font-weight:700;margin:6px 0 0}</style>
+.s-quota-bar{height:8px;border-radius:99px;overflow:hidden;background:rgba(128,128,128,.28);margin:10px 0 8px}.s-quota-bar>span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c99a3f,#f0cf84);transition:width .4s}.s-install-text{color:var(--text-gold-light);font-size:12.5px;line-height:1.8;margin:4px 0 10px}.s-quota-text{font-weight:700;margin:6px 0 0;color:var(--text-gold-light)}</style>
     <!-- الشاشة ثابتة: بلا تكبير بالأصبعين ولا بالنقر المزدوج (التمرير يبقى خدام) -->
     <style>
         html, body { touch-action: pan-x pan-y; }
@@ -139,6 +139,13 @@
                 <p class="s-note" id="quotaNote"></p>
             </section>
 
+            <!-- تثبيت التطبيق (كيبان غير إلا كان التثبيت ممكن) -->
+            <section class="s-card" id="installCard" hidden>
+                <p class="s-card-title" id="installTitle">📲 ثبتي روباتي على الشاشة</p>
+                <p class="s-install-text" id="installBody"></p>
+                <button type="button" class="s-btn" id="installBtn" hidden></button>
+            </section>
+
             <!-- الشفافية والمصداقية -->
             <p class="s-trust-title" data-i18n="st_trust">الشفافية والمصداقية</p>
 
@@ -182,6 +189,15 @@
                     <p data-i18n="st_about_1">روباتي سفيرة رقمية للتراث المغربي: الأزياء والأماكن والمطبخ والثقافة.</p>
                     <p data-i18n="st_about_2">هي ذكاء اصطناعي وليست إنساناً، وقد تخطئ، فتحققي من المعلومات المهمة.</p>
                     <p data-i18n="st_about_3">الصور والموسيقى في روباتي مولَّدة بالذكاء الاصطناعي.</p>
+                </div>
+            </details>
+
+            <details class="s-acc">
+                <summary><span id="exportTitle">📤 تصدير محادثاتي</span></summary>
+                <div class="s-acc-body">
+                    <p id="exportBody"></p>
+                    <button type="button" class="s-btn" id="exportBtn"></button>
+                    <p class="s-note" id="exportNote"></p>
                 </div>
             </details>
 
