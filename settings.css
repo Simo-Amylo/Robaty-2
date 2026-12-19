@@ -603,3 +603,105 @@ html body .s-toggle.s-toggle[aria-checked="true"]::after {
 /* ---- لون الأيقونات: أسهم القوائم ذهبية ---- */
 html body .s-acc summary::after { border-color: var(--s-icon); }
 html body .s-acc[open] summary::after { border-color: var(--s-icon-active); }
+
+/* ==========================================================================
+   الثيمات الفاتحة الأربعة (وردي/فاتح، كريمي/فاتح، أزرق/فاتح، أبيض/كريمي):
+   أزرار الإعدادات بنفس ألوان زر «شوفي تصاوري ليوم» فكل ثيم (مسطحة، بلا لمعة).
+   المختار: خلفية فاتحة + نص وإطار بلون الثيم. أزرار الحذف تبقى حمراء.
+   الأسهم والأيقونات بلون الثيم. الثيمات الداكنة ما كتتمسش.
+   ========================================================================== */
+body[data-color-mode="blush"] {
+    --sb-bg: #e14072; --sb-border: transparent; --sb-text: #ffffff; --sb-shadow: 0 6px 14px rgba(225, 64, 114, 0.30);
+    --sb-act-bg: #ffffff; --sb-act-text: #e14072; --sb-act-ring: #e14072; --sb-accent: #e14072; --sb-on: #e14072;
+}
+body[data-color-mode="sky"] {
+    --sb-bg: #408de1; --sb-border: transparent; --sb-text: #ffffff; --sb-shadow: 0 6px 14px rgba(64, 141, 225, 0.30);
+    --sb-act-bg: #ffffff; --sb-act-text: #408de1; --sb-act-ring: #408de1; --sb-accent: #408de1; --sb-on: #408de1;
+}
+body[data-color-mode="cream"] {
+    --sb-bg: #dbc4a8; --sb-border: #b5834d; --sb-text: #2e1b14; --sb-shadow: 0 3px 8px rgba(203, 162, 114, 0.30);
+    --sb-act-bg: #fffcf7; --sb-act-text: #2e1b14; --sb-act-ring: #b5834d; --sb-accent: #b5834d; --sb-on: #b5834d;
+}
+body[data-color-mode="whatsapp"] {
+    --sb-bg: #ffffff; --sb-border: #4fbf7a; --sb-text: #1f7a5c; --sb-shadow: 0 2px 6px rgba(79, 191, 122, 0.25);
+    --sb-act-bg: #4fbf7a; --sb-act-text: #ffffff; --sb-act-ring: #4fbf7a; --sb-accent: #1f7a5c; --sb-on: #4fbf7a;
+}
+
+/* أزرار اللغات والألوان وحجم الخط */
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-card .lang-options .lang-option,
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-card .color-options .color-option {
+    background: var(--sb-bg);
+    border: 1px solid var(--sb-border);
+    color: var(--sb-text);
+    text-shadow: none;
+    box-shadow: var(--sb-shadow);
+}
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-card .lang-options .lang-option::before,
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-card .lang-options .lang-option::after,
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-card .color-options .color-option::before,
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-card .color-options .color-option::after { content: none; }
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-card .lang-options .lang-option.active,
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-card .color-options .color-option.active {
+    background: var(--sb-act-bg);
+    border-color: var(--sb-act-ring);
+    color: var(--sb-act-text);
+    text-shadow: none;
+    box-shadow: 0 0 0 2px var(--sb-act-ring), var(--sb-shadow);
+}
+
+/* أزرار الإجراءات */
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-btn {
+    background: var(--sb-bg);
+    border: 1px solid var(--sb-border);
+    color: var(--sb-text);
+    box-shadow: var(--sb-shadow);
+}
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-btn::before,
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-btn::after { content: none; }
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-btn.s-danger {
+    background: #fff1f0;
+    border: 1px solid #c0392b;
+    color: #c0392b;
+    box-shadow: 0 3px 8px rgba(192, 57, 43, 0.18);
+}
+
+/* زر المشاركة */
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-share {
+    background: var(--sb-bg);
+    border: 1px solid var(--sb-border);
+    color: var(--sb-text);
+    text-shadow: none;
+    box-shadow: var(--sb-shadow);
+}
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-share::before { content: none; }
+
+/* زر الرجوع */
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) #settingsBack.ornate-btn {
+    background: var(--sb-bg);
+    border: 1px solid var(--sb-border);
+    color: var(--sb-text);
+    box-shadow: var(--sb-shadow);
+}
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) #settingsBack.ornate-btn svg,
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) #settingsBack.ornate-btn i { color: var(--sb-text); }
+
+/* المفاتيح (toggles) */
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-toggle.s-toggle {
+    background: #ffffff;
+    border: 1px solid var(--sb-accent);
+    box-shadow: none;
+}
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-toggle.s-toggle::after {
+    background: var(--sb-accent);
+    box-shadow: none;
+}
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-toggle.s-toggle[aria-checked="true"] {
+    background: var(--sb-on);
+    border-color: var(--sb-on);
+    box-shadow: none;
+}
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-toggle.s-toggle[aria-checked="true"]::after { background: #ffffff; }
+
+/* أسهم القوائم */
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-acc summary::after,
+html body:is([data-color-mode="blush"], [data-color-mode="cream"], [data-color-mode="sky"], [data-color-mode="whatsapp"]) .s-acc[open] summary::after { border-color: var(--sb-accent); }
