@@ -127,14 +127,25 @@
 
     function deleteCloudData(uid) {
         var FV = firebase.firestore.FieldValue;
+        var mine = function () { return db.collection('comments').where('uid', '==', uid).get(); };
 
         // 1) التعليقات والردود ديالها
-        return db.collection('comments').where('uid', '==', uid).get().then(function (snap) {
+        return mine().then(function (snap) {
+            console.info('[robaty] comments to delete:', snap.size);
             return runInChunks(snap.docs, function (batch, ref) { batch.delete(ref); });
         }).then(function () {
+            // تأكيد: واش بقى شي تعليق ديالها فالخادم؟ إلا بقى، الحذف ما كملش (ما نحذفوش الحساب)
+            return mine();
+        }).then(function (left) {
+            if (left.size > 0) {
+                var e = new Error('comments remain: ' + left.size);
+                e.code = 'robaty/comments-remain';
+                throw e;
+            }
             // 2) إعجاباتها فتعليقات الآخرين
             return db.collection('comments').where('likedBy', 'array-contains', uid).get();
         }).then(function (snap) {
+            console.info('[robaty] likes to remove:', snap.size);
             return runInChunks(snap.docs, function (batch, ref) {
                 batch.update(ref, { likedBy: FV.arrayRemove(uid) });
             });
@@ -187,7 +198,7 @@
                          code === 'auth/cancelled-popup-request' ||
                          code === 'auth/popup-blocked' ||
                          code === 'auth/user-mismatch';
-            toast(tt(reauth ? 'st_delacc_reauth_fail' : 'st_delacc_fail'));
+            toast(tt(reauth ? 'st_delacc_reauth_fail' : 'st_delacc_fail') + (code ? ' [' + code + ']' : ''));
             setBusy(false);
         });
     }
