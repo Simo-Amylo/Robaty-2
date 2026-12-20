@@ -294,7 +294,33 @@
     }
     if ($('exportBtn')) $('exportBtn').addEventListener('click', exportChats);
 
-    function paint() { paintLinks(); renderQuota(); renderInstall(); renderExport(); }
+    // ---- الروسية: الإيموجي فوق أسماء الألوان (كلها بنفس الشكل) ----
+    var stacking = false;
+    function stackEmoji() {
+        var box = $('colorModeOptions');
+        if (!box || stacking || key() !== 'ru') return;
+        stacking = true;
+        try {
+            var btns = box.querySelectorAll('.color-option');
+            for (var i = 0; i < btns.length; i++) {
+                var b = btns[i];
+                if (b.querySelector('.s-emo')) continue;
+                var m = (b.textContent || '').match(/^\s*(\p{Extended_Pictographic}\uFE0F?)\s*([\s\S]+)$/u);
+                if (!m) continue;
+                b.textContent = '';
+                var e = document.createElement('span'); e.className = 's-emo'; e.textContent = m[1];
+                var t = document.createElement('span'); t.className = 's-txt'; t.textContent = m[2].trim();
+                b.appendChild(e); b.appendChild(t);
+            }
+        } catch (err) {}
+        stacking = false;
+    }
+    try {
+        if ($('colorModeOptions')) new MutationObserver(stackEmoji)
+            .observe($('colorModeOptions'), { childList: true, characterData: true, subtree: true });
+    } catch (e) {}
+
+    function paint() { paintLinks(); renderQuota(); renderInstall(); renderExport(); stackEmoji(); }
 
     paint();
 
