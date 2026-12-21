@@ -28,6 +28,7 @@
             me: 'أنا',
             instd: '✅ تثبت التطبيق فهاتفك، فتحيه دابا من أيقونة روباتي فالشاشة الرئيسية ديال هاتفك.',
             instdt: 'تثبتات بنجاح 🎉',
+            delhint: 'غادي تفتح نافذة Google: اختاري نفس الحساب باش نأكدو الحذف.',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         fus: {
@@ -50,6 +51,7 @@
             me: 'أنا',
             instd: '✅ تم تثبيت التطبيق على هاتفك، افتحيه الآن من أيقونة روباتي في الشاشة الرئيسية لهاتفك.',
             instdt: 'تم التثبيت بنجاح 🎉',
+            delhint: 'ستفتح نافذة Google: اختاري الحساب نفسه لتأكيد الحذف.',
             privLink: 'قراءة السياسة كاملة', termsLink: 'قراءة الشروط كاملة'
         },
         en: {
@@ -72,6 +74,7 @@
             me: 'Me',
             instd: '✅ The app is now installed on your phone. Open it from the Robaty icon on your phone’s home screen.',
             instdt: 'Installed successfully 🎉',
+            delhint: 'A Google window will open: choose the same account to confirm the deletion.',
             privLink: 'Read the full policy', termsLink: 'Read the full terms'
         },
         fr: {
@@ -94,6 +97,7 @@
             me: 'Moi',
             instd: '✅ L\u2019app est installée sur ton téléphone. Ouvre-la maintenant depuis l\u2019icône Robaty de l\u2019écran d\u2019accueil de ton téléphone.',
             instdt: 'Installée avec succès 🎉',
+            delhint: 'Une fenêtre Google va s\u2019ouvrir : choisis le même compte pour confirmer la suppression.',
             privLink: 'Lire la politique complète', termsLink: 'Lire les conditions complètes'
         },
         es: {
@@ -116,6 +120,7 @@
             me: 'Yo',
             instd: '✅ La app ya está instalada en tu teléfono. Ábrela ahora desde el icono de Robaty en la pantalla de inicio de tu teléfono.',
             instdt: '¡Instalada con éxito! 🎉',
+            delhint: 'Se abrirá una ventana de Google: elige la misma cuenta para confirmar la eliminación.',
             privLink: 'Leer la política completa', termsLink: 'Leer los términos completos'
         },
         ru: {
@@ -138,6 +143,7 @@
             me: 'Я',
             instd: '✅ Приложение установлено на вашем телефоне. Откройте его значком Robaty на главном экране телефона.',
             instdt: 'Успешно установлено 🎉',
+            delhint: 'Откроется окно Google: выберите тот же аккаунт, чтобы подтвердить удаление.',
             privLink: 'Читать политику полностью', termsLink: 'Читать условия полностью'
         }
     };
@@ -320,7 +326,15 @@
             .observe($('colorModeOptions'), { childList: true, characterData: true, subtree: true });
     } catch (e) {}
 
-    function paint() { paintLinks(); renderQuota(); renderInstall(); renderExport(); stackEmoji(); }
+    function renderHint() {
+        var el = $('delAccHint');
+        if (!el) return;
+        var A2 = window.RobatyAuth;
+        el.textContent = T[key()].delhint;
+        el.hidden = !(A2 && A2.isSignedIn && A2.isSignedIn());
+    }
+
+    function paint() { paintLinks(); renderQuota(); renderInstall(); renderExport(); stackEmoji(); renderHint(); }
 
     paint();
 
@@ -344,7 +358,7 @@
     if (A) {
         try {
             A.onQuotaChange(renderQuota);
-            A.onAuthChange(function (u) { if (u) A.refreshQuota(); renderQuota(); });
+            A.onAuthChange(function (u) { if (u) A.refreshQuota(); renderQuota(); renderHint(); });
             A.whenReady().then(function () {
                 if (A.isSignedIn()) A.refreshQuota().then(renderQuota);
                 renderQuota();

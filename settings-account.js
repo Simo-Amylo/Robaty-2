@@ -128,10 +128,15 @@
     function deleteCloudData(uid) {
         var FV = firebase.firestore.FieldValue;
         var mine = function () { return db.collection('comments').where('uid', '==', uid).get(); };
+        var perPost = {};   // عدد التعليقات المحذوفة فكل منشور (باش ننقصو العداد)
 
         // 1) التعليقات والردود ديالها
         return mine().then(function (snap) {
             console.info('[robaty] comments to delete:', snap.size);
+            snap.docs.forEach(function (d) {
+                var pid = (d.data() || {}).postId;
+                if (pid) perPost[pid] = (perPost[pid] || 0) + 1;
+            });
             return runInChunks(snap.docs, function (batch, ref) { batch.delete(ref); });
         }).then(function () {
             // تأكيد: واش بقى شي تعليق ديالها فالخادم؟ إلا بقى، الحذف ما كملش (ما نحذفوش الحساب)
@@ -142,6 +147,13 @@
                 e.code = 'robaty/comments-remain';
                 throw e;
             }
+            // عداد التعليقات فالمنشورات: كننقصوه بعدد المحذوف (إلا ما تسمحش القواعد، ما كنوقفوش الحذف)
+            return Promise.all(Object.keys(perPost).map(function (pid) {
+                return db.collection('postStats').doc(pid)
+                    .update({ comments: FV.increment(-perPost[pid]) })
+                    .catch(function (err) { console.warn('comment counter', pid, err); });
+            }));
+        }).then(function () {
             // 2) إعجاباتها فتعليقات الآخرين
             return db.collection('comments').where('likedBy', 'array-contains', uid).get();
         }).then(function (snap) {

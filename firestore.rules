@@ -52,7 +52,9 @@ service cloud.firestore {
         && request.resource.data.values()[0] == 1;
       allow update:
         if request.resource.data.keys().hasOnly(['comments','shares','reposts','likes'])
-        && delta('comments') in [0, 1]
+        && delta('comments') <= 1
+        && delta('comments') >= -100
+        && request.resource.data.get('comments', 0) >= 0
         && delta('shares') in [0, 1]
         && delta('reposts') in [0, 1]
         && delta('likes') in [-1, 0, 1]
