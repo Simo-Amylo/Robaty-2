@@ -152,6 +152,13 @@
         });
     }
 
+    function setStatus(msg) {
+        var el = $('delAccStatus');
+        if (!el) return;
+        el.textContent = msg || '';
+        el.hidden = !msg;
+    }
+
     function setBusy(on) {
         busy = on;
         $('delAccOk').disabled = on;
@@ -160,6 +167,7 @@
     }
 
     function closeConfirm() {
+        setStatus('');
         $('delAccConfirm').hidden = true;
         $('delAccBtn').hidden = false;
     }
@@ -185,20 +193,27 @@
 
         // 0) تأكيد الدخول من جديد (Firebase كيطلبو قبل حذف الحساب).
         //    كندير هادشي الأول باش ما نبقاوش بحذف نصفي إلا تلغا.
+        var step = 'reauth';
+        setStatus('');
         user.reauthenticateWithPopup(provider).then(function () {
+            step = 'comments';
             return deleteCloudData(user.uid);
         }).then(function () {
+            step = 'follow';
             return undoFollow();
         }).then(function () {
+            step = 'account';
             return user.delete();
         }).then(finish).catch(function (err) {
-            console.warn('deleteAccount', err);
+            console.warn('deleteAccount', step, err);
             var code = err && err.code;
             var reauth = code === 'auth/popup-closed-by-user' ||
                          code === 'auth/cancelled-popup-request' ||
                          code === 'auth/popup-blocked' ||
                          code === 'auth/user-mismatch';
-            toast(tt(reauth ? 'st_delacc_reauth_fail' : 'st_delacc_fail') + (code ? ' [' + code + ']' : ''));
+            var msg = tt(reauth ? 'st_delacc_reauth_fail' : 'st_delacc_fail') + ' [' + step + ': ' + (code || (err && err.message) || 'error') + ']';
+            toast(msg);
+            setStatus(msg);   // كيبقى ظاهر (التوست كيختفي فثواني)
             setBusy(false);
         });
     }
