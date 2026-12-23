@@ -29,7 +29,7 @@
         ".reel-card .post-time{color:#eee}" +
         ".reel-card .post-caption-section{padding:0 14px 6px}" +
         ".reel-card .six-line-caption{-webkit-line-clamp:2;line-clamp:2}" +
-        ".reel-card .post-actions-bar{position:absolute;bottom:14px;inset-inline-end:8px;z-index:2;flex-direction:column;gap:18px;padding:0;filter:drop-shadow(0 1px 3px #000)}" +
+        ".reel-card .post-actions-bar{position:absolute;bottom:100px;inset-inline-end:8px;z-index:2;flex-direction:column;gap:18px;padding:0;filter:drop-shadow(0 1px 3px #000)}" +
         ".reel-card .left-actions{flex-direction:column;gap:18px}" +
         ".reel-card .action-item{flex-direction:column;gap:3px}" +
         ".reel-card .moments-music-btn{top:12px;bottom:auto;left:auto;right:auto;inset-inline-end:12px;z-index:3}" +
@@ -65,7 +65,6 @@
                     '</div>' +
                 '</div>' +
                 '<a class="app-download-banner" href="https://robaty.app" target="_blank" rel="noopener" data-i18n="download_now_btn">📲 حمّلي التطبيق الآن</a>' +
-                '<button class="icon-btn" aria-label="المزيد"><i class="fa-solid fa-ellipsis"></i></button>' +
             '</header>' +
             '<div class="post-image-container">' +
                 '<video muted loop playsinline preload="none"></video>' +
