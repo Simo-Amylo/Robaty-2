@@ -181,7 +181,7 @@ self.addEventListener('fetch', function (event) {
   }
 
   // الموسيقى (mp3): المتصفح كيتكلف بيها بوحدو (كاش عادي + Range ديال الصوت، خصوصا فـ Safari)
-  if (url.pathname.endsWith('.mp3')) return;
+  if (/\.(mp3|mp4)$/i.test(url.pathname)) return;
 
   // باقي ملفات الموقع (js/css/صور/بيانات): كنتأكدو من السيرفر فكل مرة، بلا تخزين
   event.respondWith(fetch(event.request, { cache: 'no-cache' }));
