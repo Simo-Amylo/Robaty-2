@@ -2,58 +2,84 @@
 (function () {
     // لإضافة فيديو جديد: سطر هنا. after = المنشور اللي كيجي الفيديو موراه فالتمرير
     var VIDEOS = [
-        { after: 'post-day02-pm', src: 'reel-tanger.mp4', poster: 'day02-tangier-morning.jpg', title: 'طنجة 🌊' }
+        { id: 'post-day02-reel', after: 'post-day02-pm', src: 'reel-tanger.mp4', poster: 'day02-tangier-morning.jpg', title: 'طنجة 🌊' }
     ];
 
     var feed = document.getElementById('momentsFeed');
     if (!feed) return;
 
+    var RM = window.RobatyMoments;
     var style = document.createElement('style');
     style.textContent =
-        '.reel-card{position:relative;height:var(--post-h,100%);overflow:hidden;background:#000;scroll-snap-align:start;scroll-snap-stop:always}' +
-        '.reel-card video{width:100%;height:100%;object-fit:cover;display:block}' +
-        '.reel-title{position:absolute;bottom:18px;right:14px;color:#fff;font-weight:700;text-shadow:0 1px 4px #000;pointer-events:none}' +
-        '.reel-sound{position:absolute;bottom:14px;left:14px;width:42px;height:42px;border-radius:50%;border:1px solid #e5b35c;background:rgba(0,0,0,.55);color:#fff;font-size:18px}';
+        '.reel-card .post-image-container{flex:1 1 0;aspect-ratio:auto;min-height:0}' +
+        '.reel-card video{width:100%;height:100%;object-fit:cover;display:block}';
     document.head.appendChild(style);
 
-    var soundOn = false;
+    function action(name, icon, stat) {
+        return '<button class="action-item" data-action="' + name + '" aria-label="' + name + '">' +
+            '<i class="fa-regular ' + icon + '"></i>' +
+            (stat ? '<span data-stat="' + stat + '">0</span>' : '') + '</button>';
+    }
+
+    var verified = '<i class="fa-solid fa-circle-check verify-icon"></i>';
 
     VIDEOS.forEach(function (v) {
         var anchor = document.getElementById(v.after);
         if (!anchor) return;
+        var story = v.after.replace('post-', '');
+        var post = RM && RM.getPost(story);
+        var place = post ? RM.t(post.place).split('—')[0].trim() : '';
 
-        var card = document.createElement('section');
-        card.className = 'reel-card';
+        var card = document.createElement('article');
+        card.className = 'post-card reel-card';
+        card.id = v.id;
         card.innerHTML =
-            '<video muted loop playsinline preload="none"></video>' +
-            '<span class="reel-title"></span>' +
-            '<button type="button" class="reel-sound" aria-label="الصوت">🔇</button>';
+            '<header class="post-header">' +
+                '<div class="profile-head">' +
+                    '<button class="story-avatar has-story" data-story="' + story + '" aria-label="Story">' +
+                        '<img src="robaty-profile.jpg" alt="Robaty"></button>' +
+                    '<div class="profile-meta">' +
+                        '<div class="username-line"><a href="profile.html" class="username">robaty_ai</a>' + verified + '</div>' +
+                        '<span class="post-time"><i class="fa-solid fa-location-dot"></i> <span class="reel-place"></span></span>' +
+                    '</div>' +
+                '</div>' +
+                '<a class="app-download-banner" href="https://robaty.app" target="_blank" rel="noopener" data-i18n="download_now_btn">📲 حمّلي التطبيق الآن</a>' +
+                '<button class="icon-btn" aria-label="المزيد"><i class="fa-solid fa-ellipsis"></i></button>' +
+            '</header>' +
+            '<div class="post-image-container">' +
+                '<video muted loop playsinline preload="none"></video>' +
+                '<button class="moments-music-btn" type="button" aria-pressed="false"><i class="fa-solid fa-volume-xmark"></i></button>' +
+            '</div>' +
+            '<div class="post-actions-bar">' +
+                '<div class="left-actions">' +
+                    action('like', 'fa-heart', 'likes') +
+                    action('comments', 'fa-comment', 'comments') +
+                    action('repost', 'fa-retweet', 'reposts') +
+                    action('share', 'fa-paper-plane', 'shares') +
+                '</div>' +
+                action('save', 'fa-bookmark') +
+            '</div>' +
+            '<div class="post-caption-section">' +
+                '<div class="caption-username">robaty_ai ' + verified + '</div>' +
+                '<p class="six-line-caption"></p>' +
+            '</div>';
+
+        card.querySelector('.reel-place').textContent = place;
+        card.querySelector('.six-line-caption').textContent = v.title;
 
         var video = card.querySelector('video');
-        var btn = card.querySelector('.reel-sound');
-        video.muted = true;
+        video.muted = true;   // الصوت ديال الفيديو مطفي: موسيقى Moments هي اللي كتخدم
         video.poster = v.poster;
         video.src = v.src;
-        card.querySelector('.reel-title').textContent = v.title;
         anchor.parentNode.insertBefore(card, anchor.nextSibling);
 
         function play() {
-            video.muted = !soundOn;
             var p = video.play();
             if (p) p.catch(function () {});
         }
 
         video.addEventListener('click', function () {
             if (video.paused) play(); else video.pause();
-        });
-
-        btn.addEventListener('click', function () {
-            soundOn = !soundOn;
-            btn.textContent = soundOn ? '🔊' : '🔇';
-            // نوقفو موسيقى Moments باش ما يتخلطوش الأصوات
-            var music = document.querySelector('.moments-music-btn[aria-pressed="true"]');
-            if (soundOn && music) music.click();
-            play();
         });
 
         // الملف ما كاينش: كنحيدو الشاشة باش ما تبانش خاوية
