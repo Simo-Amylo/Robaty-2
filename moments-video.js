@@ -20,9 +20,20 @@
     var RM = window.RobatyMoments;
     var style = document.createElement('style');
     style.textContent =
-        '.reel-card .post-image-container{flex:1 1 0;aspect-ratio:auto;min-height:0}' +
-        '.reel-card .six-line-caption{-webkit-line-clamp:2;line-clamp:2}' +
-        '.reel-card video{width:100%;height:100%;object-fit:cover;display:block}';
+        ".reel-card{position:relative;overflow:hidden;background:#000}" +
+        ".reel-card .post-image-container{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}" +
+        ".reel-card video{width:100%;height:100%;object-fit:cover;display:block}" +
+        ".reel-card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none;z-index:1}" +
+        ".reel-card .reel-bottom{position:absolute;bottom:8px;inset-inline-start:0;inset-inline-end:62px;z-index:2;text-shadow:0 1px 4px #000}" +
+        ".reel-card .post-header{padding:6px 14px;justify-content:flex-start;gap:6px}" +
+        ".reel-card .post-time{color:#eee}" +
+        ".reel-card .post-caption-section{padding:0 14px 6px}" +
+        ".reel-card .six-line-caption{-webkit-line-clamp:2;line-clamp:2}" +
+        ".reel-card .post-actions-bar{position:absolute;bottom:14px;inset-inline-end:8px;z-index:2;flex-direction:column;gap:18px;padding:0;filter:drop-shadow(0 1px 3px #000)}" +
+        ".reel-card .left-actions{flex-direction:column;gap:18px}" +
+        ".reel-card .action-item{flex-direction:column;gap:3px}" +
+        ".reel-card .moments-music-btn{top:12px;bottom:auto;left:auto;right:auto;inset-inline-end:12px;z-index:3}" +
+        ".reel-card .app-download-banner{position:absolute;top:14px;inset-inline-start:12px;z-index:3;margin:0;background-color:rgba(0,0,0,.55)}";
     document.head.appendChild(style);
 
     function action(name, icon, stat) {
@@ -73,6 +84,14 @@
                 '<p class="six-line-caption"></p>' +
                 '<button class="caption-more-btn" data-i18n="caption_more">... المزيد</button>' +
             '</div>';
+
+        // البروفايل والنص كيتجمعو لتحت، فوق الفيديو
+        var bottom = document.createElement('div');
+        bottom.className = 'reel-bottom';
+        bottom.appendChild(card.querySelector('.post-header'));
+        bottom.appendChild(card.querySelector('.post-caption-section'));
+        card.appendChild(bottom);
+        card.appendChild(card.querySelector('.app-download-banner'));
 
         card.querySelector('.reel-place').textContent = place;
         var lang = window.RobatyI18n ? window.RobatyI18n.getCurrentLang() : 'ar';
