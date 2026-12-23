@@ -387,6 +387,7 @@
         currentPostId = postId;
         replyTarget = null;
         expanded = {};
+        reportOpen = null;
 
         var modal = document.getElementById('simpleModal');
         var title = document.getElementById('simpleModalTitle');
@@ -507,7 +508,7 @@
                        '<div class="comment-head">' +
                            '<span class="comment-author">robaty_ai</span>' +
                            '<i class="fa-solid fa-circle-check comment-verify"></i>' +
-                           '<span class="comment-time"><i class="fa-solid fa-thumbtack"></i> ' + escapeHtml(ct('challenge_label', 'يوميات روباتي 👑')) + '</span>' +
+                           '<span class="comment-time"><i class="fa-solid fa-thumbtack"></i> ' + escapeHtml(ct('challenge_label', 'تحدي اليوم 👑')) + '</span>' +
                        '</div>' +
                        '<div class="comment-text" dir="auto">' + escapeHtml(question) + '</div>' +
                    '</div>' +
@@ -525,6 +526,62 @@
         author:          { ar: 'المؤلفة', en: 'Author', fr: 'Auteure', es: 'Autora', ru: 'Автор' },
         reply_placeholder: { ar: 'اكتبي ردك...', en: 'Add a reply...', fr: 'Ajoute une réponse...', es: 'Añade una respuesta...', ru: 'Напишите ответ...' }
     };
+
+    LT.report       = { ar: 'إبلاغ', en: 'Report', fr: 'Signaler', es: 'Denunciar', ru: 'Пожаловаться' };
+    LT.report_why   = { ar: 'علاش بغيتي تبلغي على هاد التعليق؟', en: 'Why are you reporting this comment?', fr: 'Pourquoi signales-tu ce commentaire ?', es: '¿Por qué denuncias este comentario?', ru: 'Почему вы жалуетесь на этот комментарий?' };
+    LT.r_abuse      = { ar: 'إساءة أو تحرش', en: 'Abuse or harassment', fr: 'Insulte ou harcèlement', es: 'Insulto o acoso', ru: 'Оскорбление или травля' };
+    LT.r_indecent   = { ar: 'محتوى غير لائق', en: 'Inappropriate content', fr: 'Contenu inapproprié', es: 'Contenido inapropiado', ru: 'Неприемлемый контент' };
+    LT.r_spam       = { ar: 'إشهار أو سبام', en: 'Ad or spam', fr: 'Publicité ou spam', es: 'Publicidad o spam', ru: 'Реклама или спам' };
+    LT.r_private    = { ar: 'معلومات شخصية', en: 'Personal information', fr: 'Informations personnelles', es: 'Información personal', ru: 'Личные данные' };
+    LT.r_other      = { ar: 'سبب آخر', en: 'Something else', fr: 'Autre raison', es: 'Otro motivo', ru: 'Другое' };
+    LT.cancel       = { ar: 'إلغاء', en: 'Cancel', fr: 'Annuler', es: 'Cancelar', ru: 'Отмена' };
+    LT.report_done  = { ar: 'شكرا، غادي نراجعو التعليق 🤍', en: 'Thank you, we will review it 🤍', fr: 'Merci, nous allons vérifier 🤍', es: 'Gracias, lo revisaremos 🤍', ru: 'Спасибо, мы проверим 🤍' };
+    LT.report_error = { ar: 'تعذر إرسال الإبلاغ، حاولي مرة أخرى', en: 'Could not send the report, try again', fr: 'Signalement non envoyé, réessaie', es: 'No se pudo enviar, inténtalo de nuevo', ru: 'Не удалось отправить, попробуйте снова' };
+
+    // ---------------- الإبلاغ عن تعليق ----------------
+    var REPORT_REASONS = ['abuse', 'indecent', 'spam', 'private', 'other'];
+    var reportOpen = null;   // id التعليق اللي محلولة عندو لائحة الأسباب
+
+    // التعليقات اللي بلغات عليها هاد الحساب كتخبى عندها فهاد الجهاز
+    function hiddenKey() { return 'robaty_reported_' + (currentUser ? currentUser.uid : ''); }
+    function getReported() {
+        try { return JSON.parse(localStorage.getItem(hiddenKey()) || '{}') || {}; } catch (e) { return {}; }
+    }
+
+    function sendReport(commentId, reason) {
+        var c = lastItems.filter(function (x) { return x.id === commentId; })[0];
+        if (!c || !currentUser) return;
+        var uid = currentUser.uid;
+        reportOpen = null;
+        renderList();
+
+        db.collection('reports').doc(commentId + '_' + uid).set({
+            commentId: commentId,
+            postId: c.postId,
+            commentText: c.text,
+            authorUid: c.uid,
+            reporterUid: uid,
+            reason: reason,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).then(function () {
+            var all = getReported();
+            all[commentId] = 1;
+            try { localStorage.setItem(hiddenKey(), JSON.stringify(all)); } catch (e) {}
+            renderList();
+            alert(lt('report_done'));
+        }).catch(function (err) {
+            console.warn('report', err);
+            alert(lt('report_error'));
+        });
+    }
+
+    function reportMenuHTML(id) {
+        return '<div class="report-menu"><p>' + escapeHtml(lt('report_why')) + '</p>' +
+            REPORT_REASONS.map(function (r) {
+                return '<button type="button" class="report-reason" data-id="' + escapeHtml(id) + '" data-reason="' + r + '">' + escapeHtml(lt('r_' + r)) + '</button>';
+            }).join('') +
+            '<button type="button" class="report-cancel">' + escapeHtml(lt('cancel')) + '</button></div>';
+    }
 
     function lt(key) {
         var lang = 'ar';
@@ -929,7 +986,11 @@
                                ' data-reply-mention="' + (isReply ? '1' : '0') + '">' +
                                escapeHtml(lt('reply')) +
                            '</button>' +
+                           (!virtual && !(currentUser && c.uid === currentUser.uid)
+                               ? '<button type="button" class="comment-report-btn" data-id="' + escapeHtml(c.id) + '">' + escapeHtml(lt('report')) + '</button>'
+                               : '') +
                        '</div>' +
+                       (reportOpen === c.id ? reportMenuHTML(c.id) : '') +
                    '</div>' +
                    likeBtn +
                '</div>';
@@ -984,7 +1045,9 @@
         var now = Date.now();
         var tops = [], repliesBy = {};
 
+        var reported = getReported();
         lastItems.forEach(function (c) {
+            if (reported[c.id]) return;
             if (c.parentId) {
                 (repliesBy[c.parentId] = repliesBy[c.parentId] || []).push(c);
             } else {
@@ -1103,6 +1166,24 @@
                 var vid = likeBtn.getAttribute('data-virtual-id');
                 if (vid) { toggleVirtualLike(vid); return; }
                 toggleCommentLike(likeBtn.getAttribute('data-comment-id'));
+                return;
+            }
+
+            var reportBtn = e.target.closest('.comment-report-btn');
+            if (reportBtn) {
+                if (!currentUser) { signInWithGoogle(); return; }
+                reportOpen = reportBtn.getAttribute('data-id');
+                renderList();
+                return;
+            }
+            var reasonBtn = e.target.closest('.report-reason');
+            if (reasonBtn) {
+                sendReport(reasonBtn.getAttribute('data-id'), reasonBtn.getAttribute('data-reason'));
+                return;
+            }
+            if (e.target.closest('.report-cancel')) {
+                reportOpen = null;
+                renderList();
                 return;
             }
 

@@ -99,3 +99,10 @@
     color: var(--muted, #a8a8a8);
     cursor: pointer;
 }
+
+/* زر الإبلاغ ولائحة الأسباب */
+.comment-report-btn { background: none; border: 0; padding: 4px 0; margin-inline-start: 16px; font: inherit; font-size: 12px; color: #999; cursor: pointer; }
+.report-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.report-menu p { width: 100%; margin: 0; font-size: 12px; color: #ddd; }
+.report-menu button { padding: 8px 12px; border-radius: 18px; border: 1px solid #e5b35c; background: transparent; color: #e5b35c; font: inherit; font-size: 12px; cursor: pointer; }
+.report-menu .report-cancel { border-color: #666; color: #aaa; }

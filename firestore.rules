@@ -40,6 +40,19 @@ service cloud.firestore {
         && resource.data.uid == request.auth.uid;
     }
 
+    // البلاغات: كتكتبها المستخدمة المسجلة، وما كيقراها حد من التطبيق (غير من Firebase Console)
+    match /reports/{reportId} {
+      allow create, update:
+        if request.auth != null
+        && reportId == request.resource.data.commentId + '_' + request.auth.uid
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['commentId','postId','commentText','authorUid','reporterUid','reason','createdAt'])
+        && request.resource.data.reason in ['abuse','indecent','spam','private','other']
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.commentText == get(/databases/$(database)/documents/comments/$(request.resource.data.commentId)).data.text
+        && request.resource.data.authorUid == get(/databases/$(database)/documents/comments/$(request.resource.data.commentId)).data.uid;
+    }
+
     // عدادات المنشورات (القواعد الأصلية بلا تغيير)
     match /postStats/{postId} {
       function delta(f) {
