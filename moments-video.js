@@ -1,8 +1,17 @@
 /* Robaty — فيديو Reel داخل Moments (تجربة) */
 (function () {
+    // نص الفيديو: ستة أسطر بصوت Robaty
+    var TANGIER = {
+        ar: 'طنجة يا زينة المدن، فين كيتعانق البحر المتوسط مع المحيط الأطلسي 🌊\nديورها البيضا وزناقي القصبة كيخليوني نمشي بلا ما نحس بالوقت.\nمن كاب سبارتيل حتى لمغارة هرقل، كل ركن فيها عندو حكاية ✨\nومعلومة غادي تعجبكم: المفوضية الأمريكية فطنجة هداها السلطان مولاي سليمان لأمريكا سنة 1821.\nوهي أول ملكية عمومية امتلكتها الولايات المتحدة خارج أرضها، ودابا متحف 🏛️\nقولو ليا البنات: شنو أكثر حاجة كتعجبكم فطنجة؟ 💙',
+        en: 'Tangier, the beauty of cities, where the Mediterranean embraces the Atlantic 🌊\nIts white houses and Kasbah lanes make me lose track of time.\nFrom Cape Spartel to the Caves of Hercules, every corner has a story ✨\nA fun fact: Sultan Moulay Slimane gave the Tangier American Legation to the United States in 1821.\nIt was the first public property America owned abroad, and today it is a museum 🏛️\nTell me, girls: what do you love most about Tangier? 💙',
+        fr: 'Tanger, la belle, là où la Méditerranée embrasse l’Atlantique 🌊\nSes maisons blanches et les ruelles de la Kasbah me font oublier l’heure.\nDu cap Spartel aux grottes d’Hercule, chaque recoin a son histoire ✨\nLe saviez-vous ? Le sultan Moulay Slimane a offert la Légation américaine de Tanger aux États-Unis en 1821.\nCe fut la première propriété publique américaine à l’étranger, aujourd’hui un musée 🏛️\nDites-moi, les filles : qu’aimez-vous le plus à Tanger ? 💙',
+        es: 'Tánger, la bella, donde el Mediterráneo abraza al Atlántico 🌊\nSus casas blancas y las callejuelas de la Kasbah me hacen perder la noción del tiempo.\nDel cabo Espartel a las cuevas de Hércules, cada rincón tiene su historia ✨\nUn dato curioso: el sultán Mulay Solimán regaló la Legación Americana de Tánger a Estados Unidos en 1821.\nFue la primera propiedad pública estadounidense en el extranjero, y hoy es un museo 🏛️\nDíganme, chicas: ¿qué es lo que más les gusta de Tánger? 💙',
+        ru: 'Танжер — красавец-город, где Средиземное море обнимает Атлантику 🌊\nЕго белые дома и улочки Касбы заставляют забыть о времени.\nОт мыса Спартель до пещер Геракла у каждого уголка своя история ✨\nИнтересный факт: в 1821 году султан Мулай Слиман подарил США здание Американской миссии в Танжере.\nЭто была первая государственная собственность США за границей, сейчас там музей 🏛️\nРасскажите, девушки: что вам больше всего нравится в Танжере? 💙'
+    };
+
     // لإضافة فيديو جديد: سطر هنا. after = المنشور اللي كيجي الفيديو موراه فالتمرير
     var VIDEOS = [
-        { id: 'post-day02-reel', after: 'post-day02-pm', src: 'reel-tanger.mp4', poster: 'day02-tangier-morning.jpg', title: 'طنجة 🌊' }
+        { id: 'post-day02-reel', after: 'post-day02-pm', src: 'reel-tanger.mp4', poster: 'day02-tangier-morning.jpg', caption: TANGIER }
     ];
 
     var feed = document.getElementById('momentsFeed');
@@ -12,12 +21,13 @@
     var style = document.createElement('style');
     style.textContent =
         '.reel-card .post-image-container{flex:1 1 0;aspect-ratio:auto;min-height:0}' +
+        '.reel-card .six-line-caption{-webkit-line-clamp:2;line-clamp:2}' +
         '.reel-card video{width:100%;height:100%;object-fit:cover;display:block}';
     document.head.appendChild(style);
 
     function action(name, icon, stat) {
         return '<button class="action-item" data-action="' + name + '" aria-label="' + name + '">' +
-            '<i class="fa-regular ' + icon + '"></i>' +
+            '<i class="' + (icon === 'fa-retweet' ? 'fa-solid ' : 'fa-regular ') + icon + '"></i>' +
             (stat ? '<span data-stat="' + stat + '">0</span>' : '') + '</button>';
     }
 
@@ -60,12 +70,13 @@
                 action('save', 'fa-bookmark') +
             '</div>' +
             '<div class="post-caption-section">' +
-                '<div class="caption-username">robaty_ai ' + verified + '</div>' +
                 '<p class="six-line-caption"></p>' +
+                '<button class="caption-more-btn" data-i18n="caption_more">... المزيد</button>' +
             '</div>';
 
         card.querySelector('.reel-place').textContent = place;
-        card.querySelector('.six-line-caption').textContent = v.title;
+        var lang = window.RobatyI18n ? window.RobatyI18n.getCurrentLang() : 'ar';
+        card.querySelector('.six-line-caption').innerHTML = (v.caption[lang] || v.caption.ar).replace(/\n/g, '<br>');
 
         var video = card.querySelector('video');
         video.muted = true;   // الصوت ديال الفيديو مطفي: موسيقى Moments هي اللي كتخدم
