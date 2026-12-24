@@ -25,6 +25,21 @@
     function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
     var S = load();
     S.points = S.points || 0; S.ci = S.ci || 0; S.qi = S.qi || {}; S.streak = S.streak || 0;
+    /* إحصائيات الملف الشخصي (شاشة عالمي المغربي): played/correct/cat/best/days/last — كتبدأ من هاد التحديث */
+    S.st = S.st || {}; S.st.played = S.st.played || 0; S.st.correct = S.st.correct || 0; S.st.cat = S.st.cat || {};
+    S.st.best = S.st.best || 0; S.st.days = S.st.days || 0; S.st.last = S.st.last || '';
+    function dayKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function track(ok) {
+        var st = S.st, now = new Date(), today = dayKey(now);
+        st.played++;
+        if (ok) { st.correct++; if (curCat) st.cat[curCat] = (st.cat[curCat] || 0) + 1; }
+        if (S.streak > st.best) st.best = S.streak;
+        if (st.last !== today) {
+            var y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+            st.days = (st.last === dayKey(y)) ? st.days + 1 : 1;
+            st.last = today;
+        }
+    }
 
     /* ---------- محطات النقط ---------- */
     var MS = [
@@ -341,11 +356,11 @@
     function startTimer() { tEnd = Date.now() + SECS * 1000; clearInterval(tInt); tick(); tInt = setInterval(tick, 200); }
 
     /* ---------- سير التحدي ---------- */
-    var CATS = [], mode = 'intro', cur = null, correctText = '', selected = -1, firstQ = true, justNamed = false;
+    var curCat = '', CATS = [], mode = 'intro', cur = null, correctText = '', selected = -1, firstQ = true, justNamed = false;
 
     function startQuestion() {
         var cat = CATS[S.ci % CATS.length], idx = (S.qi[cat.id] || 0) % cat.items.length;
-        cur = cat.items[idx]; correctText = cur.a; selected = -1;
+        cur = cat.items[idx]; correctText = cur.a; selected = -1; curCat = cat.id;
         curImg = pickImg(cat, cur);
         S.qi[cat.id] = idx + 1; S.ci = (S.ci + 1) % CATS.length; save();
         mode = 'question';
@@ -372,6 +387,7 @@
     function endQuestion() {
         var ok = selected >= 0 && optBtns[selected].textContent === correctText, before = S.points, m = mult(), prev = S.streak;
         if (ok) { S.points += WIN * m; S.streak++; } else { S.points = Math.max(0, S.points - LOSS); S.streak = 0; }
+        track(ok);
         save(); showPoints(S.points - before); checkMilestone(S.points - before);
         optBtns.forEach(function (b, k) {
             b.disabled = true; b.classList.remove('c-sel');

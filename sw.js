@@ -28,6 +28,10 @@ const MOMENTS_BG_RE = new RegExp('/(' + MOMENTS_BG.join('|') + ')\\.webp$');
 // قاعدة مهمة: كل صورة جديدة خاصها اسم جديد (ما نعاودوش نستعملو اسم صورة قديمة)، حيث الكاش كيعطي الأولوية للمخزون.
 const POSTS_CACHE = 'robaty-posts-v1';
 const POST_IMG_RE = /\/day\d+-[^/]+\.(jpg|jpeg|png|webp)$/i;
+// ملفات بطاقة المشاركة (robaty-card/: القالب + الـ QR + الخطوط ~1 ميغا): ثابتة، كتتحمل مرة وحدة وكتبقى فالهاتف.
+// قاعدة: إلا بدلتي أي ملف فالمجلد، بدل رقم CARD_CACHE (v1 ← v2) باش تتحمل النسخة الجديدة.
+const CARD_CACHE = 'robaty-card-v1';
+const CARD_RE = /\/robaty-card\/(card-template\.webp|qr-robaty\.png|fonts\/[^/]+)$/;
 const POSTS_MAX = 160;   // آخر 160 صورة كتبقى فالهاتف، الأقدم كيتمسح (وكيتعاود تحميلو ملي توصل ليه المستخدمة)
 
 function trimPostsCache(cache) {
@@ -119,7 +123,7 @@ self.addEventListener('activate', function (event) {
       // كنمسحو أي كاش قديم (بحال robaty-cache-v18 اللي كان فيه ملفات الموقع كاملة)
       return Promise.all(
         keys
-          .filter(function (key) { return key !== CACHE_NAME && key !== POSTS_CACHE; })
+          .filter(function (key) { return key !== CACHE_NAME && key !== POSTS_CACHE && key !== CARD_CACHE; })
           .map(function (key) { return caches.delete(key); })
       );
     })
@@ -162,6 +166,22 @@ self.addEventListener('fetch', function (event) {
             if (res && res.status === 200) {
               cache.put(event.request, res.clone()).then(function () { return trimPostsCache(cache); }).catch(function () {});
             }
+            return res;
+          });
+        });
+      })
+    );
+    return;
+  }
+
+  // ملفات بطاقة المشاركة: من الهاتف أولا، وإلا من السيرفر مع تخزينها
+  if (CARD_RE.test(url.pathname)) {
+    event.respondWith(
+      caches.open(CARD_CACHE).then(function (cache) {
+        return cache.match(event.request).then(function (cached) {
+          if (cached) return cached;
+          return fetch(event.request).then(function (res) {
+            if (res && res.status === 200) cache.put(event.request, res.clone()).catch(function () {});
             return res;
           });
         });

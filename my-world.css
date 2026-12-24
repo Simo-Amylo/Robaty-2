@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Robaty — عالمي المغربي (My World) — أسود ملكي + ذهبي + أخضر زمردي
+   ========================================================================== */
+:root {
+    --bg: #0c0b09;
+    --card: #191714;
+    --gold: #e5b35c;
+    --gold-soft: rgba(229, 179, 92, 0.45);
+    --emerald: #0b2a22;
+    --emerald-2: #1f8a68;
+    --ivory: #f6f0e1;
+    --muted: #b8b09c;
+    --font-family: 'Cairo', 'Roboto', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-family); -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html, body { background: var(--bg); color: var(--ivory); }
+body { min-height: 100vh; min-height: 100dvh; display: flex; justify-content: center; }
+
+.mw {
+    width: 100%;
+    max-width: 460px;
+    min-height: 100dvh;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ---------- الجزء العلوي ---------- */
+.hero {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 20px 22px;
+    background-color: var(--emerald);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23e5b35c' stroke-opacity='.15' stroke-width='1'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 50% 0%, rgba(229, 179, 92, 0.22), transparent 62%);
+    border-bottom: 1px solid var(--gold);
+    border-radius: 0 0 32px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+.topbar { align-self: stretch; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.brand { color: var(--gold); font-weight: 800; letter-spacing: 3px; font-size: 16px; }
+.icon-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--gold-soft); background: rgba(12, 11, 9, 0.7); color: var(--gold);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;
+    transition: transform .15s ease, background .2s ease;
+}
+.icon-btn:active { transform: scale(0.92); background: rgba(229, 179, 92, 0.18); }
+html[dir="rtl"] #backBtn svg { transform: scaleX(1); }
+html[dir="ltr"] #backBtn svg { transform: scaleX(-1); }
+
+.avatar {
+    width: 112px; height: 112px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: #17382f; color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 46px; font-weight: 800; overflow: hidden;
+    box-shadow: 0 0 28px rgba(229, 179, 92, 0.22);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.uname { font-size: 28px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.usub { font-size: 14px; color: #cfc7b2; }
+.usub.small { font-size: 12px; color: var(--muted); }
+.pill {
+    margin-top: 4px; min-height: 36px; padding: 0 18px; border-radius: 18px;
+    border: 1px solid var(--gold-soft); background: transparent; color: var(--gold);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.pill:active { background: rgba(229, 179, 92, 0.15); }
+.tagline { margin-top: 6px; font-size: 13px; color: var(--gold); }
+
+/* ---------- البطاقات ---------- */
+.card {
+    margin: 0 16px; padding: 18px; border-radius: 22px;
+    background: var(--card); border: 1px solid rgba(229, 179, 92, 0.32);
+    display: flex; flex-direction: column; gap: 10px;
+}
+.muted { font-size: 12.5px; color: var(--muted); }
+.center { text-align: center; }
+.level-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.level-name { font-size: 19px; font-weight: 800; line-height: 1.35; }
+.pts { text-align: center; flex-shrink: 0; }
+.pts-n { font-size: 30px; font-weight: 800; color: var(--gold); line-height: 1.1; direction: ltr; }
+.bar { height: 8px; border-radius: 8px; background: #34302a; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #b88a2e, var(--gold)); transition: width 1s ease; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.stats b { display: block; font-size: 22px; color: var(--gold); direction: ltr; }
+.stats span { font-size: 12px; color: var(--muted); }
+
+.card h2 { font-size: 19px; color: var(--gold); }
+.stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; margin-top: 6px; text-align: center; }
+.stamp { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; line-height: 1.3; }
+.stamp .ring {
+    width: 66px; height: 66px; border-radius: 50%;
+    border: 2px dashed #6b6558; background: rgba(255, 255, 255, 0.03);
+    display: flex; align-items: center; justify-content: center; font-size: 26px; opacity: .55;
+}
+.stamp.on .ring { border: 2px solid var(--gold); background: var(--emerald); opacity: 1; box-shadow: 0 0 14px rgba(229, 179, 92, 0.28); }
+.stamp .cnt { color: var(--gold); font-weight: 700; direction: ltr; }
+.stamp:not(.on) .cnt { color: #6b6558; }
+
+/* ---------- الأزرار ---------- */
+.actions { margin: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.btn {
+    min-height: 52px; border-radius: 27px; font-size: 16px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; text-decoration: none;
+    border: 1px solid transparent; transition: transform .15s ease, opacity .2s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: .6; }
+.btn.gold { background: var(--gold); color: #14100c; }
+.btn.ghost { background: transparent; color: var(--ivory); border-color: var(--emerald-2); font-weight: 600; font-size: 15px; min-height: 48px; }
+
+/* ---------- ورقة التعديل ---------- */
+.sheet { position: fixed; inset: 0; z-index: 50; visibility: hidden; }
+.sheet.on { visibility: visible; }
+.sheet-bg { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); opacity: 0; transition: opacity .25s ease; }
+.sheet.on .sheet-bg { opacity: 1; }
+.sheet-panel {
+    position: absolute; left: 50%; bottom: 0; width: 100%; max-width: 460px;
+    transform: translate(-50%, 100%); transition: transform .28s ease;
+    background: #14110d; border-top: 1px solid var(--gold); border-radius: 26px 26px 0 0;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: 8px;
+}
+.sheet.on .sheet-panel { transform: translate(-50%, 0); }
+.sheet-panel h3 { font-size: 18px; color: var(--gold); margin-bottom: 4px; }
+.sheet-panel label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.sheet-panel input {
+    height: 48px; border-radius: 14px; border: 1px solid var(--gold-soft);
+    background: #0c0b09; color: var(--ivory); padding: 0 14px; font-size: 16px; outline: none;
+}
+.sheet-panel input:focus { border-color: var(--gold); }
+.err { min-height: 20px; font-size: 13px; color: #ff9a8a; }
+.sheet-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+
+/* ---------- إشعار قصير ---------- */
+.toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 60;
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    background: #221d15; color: var(--ivory); border: 1px solid var(--gold-soft);
+    padding: 11px 20px; border-radius: 22px; font-size: 14px; max-width: 88%; text-align: center;
+    transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- ظهور البطاقات بنعومة (خفيف وسريع) ---------- */
+@keyframes mwIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.card, .actions { animation: mwIn .5s ease both; }
+.c1 { animation-delay: .05s; } .c2 { animation-delay: .12s; } .c3 { animation-delay: .19s; } .c4 { animation-delay: .26s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .card, .actions { animation: none; }
+    .bar i, .sheet-bg, .sheet-panel, .toast { transition: none; }
+}

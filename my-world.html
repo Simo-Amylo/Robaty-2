@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0b09">
+
+    <!-- تطبيق اللغة/الاتجاه المحفوظين قبل ما تبان الصفحة (نفس منطق باقي الشاشات) -->
+    <script>
+        (function () {
+            try {
+                var supported = ['ar', 'en', 'fr', 'es', 'ru'];
+                var saved = null;
+                try { saved = localStorage.getItem('robaty_lang'); } catch (e) {}
+                if (supported.indexOf(saved) === -1) {
+                    saved = 'ar';
+                    var langs = navigator.languages || [navigator.language || 'ar'];
+                    for (var i = 0; i < langs.length; i++) {
+                        var code = String(langs[i]).slice(0, 2).toLowerCase();
+                        if (supported.indexOf(code) !== -1) { saved = code; break; }
+                    }
+                }
+                document.documentElement.lang = saved;
+                document.documentElement.dir = (saved === 'ar') ? 'rtl' : 'ltr';
+            } catch (e) {}
+        })();
+    </script>
+
+    <title>Robaty - My World</title>
+    <link rel="stylesheet" href="my-world.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<main class="mw" id="mw">
+
+    <!-- الجزء العلوي: الهوية -->
+    <header class="hero">
+        <div class="topbar">
+            <button type="button" class="icon-btn" id="backBtn">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <span class="brand" dir="ltr">ROBATY</span>
+            <a class="icon-btn" href="settings.html" id="settingsBtn">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            </a>
+        </div>
+
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <h1 class="uname" id="uName"></h1>
+        <p class="usub" id="uCity" hidden></p>
+        <p class="usub small" id="uSince" hidden></p>
+        <button type="button" class="pill" id="editBtn"></button>
+        <p class="tagline" id="tagline"></p>
+    </header>
+
+    <!-- اللقب والنقاط -->
+    <section class="card c1">
+        <div class="level-row">
+            <div>
+                <div class="muted" id="lvLabel"></div>
+                <div class="level-name" id="lvName"></div>
+            </div>
+            <div class="pts">
+                <div class="pts-n" id="ptsN">0</div>
+                <div class="muted" id="ptsL"></div>
+            </div>
+        </div>
+        <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
+        <div class="muted" id="lvNext"></div>
+    </section>
+
+    <!-- إحصائيات خفيفة -->
+    <section class="card c2" id="statsCard">
+        <div class="stats" id="statsRow" hidden>
+            <div><b id="stCorrect">0</b><span id="stCorrectL"></span></div>
+            <div><b id="stBest">0</b><span id="stBestL"></span></div>
+            <div><b id="stDays">0</b><span id="stDaysL"></span></div>
+        </div>
+        <p class="muted center" id="statsEmpty" hidden></p>
+    </section>
+
+    <!-- جواز الرحلة -->
+    <section class="card c3" id="passCard" hidden>
+        <h2 id="passTitle"></h2>
+        <p class="muted" id="passSub"></p>
+        <div class="stamps" id="stamps"></div>
+    </section>
+
+    <!-- الأزرار -->
+    <div class="actions c4">
+        <button type="button" class="btn gold" id="shareBtn"></button>
+        <a class="btn ghost" href="concours.html" id="contBtn"></a>
+    </div>
+
+</main>
+
+<!-- ورقة سفلية: تعديل الاسم والمدينة -->
+<div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-bg" data-close></div>
+    <form class="sheet-panel" id="editForm" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" novalidate>
+        <h3 id="sheetTitle"></h3>
+        <label for="fName" id="fNameL"></label>
+        <input type="text" id="fName" maxlength="20" autocomplete="given-name" enterkeyhint="next">
+        <label for="fCity" id="fCityL"></label>
+        <input type="text" id="fCity" maxlength="24" autocomplete="address-level2" enterkeyhint="done">
+        <p class="err" id="fErr" role="alert"></p>
+        <div class="sheet-btns">
+            <button type="submit" class="btn gold" id="fSave"></button>
+            <button type="button" class="btn ghost" id="fCancel" data-close></button>
+        </div>
+    </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="i18n.js"></script>
+<script src="moderation.js"></script>
+
+<!-- Firebase (فقط لجلب صورة حساب Google واسمها وتاريخ الانضمام) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="robaty-auth.js"></script>
+
+<script src="robaty-card/card.js" defer></script>
+<script src="my-world.js" defer></script>
+
+</body>
+</html>
