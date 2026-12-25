@@ -1,75 +1,116 @@
 /* ==========================================================================
-   Robaty — عالمي المغربي (My World): الملف الشخصي الخاص + بطاقة المشاركة
-   - النقاط والإحصائيات: من نفس مفتاح التحدي (robaty_contest_v2) — قراءة فقط
-   - الاسم: robaty_user_name (نفس مفتاح التحدي والإعدادات) ، المدينة: robaty_user_city
-   - النصوص (5 لغات) محلية فهاد الملف باش ما نلمسوش i18n.js ؛ أسماء الألقاب من i18n.js (cc_ms1..5)
+   Robaty — عالمي المغربي (My World): صفحتي الشخصية + حكايتي + بطاقة المشاركة
+   - النقاط والإحصائيات: من مفتاح التحدي (robaty_contest_v2) — قراءة فقط
+   - حكايتي: المنشورات اللي حفظتها المستخدمة بزر 🔖 فـ Moments (مفتاح robaty_saves) — ما كنبدلو والو فـ moments.html
+   - الاسم: robaty_user_name ، المدينة: robaty_user_city ، الغلاف: robaty_cover
+   - النصوص (5 لغات) محلية فهاد الملف ؛ أسماء الألقاب من i18n.js (cc_ms1..5)
    ========================================================================== */
 (function () {
     'use strict';
 
     var KEY = 'robaty_contest_v2';
+    var SAVES_KEY = 'robaty_saves';
     var MS = [1000, 2000, 10000, 30000, 100000];
+    var COVERS = {
+        zellige: null,
+        brass: 'heritage-brass.webp',
+        carpet: 'heritage-carpet.webp',
+        ornaments: 'heritage-ornaments.webp',
+        pottery: 'heritage-pottery.webp',
+        dark: 'heritage-dark.webp'
+    };
+    var COVER_ORDER = ['zellige', 'brass', 'carpet', 'ornaments', 'pottery', 'dark'];
 
     var STR = {
         ar: {
-            page: 'عالمي المغربي', tagline: 'هنا تبدأ حكايتك مع المغرب', add_name: 'أضيفي اسمك', edit: 'تعديل الملف الشخصي',
+            page: 'عالمي المغربي', tagline: 'هنا تبدأ حكايتك مع المغرب', add_name: 'أضيفي اسمك',
+            story_title: 'حكاية {n} مع المغرب', story_title0: 'حكايتي مع المغرب', edit: 'تعديل',
             since: 'عضوة منذ {d}', lv_label: 'لقبك الحالي', pts: 'نقطة', start: 'بداية الرحلة',
             to_next: 'باقي {n} نقطة لتصبحي «{r}»', top: 'وصلتِ إلى أعلى لقب 👑',
-            correct: 'إجابات صحيحة', best: 'أطول سلسلة', days: 'أيام متتالية',
+            correct: 'إجابات صحيحة', best: 'أطول سلسلة', days: 'أيام متتالية', q_stories: 'حكايات',
             stats_empty: 'ابدئي تحدي اليوم وستظهر إحصائياتك هنا ✨',
             pass_title: 'جواز رحلتي المغربية', pass_sub: 'كل جواب صحيح هو اكتشاف جديد',
-            share: 'شاركي بطاقتي', preparing: 'جاري تحضير البطاقة…', cont: 'واصلي رحلتك في التحدي',
-            edit_title: 'ملفي الشخصي', f_name: 'الاسم', f_city: 'المدينة (اختياري)', save: 'حفظ', cancel: 'إلغاء',
+            tab_stories: 'حكايتي', tab_ach: 'إنجازاتي', tab_pass: 'الجواز',
+            stories_empty: 'لم تحفظي أي لحظة بعد. اضغطي على 🔖 تحت أي منشور في Moments لتظهر هنا.',
+            go_moments: 'اذهبي إلى Moments', more: 'المزيد', less: 'أقل',
+            share_post: 'مشاركة', open_post: 'فتح', remove: 'إزالة', removed: 'أُزيلت من حكايتي',
+            share: 'شاركي بطاقتي', preparing: 'جاري التحضير…', cont: 'واصلي رحلتك في التحدي',
+            edit_title: 'ملفي الشخصي', f_name: 'الاسم', f_city: 'المدينة (اختياري)', f_cover: 'الغلاف', save: 'حفظ', cancel: 'إلغاء',
+            cov_zellige: 'زليج', cov_brass: 'نحاس', cov_carpet: 'زربية', cov_ornaments: 'زخارف', cov_pottery: 'فخار', cov_dark: 'ليل',
             saved: 'تم الحفظ ✨', card_saved: 'تم حفظ البطاقة في هاتفك 💛', card_err: 'تعذر إنشاء البطاقة، حاولي مرة أخرى',
-            back: 'رجوع', settings: 'الإعدادات'
+            link_copied: 'تم نسخ الرابط ✓', back: 'رجوع', settings: 'الإعدادات'
         },
         en: {
-            page: 'My Moroccan World', tagline: 'Your Moroccan story starts here', add_name: 'Add your name', edit: 'Edit profile',
+            page: 'My Moroccan World', tagline: 'Your Moroccan story starts here', add_name: 'Add your name',
+            story_title: '{n}’s Moroccan story', story_title0: 'My Moroccan story', edit: 'Edit',
             since: 'Member since {d}', lv_label: 'Your title', pts: 'points', start: 'Journey begins',
             to_next: '{n} points to reach “{r}”', top: 'You reached the top title 👑',
-            correct: 'Correct answers', best: 'Best streak', days: 'Day streak',
+            correct: 'Correct answers', best: 'Best streak', days: 'Day streak', q_stories: 'stories',
             stats_empty: 'Play today’s challenge and your stats will appear here ✨',
             pass_title: 'My Moroccan passport', pass_sub: 'Every correct answer is a new discovery',
-            share: 'Share my card', preparing: 'Preparing your card…', cont: 'Continue the challenge',
-            edit_title: 'My profile', f_name: 'Name', f_city: 'City (optional)', save: 'Save', cancel: 'Cancel',
+            tab_stories: 'My story', tab_ach: 'Achievements', tab_pass: 'Passport',
+            stories_empty: 'You haven’t saved any moment yet. Tap 🔖 under any post in Moments and it will appear here.',
+            go_moments: 'Go to Moments', more: 'More', less: 'Less',
+            share_post: 'Share', open_post: 'Open', remove: 'Remove', removed: 'Removed from your story',
+            share: 'Share my card', preparing: 'Preparing…', cont: 'Continue the challenge',
+            edit_title: 'My profile', f_name: 'Name', f_city: 'City (optional)', f_cover: 'Cover', save: 'Save', cancel: 'Cancel',
+            cov_zellige: 'Zellige', cov_brass: 'Brass', cov_carpet: 'Carpet', cov_ornaments: 'Ornaments', cov_pottery: 'Pottery', cov_dark: 'Night',
             saved: 'Saved ✨', card_saved: 'Card saved to your phone 💛', card_err: 'Could not create the card, please try again',
-            back: 'Back', settings: 'Settings'
+            link_copied: 'Link copied ✓', back: 'Back', settings: 'Settings'
         },
         fr: {
-            page: 'Mon monde marocain', tagline: 'Ton histoire avec le Maroc commence ici', add_name: 'Ajoute ton prénom', edit: 'Modifier le profil',
+            page: 'Mon monde marocain', tagline: 'Ton histoire avec le Maroc commence ici', add_name: 'Ajoute ton prénom',
+            story_title: 'L’histoire de {n} avec le Maroc', story_title0: 'Mon histoire avec le Maroc', edit: 'Modifier',
             since: 'Membre depuis {d}', lv_label: 'Ton titre', pts: 'points', start: 'Début du voyage',
             to_next: 'Encore {n} points pour devenir « {r} »', top: 'Tu as atteint le plus haut titre 👑',
-            correct: 'Bonnes réponses', best: 'Meilleure série', days: 'Jours d’affilée',
+            correct: 'Bonnes réponses', best: 'Meilleure série', days: 'Jours d’affilée', q_stories: 'histoires',
             stats_empty: 'Joue le défi du jour et tes stats apparaîtront ici ✨',
             pass_title: 'Mon passeport marocain', pass_sub: 'Chaque bonne réponse est une découverte',
-            share: 'Partager ma carte', preparing: 'Préparation de la carte…', cont: 'Continuer le défi',
-            edit_title: 'Mon profil', f_name: 'Prénom', f_city: 'Ville (facultatif)', save: 'Enregistrer', cancel: 'Annuler',
+            tab_stories: 'Mon histoire', tab_ach: 'Succès', tab_pass: 'Passeport',
+            stories_empty: 'Tu n’as encore rien enregistré. Appuie sur 🔖 sous une publication dans Moments pour l’ajouter ici.',
+            go_moments: 'Aller à Moments', more: 'Plus', less: 'Moins',
+            share_post: 'Partager', open_post: 'Ouvrir', remove: 'Retirer', removed: 'Retiré de ton histoire',
+            share: 'Partager ma carte', preparing: 'Préparation…', cont: 'Continuer le défi',
+            edit_title: 'Mon profil', f_name: 'Prénom', f_city: 'Ville (facultatif)', f_cover: 'Couverture', save: 'Enregistrer', cancel: 'Annuler',
+            cov_zellige: 'Zellige', cov_brass: 'Cuivre', cov_carpet: 'Tapis', cov_ornaments: 'Ornements', cov_pottery: 'Poterie', cov_dark: 'Nuit',
             saved: 'Enregistré ✨', card_saved: 'Carte enregistrée sur ton téléphone 💛', card_err: 'Impossible de créer la carte, réessaie',
-            back: 'Retour', settings: 'Réglages'
+            link_copied: 'Lien copié ✓', back: 'Retour', settings: 'Réglages'
         },
         es: {
-            page: 'Mi mundo marroquí', tagline: 'Aquí empieza tu historia con Marruecos', add_name: 'Añade tu nombre', edit: 'Editar perfil',
+            page: 'Mi mundo marroquí', tagline: 'Aquí empieza tu historia con Marruecos', add_name: 'Añade tu nombre',
+            story_title: 'La historia de {n} con Marruecos', story_title0: 'Mi historia con Marruecos', edit: 'Editar',
             since: 'Miembro desde {d}', lv_label: 'Tu título', pts: 'puntos', start: 'Inicio del viaje',
             to_next: 'Faltan {n} puntos para ser «{r}»', top: 'Has llegado al título más alto 👑',
-            correct: 'Respuestas correctas', best: 'Mejor racha', days: 'Días seguidos',
+            correct: 'Respuestas correctas', best: 'Mejor racha', days: 'Días seguidos', q_stories: 'historias',
             stats_empty: 'Juega el reto de hoy y tus estadísticas aparecerán aquí ✨',
             pass_title: 'Mi pasaporte marroquí', pass_sub: 'Cada respuesta correcta es un descubrimiento',
-            share: 'Compartir mi tarjeta', preparing: 'Preparando tu tarjeta…', cont: 'Sigue con el reto',
-            edit_title: 'Mi perfil', f_name: 'Nombre', f_city: 'Ciudad (opcional)', save: 'Guardar', cancel: 'Cancelar',
+            tab_stories: 'Mi historia', tab_ach: 'Logros', tab_pass: 'Pasaporte',
+            stories_empty: 'Aún no has guardado ningún momento. Toca 🔖 bajo cualquier publicación en Moments y aparecerá aquí.',
+            go_moments: 'Ir a Moments', more: 'Más', less: 'Menos',
+            share_post: 'Compartir', open_post: 'Abrir', remove: 'Quitar', removed: 'Quitada de tu historia',
+            share: 'Compartir mi tarjeta', preparing: 'Preparando…', cont: 'Sigue con el reto',
+            edit_title: 'Mi perfil', f_name: 'Nombre', f_city: 'Ciudad (opcional)', f_cover: 'Portada', save: 'Guardar', cancel: 'Cancelar',
+            cov_zellige: 'Zellige', cov_brass: 'Latón', cov_carpet: 'Alfombra', cov_ornaments: 'Ornamentos', cov_pottery: 'Cerámica', cov_dark: 'Noche',
             saved: 'Guardado ✨', card_saved: 'Tarjeta guardada en tu teléfono 💛', card_err: 'No se pudo crear la tarjeta, inténtalo de nuevo',
-            back: 'Volver', settings: 'Ajustes'
+            link_copied: 'Enlace copiado ✓', back: 'Volver', settings: 'Ajustes'
         },
         ru: {
-            page: 'Мой марокканский мир', tagline: 'Здесь начинается твоя история с Марокко', add_name: 'Добавь имя', edit: 'Изменить профиль',
+            page: 'Мой марокканский мир', tagline: 'Здесь начинается твоя история с Марокко', add_name: 'Добавь имя',
+            story_title: 'История {n} и Марокко', story_title0: 'Моя история с Марокко', edit: 'Изменить',
             since: 'С нами с {d}', lv_label: 'Твой титул', pts: 'очков', start: 'Начало пути',
             to_next: 'Осталось {n} очков до «{r}»', top: 'Ты достигла высшего титула 👑',
-            correct: 'Верных ответов', best: 'Лучшая серия', days: 'Дней подряд',
+            correct: 'Верных ответов', best: 'Лучшая серия', days: 'Дней подряд', q_stories: 'историй',
             stats_empty: 'Пройди сегодняшний челлендж, и здесь появится статистика ✨',
             pass_title: 'Мой марокканский паспорт', pass_sub: 'Каждый верный ответ — новое открытие',
-            share: 'Поделиться карточкой', preparing: 'Готовим карточку…', cont: 'Продолжить челлендж',
-            edit_title: 'Мой профиль', f_name: 'Имя', f_city: 'Город (необязательно)', save: 'Сохранить', cancel: 'Отмена',
+            tab_stories: 'Моя история', tab_ach: 'Достижения', tab_pass: 'Паспорт',
+            stories_empty: 'Пока ничего не сохранено. Нажми 🔖 под любым постом в Moments, и он появится здесь.',
+            go_moments: 'Перейти в Moments', more: 'Ещё', less: 'Меньше',
+            share_post: 'Поделиться', open_post: 'Открыть', remove: 'Убрать', removed: 'Убрано из истории',
+            share: 'Поделиться карточкой', preparing: 'Готовим…', cont: 'Продолжить челлендж',
+            edit_title: 'Мой профиль', f_name: 'Имя', f_city: 'Город (необязательно)', f_cover: 'Обложка', save: 'Сохранить', cancel: 'Отмена',
+            cov_zellige: 'Зеллидж', cov_brass: 'Латунь', cov_carpet: 'Ковёр', cov_ornaments: 'Орнаменты', cov_pottery: 'Керамика', cov_dark: 'Ночь',
             saved: 'Сохранено ✨', card_saved: 'Карточка сохранена на телефоне 💛', card_err: 'Не удалось создать карточку, попробуй ещё раз',
-            back: 'Назад', settings: 'Настройки'
+            link_copied: 'Ссылка скопирована ✓', back: 'Назад', settings: 'Настройки'
         }
     };
 
@@ -81,14 +122,17 @@
     }
     function fmt(t, o) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] !== undefined ? o[k] : m; }); }
     function s(k, o) { var l = STR[lang()] || STR.ar; return fmt(l[k] != null ? l[k] : STR.ar[k], o); }
-    function I(k) { try { if (window.RobatyI18n) return window.RobatyI18n.t(k); } catch (e) {} return k; }
+    function I(k, fb) { try { if (window.RobatyI18n) { var v = window.RobatyI18n.t(k); if (v && v !== k) return v; } } catch (e) {} return fb || k; }
     function nf(n) { try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); } }
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
     var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function readContest() { try { return JSON.parse(lsGet(KEY)) || {}; } catch (e) { return {}; } }
+    function readJSON(k) { try { return JSON.parse(lsGet(k)) || {}; } catch (e) { return {}; } }
+    function readContest() { return readJSON(KEY); }
     function readFacts() { try { return JSON.parse(lsGet('robaty_profile_facts') || '{}') || {}; } catch (e) { return {}; } }
+    function readSaves() { return readJSON(SAVES_KEY); }
 
     /* الاسم: نفس منطق التحدي بالضبط */
     function userName() {
@@ -103,6 +147,7 @@
         var f = readFacts(); f.name = n; lsSet('robaty_profile_facts', JSON.stringify(f));
     }
     function userCity() { var v = lsGet('robaty_user_city'); return v && v.trim() ? v.trim() : ''; }
+    function userCover() { var v = lsGet('robaty_cover'); return COVERS.hasOwnProperty(v) ? v : 'zellige'; }
 
     function moderated(t) {
         try { var M = window.RobatyModeration; if (M && typeof M.isBlocked === 'function') return !!M.isBlocked(t); } catch (e) {}
@@ -129,47 +174,70 @@
         var now = new Date(), y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
         return (st.last === dayKey(now) || st.last === dayKey(y)) ? (st.days || 0) : 0;
     }
+    function levelIndex(pts) { var n = 0; while (n < MS.length && pts >= MS[n]) n++; return n; }
 
     /* ---------------- الحالة ---------------- */
-    var authUser = null, cardBlob = null, cardPromise = null, sharing = false;
+    var authUser = null, cardBlob = null, cardPromise = null, sharing = false, pickedCover = 'zellige', storiesCount = 0;
 
-    /* ---------------- الهوية ---------------- */
+    /* ---------------- الغلاف والهوية ---------------- */
+    function paintCover() {
+        var c = $('cover'), f = COVERS[userCover()];
+        c.style.setProperty('--cover-img', f ? 'url("' + f + '")' : 'none');
+        c.classList.toggle('has-img', !!f);
+    }
+    function initial(nm) { return nm ? Array.from(nm)[0].toUpperCase() : '✦'; }
     function paintIdentity() {
         var nm = userName(), city = userCity();
-        $('uName').textContent = nm || s('add_name');
+        $('uName').textContent = nm ? s('story_title', { n: nm }) : s('story_title0');
+        $('tagline').textContent = nm ? s('tagline') : s('add_name');
+
+        var pts = Math.max(0, Number(readContest().points) || 0), n = levelIndex(pts);
+        $('lvPill').textContent = n === 0 ? s('start') : I('cc_ms' + n);
+
         var c = $('uCity'); c.hidden = !city; c.textContent = city ? '📍 ' + city : '';
 
-        var av = $('avatar');
-        av.textContent = '';
+        var av = $('avatar'); av.textContent = '';
         if (authUser && authUser.photoURL) {
             var img = document.createElement('img');
             img.alt = ''; img.referrerPolicy = 'no-referrer'; img.src = authUser.photoURL;
             img.onerror = function () { av.textContent = initial(nm); };
             av.appendChild(img);
-        } else {
-            av.textContent = initial(nm);
-        }
+        } else { av.textContent = initial(nm); }
 
-        var since = $('uSince');
-        var created = authUser && authUser.metadata && authUser.metadata.creationTime;
+        var since = $('uSince'), created = authUser && authUser.metadata && authUser.metadata.creationTime;
         if (created) {
             var d = new Date(created);
             if (!isNaN(d.getTime())) {
-                var txt;
-                try { txt = d.toLocaleDateString(lang(), { month: 'long', year: 'numeric' }); } catch (e) { txt = String(d.getFullYear()); }
+                var txt; try { txt = d.toLocaleDateString(lang(), { month: 'long', year: 'numeric' }); } catch (e) { txt = String(d.getFullYear()); }
                 since.textContent = s('since', { d: txt }); since.hidden = false;
             }
         } else { since.hidden = true; }
     }
-    function initial(nm) { return nm ? Array.from(nm)[0].toUpperCase() : '✦'; }
 
-    /* ---------------- اللقب والنقاط ---------------- */
+    /* ---------------- النقاط واللقب + الأرقام السريعة ---------------- */
+    function animateNumber(node, target, animate) {
+        if (!animate || REDUCED || !target) { node.textContent = nf(target); return; }
+        var t0 = null, dur = Math.min(1400, 400 + target / 40);
+        (function step(ts) {
+            if (t0 === null) t0 = ts;
+            var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+            node.textContent = nf(Math.round(target * e));
+            if (k < 1) requestAnimationFrame(step);
+        })(performance.now());
+    }
     function paintLevel(animate) {
-        var pts = Math.max(0, Number(readContest().points) || 0);
-        var n = 0; while (n < MS.length && pts >= MS[n]) n++;
+        var st = readContest().st, pts = Math.max(0, Number(readContest().points) || 0), n = levelIndex(pts);
 
+        animateNumber($('qPts'), pts, animate);
+        $('qPtsL').textContent = s('pts');
+        $('qStoriesL').textContent = s('q_stories');
+        $('qDays').textContent = nf(activeDays(st));
+        $('qDaysL').textContent = s('days');
+
+        $('lvLabel').textContent = s('lv_label');
         $('lvName').textContent = n === 0 ? s('start') : I('cc_ms' + n);
         $('ptsL').textContent = s('pts');
+        animateNumber($('ptsN'), pts, animate);
 
         var pct, next;
         if (n >= MS.length) { pct = 100; next = s('top'); }
@@ -181,22 +249,9 @@
         $('lvNext').textContent = next;
         $('bar').setAttribute('aria-valuenow', String(Math.round(pct)));
         setTimeout(function () { $('barFill').style.width = pct + '%'; }, 60);
-
-        var el = $('ptsN');
-        if (!animate || REDUCED || !pts) { el.textContent = nf(pts); return; }
-        var t0 = null, dur = Math.min(1400, 400 + pts / 40);
-        (function step(ts) {
-            if (t0 === null) t0 = ts;
-            var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-            el.textContent = nf(Math.round(pts * e));
-            if (k < 1) requestAnimationFrame(step);
-        })(performance.now());
     }
-
-    /* ---------------- الإحصائيات ---------------- */
     function paintStats() {
-        var st = readContest().st;
-        var has = st && st.played > 0;
+        var st = readContest().st, has = st && st.played > 0;
         $('statsRow').hidden = !has;
         $('statsEmpty').hidden = !!has;
         $('statsEmpty').textContent = s('stats_empty');
@@ -221,48 +276,183 @@
         return '✦';
     }
     function paintPassport() {
-        if (!CATS || !CATS.length) return;
-        var st = readContest().st || {}, counts = st.cat || {}, box = $('stamps');
         $('passTitle').textContent = s('pass_title');
         $('passSub').textContent = s('pass_sub');
+        if (!CATS || !CATS.length) return;
+        var counts = (readContest().st || {}).cat || {}, box = $('stamps');
         box.textContent = '';
         CATS.forEach(function (cat) {
             var n = Number(counts[cat.id]) || 0;
-            var d = document.createElement('div'); d.className = 'stamp' + (n > 0 ? ' on' : '');
-            var ring = document.createElement('div'); ring.className = 'ring'; ring.textContent = emojiFor(cat);
-            var lb = document.createElement('div'); lb.textContent = cat['label_' + lang()] || cat.label || '';
-            var ct = document.createElement('div'); ct.className = 'cnt'; ct.textContent = n > 0 ? '×' + nf(n) : '—';
-            d.appendChild(ring); d.appendChild(lb); d.appendChild(ct);
+            var d = el('div', 'stamp' + (n > 0 ? ' on' : ''));
+            d.appendChild(el('div', 'ring', emojiFor(cat)));
+            d.appendChild(el('div', '', cat['label_' + lang()] || cat.label || ''));
+            d.appendChild(el('div', 'cnt', n > 0 ? '×' + nf(n) : '—'));
             box.appendChild(d);
         });
-        $('passCard').hidden = false;
     }
     function loadPassport() {
         fetch('questions.json').then(function (r) { return r.json(); }).then(function (d) {
             CATS = (d && d.cats) || []; paintPassport();
-        }).catch(function () { /* بدون جواز إذا تعذر التحميل */ });
+        }).catch(function () {});
+    }
+
+    /* ---------------- حكايتي: المنشورات المحفوظة من Moments ---------------- */
+    var momentsLoading = null;
+    function ensureMoments() {
+        if (window.RobatyMoments) return Promise.resolve(window.RobatyMoments);
+        if (momentsLoading) return momentsLoading;
+        momentsLoading = new Promise(function (resolve) {
+            var sc = document.createElement('script');
+            sc.src = 'moments-data.js';
+            sc.onload = function () { resolve(window.RobatyMoments || null); };
+            sc.onerror = function () { resolve(null); };
+            document.head.appendChild(sc);
+        });
+        return momentsLoading;
+    }
+    function svg(path) {
+        return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
+    }
+    var ICON_SHARE = svg('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>');
+    var ICON_OPEN = svg('<path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>');
+    var ICON_RM = svg('<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M9.5 8.5l5 5M14.5 8.5l-5 5"/>');
+
+    function setStoriesCount(n) { storiesCount = n; $('qStories').textContent = nf(n); }
+    function showEmpty(on) {
+        $('storiesEmpty').hidden = !on;
+        $('emptyTxt').textContent = s('stories_empty');
+        $('goMoments').textContent = s('go_moments');
+    }
+
+    function renderStories() {
+        var saves = readSaves(), ids = Object.keys(saves).filter(function (k) { return saves[k]; });
+        var feed = $('feed'); feed.textContent = '';
+        setStoriesCount(ids.length);
+        if (!ids.length) { showEmpty(true); return; }
+        showEmpty(false);
+
+        ensureMoments().then(function (RM) {
+            if (!RM) { showEmpty(true); return; }
+            /* فقط المنشورات اللي حان وقتها (ما كنبينوش منشورات مستقبلية) */
+            var list = RM.getPublished().filter(function (p) { return saves['post-' + p.id]; });
+            feed.textContent = '';
+            setStoriesCount(list.length);
+            if (!list.length) { showEmpty(true); return; }
+            list.forEach(function (p) { feed.appendChild(storyCard(p, RM)); });
+        });
+    }
+
+    function storyCard(p, RM) {
+        var L = lang(), place = RM.t(p.place, L), cap = RM.t(p.caption, L).trim();
+        var card = el('article', 'post');
+
+        var head = el('div', 'post-head');
+        var av = document.createElement('img'); av.src = 'robaty-profile.jpg'; av.alt = 'Robaty'; av.width = 38; av.height = 38;
+        var who = el('div');
+        who.appendChild(el('div', 'who', 'robaty_ai ✓'));
+        who.appendChild(el('div', 'where', '📍 ' + place));
+        head.appendChild(av); head.appendChild(who);
+
+        var imgBox = el('div', 'post-img');
+        var img = document.createElement('img');
+        img.loading = 'lazy'; img.decoding = 'async'; img.alt = place; img.src = p.image;
+        imgBox.appendChild(img);
+
+        var acts = el('div', 'post-acts');
+        var bShare = el('button', 'act'); bShare.type = 'button'; bShare.innerHTML = ICON_SHARE; bShare.appendChild(el('span', '', s('share_post')));
+        var bOpen = el('a', 'act'); bOpen.href = 'moments.html#post-' + p.id; bOpen.innerHTML = ICON_OPEN; bOpen.appendChild(el('span', '', s('open_post')));
+        var bRm = el('button', 'act rm'); bRm.type = 'button'; bRm.innerHTML = ICON_RM; bRm.setAttribute('aria-label', s('remove')); bRm.appendChild(el('span', '', s('remove')));
+        acts.appendChild(bShare); acts.appendChild(bOpen); acts.appendChild(bRm);
+
+        var capEl = el('p', 'post-cap clamp', cap);
+        card.appendChild(head); card.appendChild(imgBox); card.appendChild(acts); card.appendChild(capEl);
+
+        if (cap.length > 110) {
+            var more = el('button', 'more', s('more')); more.type = 'button';
+            more.addEventListener('click', function () {
+                var open = capEl.classList.toggle('clamp');
+                more.textContent = open ? s('more') : s('less');
+            });
+            card.appendChild(more);
+        }
+
+        bShare.addEventListener('click', function () { sharePost(p, place, img); });
+        bRm.addEventListener('click', function () {
+            var sv = readSaves(); delete sv['post-' + p.id]; lsSet(SAVES_KEY, JSON.stringify(sv));
+            if (card.parentNode) card.parentNode.removeChild(card);
+            var left = $('feed').children.length;
+            setStoriesCount(left); if (!left) showEmpty(true);
+            toast(s('removed'));
+        });
+        return card;
+    }
+
+    /* مشاركة منشور: الصورة + نص قصير + رابط المنشور (moments.html#post-...)؛ وإلا الرابط فقط؛ وإلا نسخ الرابط */
+    function postUrl(p) {
+        return location.origin + location.pathname.replace(/[^\/]*$/, '') + 'moments.html#post-' + p.id;
+    }
+    function imageFile(img) {
+        return new Promise(function (resolve) {
+            try {
+                if (!img.complete || !img.naturalWidth) return resolve(null);
+                var k = Math.min(1, 1080 / img.naturalWidth), c = document.createElement('canvas');
+                c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                c.toBlob(function (b) { resolve(b ? new File([b], 'robaty-moment.jpg', { type: 'image/jpeg' }) : null); }, 'image/jpeg', 0.9);
+            } catch (e) { resolve(null); }
+        });
+    }
+    function copyText(t) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t).then(function () { toast(s('link_copied')); }).catch(function () {});
+        }
+    }
+    function sharePost(p, place, img) {
+        var url = postUrl(p);
+        var text = I('share_intro_repost', 'Robaty 👇') + '\n' + place;
+        var linkData = { title: 'Robaty', text: text, url: url };
+        if (!navigator.share) { copyText(url); return; }
+        imageFile(img).then(function (file) {
+            if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+                return navigator.share({ files: [file], title: 'Robaty', text: text + '\n' + url });
+            }
+            return navigator.share(linkData);
+        }).catch(function (e) {
+            if (e && e.name === 'AbortError') return;
+            return navigator.share(linkData).catch(function (e2) { if (!e2 || e2.name !== 'AbortError') copyText(url); });
+        });
     }
 
     /* ---------------- النصوص الثابتة ---------------- */
     function paintStatic() {
         document.title = 'Robaty - ' + s('page');
-        $('tagline').textContent = s('tagline');
         $('editBtn').textContent = s('edit');
-        $('lvLabel').textContent = s('lv_label');
         $('contBtn').textContent = s('cont');
+        $('tabStories').textContent = s('tab_stories');
+        $('tabAch').textContent = s('tab_ach');
+        $('tabPass').textContent = s('tab_pass');
         $('backBtn').setAttribute('aria-label', s('back'));
         $('settingsBtn').setAttribute('aria-label', s('settings'));
         $('sheetTitle').textContent = s('edit_title');
         $('fNameL').textContent = s('f_name');
         $('fCityL').textContent = s('f_city');
+        $('fCoverL').textContent = s('f_cover');
         $('fSave').textContent = s('save');
         $('fCancel').textContent = s('cancel');
         setShareLabel(false);
     }
     function setShareLabel(busy) {
-        var b = $('shareBtn');
-        b.textContent = busy ? s('preparing') : s('share');
-        b.disabled = !!busy;
+        var b = $('shareBtn'); b.textContent = busy ? s('preparing') : s('share'); b.disabled = !!busy;
+    }
+
+    /* ---------------- التبويبات ---------------- */
+    function showTab(name) {
+        ['stories', 'ach', 'pass'].forEach(function (t) {
+            var on = t === name;
+            $('pane' + t.charAt(0).toUpperCase() + t.slice(1)).hidden = !on;
+            var b = $('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+            b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
     }
 
     /* ---------------- إشعار ---------------- */
@@ -273,14 +463,26 @@
     }
 
     /* ---------------- ورقة التعديل ---------------- */
+    function buildChips() {
+        var box = $('coverChips'); box.textContent = '';
+        COVER_ORDER.forEach(function (k) {
+            var c = el('button', 'chip' + (k === pickedCover ? ' on' : ''), s('cov_' + k));
+            c.type = 'button';
+            c.addEventListener('click', function () {
+                pickedCover = k;
+                [].forEach.call(box.children, function (x) { x.classList.remove('on'); });
+                c.classList.add('on');
+            });
+            box.appendChild(c);
+        });
+    }
     function openSheet() {
         $('fName').value = userName(); $('fCity').value = userCity(); $('fErr').textContent = '';
+        pickedCover = userCover(); buildChips();
         var sh = $('sheet'); sh.classList.add('on'); sh.setAttribute('aria-hidden', 'false');
         setTimeout(function () { try { $('fName').focus(); } catch (e) {} }, 300);
     }
-    function closeSheet() {
-        var sh = $('sheet'); sh.classList.remove('on'); sh.setAttribute('aria-hidden', 'true');
-    }
+    function closeSheet() { var sh = $('sheet'); sh.classList.remove('on'); sh.setAttribute('aria-hidden', 'true'); }
     function submitEdit(ev) {
         ev.preventDefault();
         var nm = $('fName').value.replace(/\s+/g, ' ').trim();
@@ -289,7 +491,8 @@
         if (e) { $('fErr').textContent = e; return; }
         saveName(nm);
         if (city) lsSet('robaty_user_city', city); else { try { localStorage.removeItem('robaty_user_city'); } catch (x) {} }
-        closeSheet(); paintIdentity(); toast(s('saved'));
+        lsSet('robaty_cover', pickedCover);
+        closeSheet(); paintCover(); paintIdentity(); toast(s('saved'));
         cardBlob = null; cardPromise = null; prepareCard().catch(function () {});
     }
 
@@ -319,8 +522,11 @@
     }
 
     /* ---------------- التشغيل ---------------- */
+    function paintAll(animate) {
+        paintCover(); paintIdentity(); paintLevel(animate); paintStats(); paintPassport(); renderStories();
+    }
     function init() {
-        paintStatic(); paintIdentity(); paintLevel(true); paintStats(); loadPassport();
+        paintStatic(); paintAll(true); loadPassport();
 
         $('backBtn').addEventListener('click', function () { if (history.length > 1) history.back(); else location.href = 'index.html'; });
         $('editBtn').addEventListener('click', openSheet);
@@ -328,17 +534,20 @@
         $('editForm').addEventListener('submit', submitEdit);
         $('sheet').addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-close]')) closeSheet(); });
         document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeSheet(); });
+        $('tabs').addEventListener('click', function (ev) {
+            var b = ev.target.closest && ev.target.closest('[data-tab]');
+            if (b) showTab(b.getAttribute('data-tab'));
+        });
 
         /* تحضير البطاقة مسبقا: الضغط على الزر يشارك مباشرة (مهم للآيفون) */
         prepareCard().catch(function () {});
 
-        /* صورة حساب Google (إن كانت مسجلة الدخول) */
         if (window.RobatyAuth && window.RobatyAuth.onAuthChange) {
             window.RobatyAuth.onAuthChange(function (u) { authUser = u || null; paintIdentity(); });
         }
-        /* رجوع من شاشة أخرى بالـ back (bfcache): نحدّث النقاط */
+        /* الرجوع من Moments (bfcache) بعد ما حفظات منشورا جديدا */
         window.addEventListener('pageshow', function (ev) {
-            if (ev.persisted) { paintIdentity(); paintLevel(false); paintStats(); paintPassport(); cardBlob = null; cardPromise = null; prepareCard().catch(function () {}); }
+            if (ev.persisted) { paintAll(false); cardBlob = null; cardPromise = null; prepareCard().catch(function () {}); }
         });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
