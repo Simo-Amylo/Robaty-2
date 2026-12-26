@@ -492,6 +492,7 @@
 
     /* ---------------- التبويبات ---------------- */
     function showTab(name) {
+        $('mw').classList.toggle('compact', name !== 'stories');
         ['stories', 'ach', 'pass'].forEach(function (t) {
             var on = t === name;
             $('pane' + t.charAt(0).toUpperCase() + t.slice(1)).hidden = !on;

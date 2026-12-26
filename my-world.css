@@ -24,7 +24,7 @@ body { min-height: 100vh; min-height: 100dvh; display: flex; justify-content: ce
 
 /* ---------- الغلاف ---------- */
 .cover {
-    height: calc(170px + env(safe-area-inset-top, 0px));
+    height: calc(146px + env(safe-area-inset-top, 0px));
     padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 0;
     background-color: var(--emerald);
     background-image:
@@ -59,27 +59,27 @@ body { min-height: 100vh; min-height: 100dvh; display: flex; justify-content: ce
 html[dir="ltr"] #backBtn svg { transform: scaleX(-1); }
 
 /* ---------- الهوية ---------- */
-.ident { position: relative; padding: 0 16px 14px; margin-top: -58px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ident { position: relative; padding: 0 16px 10px; margin-top: -48px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .avatar {
-    width: 112px; height: 112px; border-radius: 50%; flex-shrink: 0;
+    width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0;
     border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--bg);
     background: #17382f; color: var(--gold);
     display: flex; align-items: center; justify-content: center;
-    font-size: 46px; font-weight: 800; overflow: hidden;
+    font-size: 40px; font-weight: 800; overflow: hidden;
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.uname { font-size: 24px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; margin-top: 4px; }
+.uname { font-size: clamp(17px, 5.3vw, 22px); font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; margin-top: 4px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: #cfc7b2; }
 .lvl-pill { padding: 2px 12px; border-radius: 14px; border: 1px solid var(--gold-soft); color: var(--gold); font-weight: 700; font-size: 12.5px; }
 .bio { font-size: 13.5px; color: var(--gold); }
 .quick { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); margin-top: 2px; }
 .quick b { color: var(--ivory); font-size: 16px; direction: ltr; display: inline-block; }
 .quick i { font-style: normal; }
-.row-btns { align-self: stretch; display: flex; gap: 10px; margin-top: 8px; }
+.row-btns { align-self: stretch; display: flex; gap: 10px; margin-top: 6px; }
 
 /* ---------- الأزرار ---------- */
 .btn {
-    min-height: 46px; padding: 0 20px; border-radius: 24px; font-size: 15px; font-weight: 800; cursor: pointer;
+    min-height: 44px; padding: 0 20px; border-radius: 22px; font-size: 15px; font-weight: 800; cursor: pointer;
     display: flex; align-items: center; justify-content: center; text-decoration: none;
     border: 1px solid transparent; transition: transform .15s ease, opacity .2s ease;
 }
@@ -97,36 +97,37 @@ html[dir="ltr"] #backBtn svg { transform: scaleX(-1); }
     border-top: 1px solid #26221a; border-bottom: 1px solid #26221a;
 }
 .tab {
-    flex: 1; min-height: 48px; background: none; border: 0; border-bottom: 3px solid transparent;
+    flex: 1; min-height: 44px; background: none; border: 0; border-bottom: 3px solid transparent;
     color: var(--muted); font-size: 14.5px; font-weight: 700; cursor: pointer;
 }
 .tab.on { color: var(--gold); border-bottom-color: var(--gold); }
 
-.pane { padding: 14px 16px 0; display: flex; flex-direction: column; gap: 14px; animation: mwIn .35s ease both; }
+.pane { padding: 10px 16px 0; display: flex; flex-direction: column; gap: 10px; animation: mwIn .35s ease both; }
 
 /* ---------- بطاقات عامة ---------- */
 .card {
-    padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid rgba(229, 179, 92, 0.3);
-    display: flex; flex-direction: column; gap: 10px;
+    padding: 14px; border-radius: 20px; background: var(--card); border: 1px solid rgba(229, 179, 92, 0.3);
+    display: flex; flex-direction: column; gap: 8px;
 }
-.card h2 { font-size: 19px; color: var(--gold); }
+.card h2 { font-size: 17px; color: var(--gold); }
+.sep { height: 1px; background: rgba(229, 179, 92, 0.2); margin: 2px 0; }
 .muted { font-size: 12.5px; color: var(--muted); }
 .center { text-align: center; }
 .level-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.level-name { font-size: 19px; font-weight: 800; line-height: 1.35; }
+.level-name { font-size: 17px; font-weight: 800; line-height: 1.35; }
 .pts { text-align: center; flex-shrink: 0; }
-.pts-n { font-size: 30px; font-weight: 800; color: var(--gold); line-height: 1.1; direction: ltr; }
+.pts-n { font-size: 26px; font-weight: 800; color: var(--gold); line-height: 1.1; direction: ltr; }
 .bar { height: 8px; border-radius: 8px; background: #34302a; overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #b88a2e, var(--gold)); transition: width 1s ease; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-.stats b { display: block; font-size: 22px; color: var(--gold); direction: ltr; }
+.stats b { display: block; font-size: 20px; color: var(--gold); direction: ltr; }
 .stats span { font-size: 12px; color: var(--muted); }
 
-.stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; margin-top: 6px; text-align: center; }
-.stamp { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; line-height: 1.3; }
+.stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; margin-top: 2px; text-align: center; }
+.stamp { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; line-height: 1.25; }
 .stamp .ring {
-    width: 66px; height: 66px; border-radius: 50%; border: 2px dashed #6b6558; background: rgba(255, 255, 255, 0.03);
-    display: flex; align-items: center; justify-content: center; font-size: 26px; opacity: .55;
+    width: 52px; height: 52px; border-radius: 50%; border: 2px dashed #6b6558; background: rgba(255, 255, 255, 0.03);
+    display: flex; align-items: center; justify-content: center; font-size: 21px; opacity: .55;
 }
 .stamp.on .ring { border: 2px solid var(--gold); background: var(--emerald); opacity: 1; box-shadow: 0 0 14px rgba(229, 179, 92, 0.28); }
 .stamp .cnt { color: var(--gold); font-weight: 700; direction: ltr; }
@@ -197,3 +198,9 @@ html[dir="ltr"] #backBtn svg { transform: scaleX(-1); }
     .pane, .post { animation: none; }
     .bar i, .sheet-bg, .sheet-panel, .toast, .cover-slides img { transition: none; }
 }
+
+.pane > .btn { min-height: 44px; }
+#passSub { font-size: 12px; margin-top: -4px; }
+
+/* فتبويبي «الإنجازات» و«الجواز»: كنخبيو سطر الجملة وسطر الأرقام (موجودين فالتبويب نفسو) باش كلشي يبان بلا تمرير */
+.mw.compact .bio, .mw.compact .quick { display: none; }

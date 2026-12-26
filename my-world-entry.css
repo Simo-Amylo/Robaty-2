@@ -35,5 +35,11 @@
 .post-header .story-avatar { flex-shrink: 0; }
 
 /* فوضعية المتصفح (بانر "حمّلي التطبيق" ظاهر): نخلي البانر يتقلص باش الزر الجديد ما يخرجش من الهيدر */
-.post-header .app-download-banner { min-width: 150px; overflow: hidden; }
+.post-header .app-download-banner {
+    min-width: 150px;
+    white-space: normal;            /* النص كامل: كيمشي لسطر ثاني إلى ما وسعش، بدل ما يتقطع */
+    text-align: center;
+    line-height: 1.2;
+    padding: 5px 10px;
+}
 .post-header .profile-head { min-width: 0; }
