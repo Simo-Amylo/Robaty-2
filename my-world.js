@@ -1,7 +1,7 @@
 /* ==========================================================================
    Robaty — عالمي المغربي (My World): صفحتي الشخصية + حكايتي + بطاقة المشاركة
    - النقاط والإحصائيات: من مفتاح التحدي (robaty_contest_v2) — قراءة فقط
-   - حكايتي: المنشورات اللي حفظتها المستخدمة بزر 🔖 فـ Moments (مفتاح robaty_saves) — ما كنبدلو والو فـ moments.html
+   - حكايتي: المنشورات اللي حفظتها المستخدمة بزر {b} فـ Moments (مفتاح robaty_saves) — ما كنبدلو والو فـ moments.html
    - الاسم: robaty_user_name ، المدينة: robaty_user_city ، الغلاف: robaty_cover
    - النصوص (5 لغات) محلية فهاد الملف ؛ أسماء الألقاب من i18n.js (cc_ms1..5)
    ========================================================================== */
@@ -31,7 +31,7 @@
             stats_empty: 'ابدئي تحدي اليوم وستظهر إحصائياتك هنا ✨',
             pass_title: 'جواز رحلتي المغربية', pass_sub: 'كل جواب صحيح هو اكتشاف جديد',
             tab_stories: 'حكايتي', tab_ach: 'إنجازاتي', tab_pass: 'الجواز',
-            stories_empty: 'لم تحفظي أي لحظة بعد. اضغطي على 🔖 تحت أي منشور في Moments لتظهر هنا.',
+            stories_empty: 'لم تحفظي أي لحظة بعد. اضغطي على {b} تحت أي منشور في Moments لتظهر هنا.',
             go_moments: 'اذهبي إلى Moments', more: 'المزيد', less: 'أقل',
             share_post: 'مشاركة', open_post: 'فتح', remove: 'إزالة', removed: 'أُزيلت من حكايتي',
             share: 'شاركي بطاقتي', preparing: 'جاري التحضير…', cont: 'واصلي رحلتك في التحدي',
@@ -49,7 +49,7 @@
             stats_empty: 'Play today’s challenge and your stats will appear here ✨',
             pass_title: 'My Moroccan passport', pass_sub: 'Every correct answer is a new discovery',
             tab_stories: 'My story', tab_ach: 'Achievements', tab_pass: 'Passport',
-            stories_empty: 'You haven’t saved any moment yet. Tap 🔖 under any post in Moments and it will appear here.',
+            stories_empty: 'You haven’t saved any moment yet. Tap {b} under any post in Moments and it will appear here.',
             go_moments: 'Go to Moments', more: 'More', less: 'Less',
             share_post: 'Share', open_post: 'Open', remove: 'Remove', removed: 'Removed from your story',
             share: 'Share my card', preparing: 'Preparing…', cont: 'Continue the challenge',
@@ -67,7 +67,7 @@
             stats_empty: 'Joue le défi du jour et tes stats apparaîtront ici ✨',
             pass_title: 'Mon passeport marocain', pass_sub: 'Chaque bonne réponse est une découverte',
             tab_stories: 'Mon histoire', tab_ach: 'Succès', tab_pass: 'Passeport',
-            stories_empty: 'Tu n’as encore rien enregistré. Appuie sur 🔖 sous une publication dans Moments pour l’ajouter ici.',
+            stories_empty: 'Tu n’as encore rien enregistré. Appuie sur {b} sous une publication dans Moments pour l’ajouter ici.',
             go_moments: 'Aller à Moments', more: 'Plus', less: 'Moins',
             share_post: 'Partager', open_post: 'Ouvrir', remove: 'Retirer', removed: 'Retiré de ton histoire',
             share: 'Partager ma carte', preparing: 'Préparation…', cont: 'Continuer le défi',
@@ -85,7 +85,7 @@
             stats_empty: 'Juega el reto de hoy y tus estadísticas aparecerán aquí ✨',
             pass_title: 'Mi pasaporte marroquí', pass_sub: 'Cada respuesta correcta es un descubrimiento',
             tab_stories: 'Mi historia', tab_ach: 'Logros', tab_pass: 'Pasaporte',
-            stories_empty: 'Aún no has guardado ningún momento. Toca 🔖 bajo cualquier publicación en Moments y aparecerá aquí.',
+            stories_empty: 'Aún no has guardado ningún momento. Toca {b} bajo cualquier publicación en Moments y aparecerá aquí.',
             go_moments: 'Ir a Moments', more: 'Más', less: 'Menos',
             share_post: 'Compartir', open_post: 'Abrir', remove: 'Quitar', removed: 'Quitada de tu historia',
             share: 'Compartir mi tarjeta', preparing: 'Preparando…', cont: 'Sigue con el reto',
@@ -103,7 +103,7 @@
             stats_empty: 'Пройди сегодняшний челлендж, и здесь появится статистика ✨',
             pass_title: 'Мой марокканский паспорт', pass_sub: 'Каждый верный ответ — новое открытие',
             tab_stories: 'Моя история', tab_ach: 'Достижения', tab_pass: 'Паспорт',
-            stories_empty: 'Пока ничего не сохранено. Нажми 🔖 под любым постом в Moments, и он появится здесь.',
+            stories_empty: 'Пока ничего не сохранено. Нажми {b} под любым постом в Moments, и он появится здесь.',
             go_moments: 'Перейти в Moments', more: 'Ещё', less: 'Меньше',
             share_post: 'Поделиться', open_post: 'Открыть', remove: 'Убрать', removed: 'Убрано из истории',
             share: 'Поделиться карточкой', preparing: 'Готовим…', cont: 'Продолжить челлендж',
@@ -320,7 +320,17 @@
     function setStoriesCount(n) { storiesCount = n; $('qStories').textContent = nf(n); }
     function showEmpty(on) {
         $('storiesEmpty').hidden = !on;
-        $('emptyTxt').textContent = s('stories_empty');
+        /* أيقونة الحفظ الحقيقية (نفس شكلها فـ Moments) بدل الإيموجي اللي كيتبدل شكلو من هاتف لهاتف */
+        var p = $('emptyTxt'), parts = s('stories_empty').split('{b}');
+        p.textContent = '';
+        p.appendChild(document.createTextNode(parts[0]));
+        if (parts.length > 1) {
+            var ic = document.createElement('span');
+            ic.style.cssText = 'display:inline-flex;vertical-align:middle;color:var(--gold);margin:0 4px';
+            ic.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+            p.appendChild(ic);
+            p.appendChild(document.createTextNode(parts.slice(1).join('')));
+        }
         $('goMoments').textContent = s('go_moments');
     }
 
