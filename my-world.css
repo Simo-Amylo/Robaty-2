@@ -202,5 +202,7 @@ html[dir="ltr"] #backBtn svg { transform: scaleX(-1); }
 .pane > .btn { min-height: 44px; }
 #passSub { font-size: 12px; margin-top: -4px; }
 
-/* فتبويبي «الإنجازات» و«الجواز»: كنخبيو سطر الجملة وسطر الأرقام (موجودين فالتبويب نفسو) باش كلشي يبان بلا تمرير */
-.mw.compact .bio, .mw.compact .quick { display: none; }
+/* فتبويبي «الإنجازات» و«الجواز»: السطران (الجملة + الأرقام) كيبقاو ظاهرين، وكنخبيوهم غير فالهواتف القصيرة (أقل من 700px ارتفاع) باش كلشي يبقى بلا تمرير */
+@media (max-height: 700px) {
+    .mw.compact .bio, .mw.compact .quick { display: none; }
+}
