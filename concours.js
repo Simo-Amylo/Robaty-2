@@ -69,6 +69,13 @@
             history.replaceState(null, '', location.pathname);
         }
     } catch (e) {}
+    /* TEMP (للتجارب فقط): concours.html?gold=1 كيعرض البطاقة الذهبية فورا بالنقط الحالية */
+    try {
+        if (new URLSearchParams(location.search).get('gold') === '1') {
+            history.replaceState(null, '', location.pathname);
+            setTimeout(function () { showGoldCard(); }, 1200);
+        }
+    } catch (e) {}
     var toastEl = null, toastTm = 0;
     function hideToast() {
         if (!toastEl) return; var n = toastEl; toastEl = null; clearTimeout(toastTm);
@@ -93,7 +100,75 @@
         var n = reached(), got = null;
         if (n > S.ms) { got = MS[n - 1]; S.ms = n; save(); }
         paintRank();
-        if (got) setTimeout(function () { showMilestone(got); }, Math.min(8000, Math.abs(delta) * 30) + 350);
+        if (got) {
+            var wait = Math.min(8000, Math.abs(delta) * 30) + 350;
+            setTimeout(function () { showMilestone(got); }, wait);
+            if (got.p === GOLD_AT) setTimeout(showGoldCard, wait + 2600);
+        }
+    }
+
+    /* ---------- البطاقة الذهبية: كتبان فشاشة كاملة عند بلوغ GOLD_AT نقطة (بطاقة المشاركة robaty-card/card.js) ---------- */
+    var GOLD_AT = 2000;   /* TEMP للتجربة: رجّعيها 100000 قبل الإطلاق */
+    var GOLD_STR = {
+        ar: { title: 'مبروك! حصلتِ على البطاقة الذهبية 👑', share: 'مشاركة', close: 'إغلاق' },
+        en: { title: 'Congratulations! You earned the Golden Card 👑', share: 'Share', close: 'Close' },
+        fr: { title: 'Bravo ! Tu as gagné la Carte dorée 👑', share: 'Partager', close: 'Fermer' },
+        es: { title: '¡Felicidades! Has ganado la Tarjeta Dorada 👑', share: 'Compartir', close: 'Cerrar' },
+        ru: { title: 'Поздравляем! Ты получила Золотую карту 👑', share: 'Поделиться', close: 'Закрыть' }
+    };
+    function goldT(k) {
+        var l = 'ar'; try { l = window.RobatyI18n.getCurrentLang(); } catch (e) {}
+        return (GOLD_STR[l] || GOLD_STR.ar)[k];
+    }
+    function loadCardLib() {
+        if (window.drawShareCard) return Promise.resolve();
+        return new Promise(function (res, rej) {
+            var s = document.createElement('script'); s.src = 'robaty-card/card.js'; s.onload = res; s.onerror = rej;
+            document.head.appendChild(s);
+        });
+    }
+    function showGoldCard() {
+        if (document.getElementById('cGold')) return;
+        loadCardLib().then(function () {
+            return window.drawShareCard({
+                name: userName() || '', points: S.points,
+                title: { titleAr: 'تحدي سفيرة التراث المغربي', titleEn: 'Moroccan Heritage Ambassador Challenge', ribbonAr: 'البطاقة الذهبية' }
+            });
+        }).then(function (blob) {
+            if (!document.getElementById('cGoldCss')) {
+                var st = document.createElement('style'); st.id = 'cGoldCss';
+                st.textContent =
+                    '.c-gold{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .35s ease}' +
+                    '.c-gold.on{opacity:1}' +
+                    '.c-gold-box{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%;width:100%}' +
+                    '.c-gold-t{color:#f8d77b;font-weight:800;font-size:18px;text-align:center;line-height:1.5}' +
+                    '.c-gold-img{max-height:66vh;max-width:100%;width:auto;height:auto;border-radius:18px;box-shadow:0 0 40px rgba(229,179,92,.55);transform:scale(.86);transition:transform .65s cubic-bezier(.2,.9,.3,1.2)}' +
+                    '.c-gold.on .c-gold-img{transform:scale(1)}' +
+                    '.c-gold-row{display:flex;gap:10px;width:100%;max-width:340px}' +
+                    '.c-gold-b{flex:1;min-height:46px;border-radius:23px;border:1px solid rgba(229,179,92,.5);background:transparent;color:#f6f0e1;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}' +
+                    '.c-gold-b.gold{background:#e5b35c;color:#14100c;border-color:#e5b35c}';
+                document.head.appendChild(st);
+            }
+            var url = URL.createObjectURL(blob);
+            var ov = el('div', 'c-gold'); ov.id = 'cGold'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+            var box = el('div', 'c-gold-box');
+            box.appendChild(el('div', 'c-gold-t', goldT('title')));
+            var img = document.createElement('img'); img.className = 'c-gold-img'; img.alt = ''; img.src = url;
+            box.appendChild(img);
+            var row = el('div', 'c-gold-row');
+            var bs = el('button', 'c-gold-b gold', goldT('share')); bs.type = 'button';
+            var bc = el('button', 'c-gold-b', goldT('close')); bc.type = 'button';
+            row.appendChild(bs); row.appendChild(bc); box.appendChild(row); ov.appendChild(box);
+            function close() { document.removeEventListener('keydown', onKey); if (ov.parentNode) ov.parentNode.removeChild(ov); URL.revokeObjectURL(url); }
+            function onKey(ev) { if (ev.key === 'Escape') close(); }
+            bs.addEventListener('click', function () { if (window.shareCard) window.shareCard(blob).catch(function () {}); });
+            bc.addEventListener('click', close);
+            ov.addEventListener('click', function (ev) { if (ev.target === ov) close(); });
+            document.addEventListener('keydown', onKey);
+            document.body.appendChild(ov); void ov.offsetWidth; ov.classList.add('on');
+            try { confetti(); } catch (e) {}
+            vibrate([40, 50, 40, 50, 120]);
+        }).catch(function (e) { console.warn('gold card', e); });
     }
     /* بعد 10 إجابات صحيحة متتالية تتضاعف نقاط الربح (×2) إلى أن تخطئ أو ينتهي الوقت */
     function mult() { return S.streak >= 10 ? 2 : 1; }

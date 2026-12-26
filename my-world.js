@@ -327,7 +327,7 @@
     }
     function loadPassport() {
         fetch('questions.json').then(function (r) { return r.json(); }).then(function (d) {
-            CATS = (d && d.cats) || []; paintPassport();
+            CATS = (d && d.cats) || []; paintPassport(); updateLock();
         }).catch(function () {});
     }
 
@@ -491,7 +491,20 @@
     }
 
     /* ---------------- التبويبات ---------------- */
+    /* إلى كان المحتوى كله ظاهر فالشاشة (تبويبي الإنجازات/الجواز) كنثبتو الصفحة: ما تبقاش كتتحرك لفوق وتحت */
+    var currentTab = 'stories';
+    function updateLock() {
+        var lock = false;
+        if (currentTab !== 'stories') {
+            var pane = $('pane' + currentTab.charAt(0).toUpperCase() + currentTab.slice(1)), last = pane && pane.lastElementChild;
+            if (last) lock = last.getBoundingClientRect().bottom <= window.innerHeight - 8;
+        }
+        document.documentElement.style.overflow = lock ? 'hidden' : '';
+        document.body.style.overflow = lock ? 'hidden' : '';
+        if (lock && window.scrollY) window.scrollTo(0, 0);
+    }
     function showTab(name) {
+        currentTab = name;
         $('mw').classList.toggle('compact', name !== 'stories');
         ['stories', 'ach', 'pass'].forEach(function (t) {
             var on = t === name;
@@ -499,6 +512,7 @@
             var b = $('tab' + t.charAt(0).toUpperCase() + t.slice(1));
             b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
+        updateLock();
     }
 
     /* ---------------- إشعار ---------------- */
@@ -580,6 +594,8 @@
         $('editForm').addEventListener('submit', submitEdit);
         $('sheet').addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-close]')) closeSheet(); });
         document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeSheet(); });
+        window.addEventListener('resize', updateLock);
+        window.addEventListener('orientationchange', function () { setTimeout(updateLock, 300); });
         $('tabs').addEventListener('click', function (ev) {
             var b = ev.target.closest && ev.target.closest('[data-tab]');
             if (b) showTab(b.getAttribute('data-tab'));
