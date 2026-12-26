@@ -11,15 +11,18 @@
     var KEY = 'robaty_contest_v2';
     var SAVES_KEY = 'robaty_saves';
     var MS = [1000, 2000, 10000, 30000, 100000];
+    var SHOW = [];
+    for (var si = 1; si <= 8; si++) SHOW.push('heritage-show-' + si + '.webp');
+    var SLIDE_MS = 5000;
     var COVERS = {
-        zellige: null,
+        riad: null,
         brass: 'heritage-brass.webp',
         carpet: 'heritage-carpet.webp',
         ornaments: 'heritage-ornaments.webp',
         pottery: 'heritage-pottery.webp',
         dark: 'heritage-dark.webp'
     };
-    var COVER_ORDER = ['zellige', 'brass', 'carpet', 'ornaments', 'pottery', 'dark'];
+    var COVER_ORDER = ['riad', 'brass', 'carpet', 'ornaments', 'pottery', 'dark'];
 
     var STR = {
         ar: {
@@ -36,7 +39,7 @@
             share_post: 'مشاركة', open_post: 'فتح', remove: 'إزالة', removed: 'أُزيلت من حكايتي',
             share: 'شاركي بطاقتي', preparing: 'جاري التحضير…', cont: 'واصلي رحلتك في التحدي',
             edit_title: 'ملفي الشخصي', f_name: 'الاسم', f_city: 'المدينة (اختياري)', f_cover: 'الغلاف', save: 'حفظ', cancel: 'إلغاء',
-            cov_zellige: 'زليج', cov_brass: 'نحاس', cov_carpet: 'زربية', cov_ornaments: 'زخارف', cov_pottery: 'فخار', cov_dark: 'ليل',
+            cov_riad: 'رياض', cov_brass: 'نحاس', cov_carpet: 'زربية', cov_ornaments: 'زخارف', cov_pottery: 'فخار', cov_dark: 'ليل',
             saved: 'تم الحفظ ✨', card_saved: 'تم حفظ البطاقة في هاتفك 💛', card_err: 'تعذر إنشاء البطاقة، حاولي مرة أخرى',
             link_copied: 'تم نسخ الرابط ✓', back: 'رجوع', settings: 'الإعدادات'
         },
@@ -54,7 +57,7 @@
             share_post: 'Share', open_post: 'Open', remove: 'Remove', removed: 'Removed from your story',
             share: 'Share my card', preparing: 'Preparing…', cont: 'Continue the challenge',
             edit_title: 'My profile', f_name: 'Name', f_city: 'City (optional)', f_cover: 'Cover', save: 'Save', cancel: 'Cancel',
-            cov_zellige: 'Zellige', cov_brass: 'Brass', cov_carpet: 'Carpet', cov_ornaments: 'Ornaments', cov_pottery: 'Pottery', cov_dark: 'Night',
+            cov_riad: 'Riad', cov_brass: 'Brass', cov_carpet: 'Carpet', cov_ornaments: 'Ornaments', cov_pottery: 'Pottery', cov_dark: 'Night',
             saved: 'Saved ✨', card_saved: 'Card saved to your phone 💛', card_err: 'Could not create the card, please try again',
             link_copied: 'Link copied ✓', back: 'Back', settings: 'Settings'
         },
@@ -72,7 +75,7 @@
             share_post: 'Partager', open_post: 'Ouvrir', remove: 'Retirer', removed: 'Retiré de ton histoire',
             share: 'Partager ma carte', preparing: 'Préparation…', cont: 'Continuer le défi',
             edit_title: 'Mon profil', f_name: 'Prénom', f_city: 'Ville (facultatif)', f_cover: 'Couverture', save: 'Enregistrer', cancel: 'Annuler',
-            cov_zellige: 'Zellige', cov_brass: 'Cuivre', cov_carpet: 'Tapis', cov_ornaments: 'Ornements', cov_pottery: 'Poterie', cov_dark: 'Nuit',
+            cov_riad: 'Riad', cov_brass: 'Cuivre', cov_carpet: 'Tapis', cov_ornaments: 'Ornements', cov_pottery: 'Poterie', cov_dark: 'Nuit',
             saved: 'Enregistré ✨', card_saved: 'Carte enregistrée sur ton téléphone 💛', card_err: 'Impossible de créer la carte, réessaie',
             link_copied: 'Lien copié ✓', back: 'Retour', settings: 'Réglages'
         },
@@ -90,7 +93,7 @@
             share_post: 'Compartir', open_post: 'Abrir', remove: 'Quitar', removed: 'Quitada de tu historia',
             share: 'Compartir mi tarjeta', preparing: 'Preparando…', cont: 'Sigue con el reto',
             edit_title: 'Mi perfil', f_name: 'Nombre', f_city: 'Ciudad (opcional)', f_cover: 'Portada', save: 'Guardar', cancel: 'Cancelar',
-            cov_zellige: 'Zellige', cov_brass: 'Latón', cov_carpet: 'Alfombra', cov_ornaments: 'Ornamentos', cov_pottery: 'Cerámica', cov_dark: 'Noche',
+            cov_riad: 'Riad', cov_brass: 'Latón', cov_carpet: 'Alfombra', cov_ornaments: 'Ornamentos', cov_pottery: 'Cerámica', cov_dark: 'Noche',
             saved: 'Guardado ✨', card_saved: 'Tarjeta guardada en tu teléfono 💛', card_err: 'No se pudo crear la tarjeta, inténtalo de nuevo',
             link_copied: 'Enlace copiado ✓', back: 'Volver', settings: 'Ajustes'
         },
@@ -108,7 +111,7 @@
             share_post: 'Поделиться', open_post: 'Открыть', remove: 'Убрать', removed: 'Убрано из истории',
             share: 'Поделиться карточкой', preparing: 'Готовим…', cont: 'Продолжить челлендж',
             edit_title: 'Мой профиль', f_name: 'Имя', f_city: 'Город (необязательно)', f_cover: 'Обложка', save: 'Сохранить', cancel: 'Отмена',
-            cov_zellige: 'Зеллидж', cov_brass: 'Латунь', cov_carpet: 'Ковёр', cov_ornaments: 'Орнаменты', cov_pottery: 'Керамика', cov_dark: 'Ночь',
+            cov_riad: 'Риад', cov_brass: 'Латунь', cov_carpet: 'Ковёр', cov_ornaments: 'Орнаменты', cov_pottery: 'Керамика', cov_dark: 'Ночь',
             saved: 'Сохранено ✨', card_saved: 'Карточка сохранена на телефоне 💛', card_err: 'Не удалось создать карточку, попробуй ещё раз',
             link_copied: 'Ссылка скопирована ✓', back: 'Назад', settings: 'Настройки'
         }
@@ -147,7 +150,7 @@
         var f = readFacts(); f.name = n; lsSet('robaty_profile_facts', JSON.stringify(f));
     }
     function userCity() { var v = lsGet('robaty_user_city'); return v && v.trim() ? v.trim() : ''; }
-    function userCover() { var v = lsGet('robaty_cover'); return COVERS.hasOwnProperty(v) ? v : 'zellige'; }
+    function userCover() { var v = lsGet('robaty_cover'); return (v && v !== 'zellige' && COVERS.hasOwnProperty(v)) ? v : 'riad'; }
 
     function moderated(t) {
         try { var M = window.RobatyModeration; if (M && typeof M.isBlocked === 'function') return !!M.isBlocked(t); } catch (e) {}
@@ -177,13 +180,45 @@
     function levelIndex(pts) { var n = 0; while (n < MS.length && pts >= MS[n]) n++; return n; }
 
     /* ---------------- الحالة ---------------- */
-    var authUser = null, cardBlob = null, cardPromise = null, sharing = false, pickedCover = 'zellige', storiesCount = 0;
+    var authUser = null, cardBlob = null, cardPromise = null, sharing = false, pickedCover = 'riad', storiesCount = 0;
 
     /* ---------------- الغلاف والهوية ---------------- */
+    /* غلاف «رياض»: 8 صور (heritage-show-1..8) كتتبدل كل 5 ثواني؛ كنحملو غير الصورة اللي موراها باش ما نثقلوش */
+    var slideEls = [], slideIdx = 0, slideTimer = 0;
+    function stopSlides() { if (slideTimer) { clearInterval(slideTimer); slideTimer = 0; } }
+    function loadSlide(i) {
+        var im = slideEls[i];
+        if (im && !im.getAttribute('src')) im.src = SHOW[i];
+    }
+    function tickSlides() {
+        var next = (slideIdx + 1) % SHOW.length, n = slideEls[next];
+        loadSlide(next);
+        if (!(n.complete && n.naturalWidth)) return;            // لسا ما تحملات: نبقاو فنفس الصورة
+        slideEls[slideIdx].classList.remove('on');
+        n.classList.add('on');
+        slideIdx = next;
+        loadSlide((slideIdx + 1) % SHOW.length);                // نحضرو اللي موراها
+    }
+    function startSlides() {
+        var box = $('coverSlides'); box.textContent = ''; slideEls = []; slideIdx = 0;
+        SHOW.forEach(function () {
+            var im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.draggable = false;
+            box.appendChild(im); slideEls.push(im);
+        });
+        slideEls[0].onload = function () { slideEls[0].classList.add('on'); };
+        loadSlide(0);
+        if (slideEls[0].complete && slideEls[0].naturalWidth) slideEls[0].classList.add('on');
+        if (REDUCED) return;                                    // بلا حركة لمن طلبت تقليلها
+        loadSlide(1);
+        slideTimer = setInterval(function () { if (!document.hidden) tickSlides(); }, SLIDE_MS);
+    }
     function paintCover() {
-        var c = $('cover'), f = COVERS[userCover()];
-        c.style.setProperty('--cover-img', f ? 'url("' + f + '")' : 'none');
+        var c = $('cover'), k = userCover(), f = COVERS[k];
+        stopSlides();
+        c.classList.toggle('riad', k === 'riad');
         c.classList.toggle('has-img', !!f);
+        c.style.setProperty('--cover-img', f ? 'url("' + f + '")' : 'none');
+        if (k === 'riad') startSlides(); else $('coverSlides').textContent = '';
     }
     function initial(nm) { return nm ? Array.from(nm)[0].toUpperCase() : '✦'; }
     function paintIdentity() {

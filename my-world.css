@@ -39,7 +39,14 @@ body { min-height: 100vh; min-height: 100dvh; display: flex; justify-content: ce
     background-size: cover;
     background-position: center;
 }
-.topbar { display: flex; justify-content: space-between; align-items: center; }
+.cover { position: relative; overflow: hidden; }
+/* غلاف «رياض»: 8 صور كتتبدل كل 5 ثواني بتلاشي ناعم */
+.cover.riad { background-image: none; }
+.cover-slides { position: absolute; inset: 0; z-index: 0; }
+.cover-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.3s ease; }
+.cover-slides img.on { opacity: 1; }
+.cover.riad::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(11, 42, 34, 0.18) 55%, rgba(12, 11, 9, 0.55)); }
+.topbar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
 .brand { color: var(--gold); font-weight: 800; letter-spacing: 3px; font-size: 16px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
 .icon-btn {
     width: 44px; height: 44px; border-radius: 50%;
@@ -188,5 +195,5 @@ html[dir="ltr"] #backBtn svg { transform: scaleX(-1); }
 @keyframes mwIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
     .pane, .post { animation: none; }
-    .bar i, .sheet-bg, .sheet-panel, .toast { transition: none; }
+    .bar i, .sheet-bg, .sheet-panel, .toast, .cover-slides img { transition: none; }
 }
