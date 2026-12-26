@@ -588,7 +588,11 @@
         prepareCard().catch(function () {});
 
         if (window.RobatyAuth && window.RobatyAuth.onAuthChange) {
-            window.RobatyAuth.onAuthChange(function (u) { authUser = u || null; paintIdentity(); });
+            window.RobatyAuth.onAuthChange(function (u) {
+                authUser = u || null;
+                try { if (u && u.photoURL) lsSet('robaty_photo', u.photoURL); else localStorage.removeItem('robaty_photo'); } catch (e) {}
+                paintIdentity();
+            });
         }
         /* الرجوع من Moments (bfcache) بعد ما حفظات منشورا جديدا */
         window.addEventListener('pageshow', function (ev) {

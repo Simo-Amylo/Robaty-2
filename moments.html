@@ -43,6 +43,7 @@
     <title>Robaty - Moments</title>
 
     <link rel="stylesheet" href="moments.css?v=reel10">
+    <link rel="stylesheet" href="my-world-entry.css?v=1">
     <link rel="stylesheet" href="contest-btn.css">
     <link rel="stylesheet" href="comments-ig.css?v=4">
 
@@ -266,6 +267,7 @@
 <script src="moments-music.js?v=4"></script>
 <script src="contest-btn.js"></script>
 <script src="contest-slider.js?v=3"></script>
+<script src="my-world-entry.js?v=1"></script>
 <script>
     // رسم المنشورات من moments-data.js (الأحدث أولا) — خاصو يتنفذ قبل story.js و comments.js
     (function () {
@@ -316,7 +318,7 @@
                         '</div>' +
                     '</div>' +
                     '<a class="app-download-banner" href="https://robaty.app" target="_blank" rel="noopener" data-i18n="download_now_btn">📲 حمّلي التطبيق الآن</a>' +
-                    '<button class="icon-btn" aria-label="المزيد" data-i18n-aria="more_aria"><i class="fa-solid fa-ellipsis"></i></button>' +
+                    (window.robatyMyWorldLink ? window.robatyMyWorldLink() : '') +
                 '</header>' +
 
                 '<div class="post-image-container">' +

@@ -1,0 +1,39 @@
+/* زر الدخول إلى «عالمي المغربي» فـ header ديال كل منشور (بلاصة النقاط الثلاث):
+   صورة المستخدمة صغيرة (نصف صورة Robaty = 22px) ومنطقة الضغط 44px باش يسهل الضغط عليها */
+.my-world-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin-inline: -11px;         /* منطقة الضغط 44px لكن المساحة فالهيدر 22px فقط (قد الصورة) */
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.my-world-link .mw-ava {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid #e5b35c;
+    background: #17382f;
+    color: #e5b35c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 0 8px rgba(229, 179, 92, 0.3);
+    transition: transform .15s ease;
+}
+.my-world-link:active .mw-ava { transform: scale(0.88); }
+.my-world-link .mw-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* حماية: صورة Robaty ما كتضغطش فالهيدر إلى كان بانر التحميل ظاهر */
+.post-header .story-avatar { flex-shrink: 0; }
+
+/* فوضعية المتصفح (بانر "حمّلي التطبيق" ظاهر): نخلي البانر يتقلص باش الزر الجديد ما يخرجش من الهيدر */
+.post-header .app-download-banner { min-width: 150px; overflow: hidden; }
+.post-header .profile-head { min-width: 0; }
