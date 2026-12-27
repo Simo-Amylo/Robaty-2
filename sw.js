@@ -28,10 +28,10 @@ const MOMENTS_BG_RE = new RegExp('/(' + MOMENTS_BG.join('|') + ')\\.webp$');
 // قاعدة مهمة: كل صورة جديدة خاصها اسم جديد (ما نعاودوش نستعملو اسم صورة قديمة)، حيث الكاش كيعطي الأولوية للمخزون.
 const POSTS_CACHE = 'robaty-posts-v1';
 const POST_IMG_RE = /\/day\d+-[^/]+\.(jpg|jpeg|png|webp)$/i;
-// ملفات بطاقة المشاركة (robaty-card/: القالب + الـ QR + الخطوط ~1 ميغا): ثابتة، كتتحمل مرة وحدة وكتبقى فالهاتف.
-// قاعدة: إلا بدلتي أي ملف فالمجلد، بدل رقم CARD_CACHE (v1 ← v2) باش تتحمل النسخة الجديدة.
-const CARD_CACHE = 'robaty-card-v1';
-const CARD_RE = /\/robaty-card\/(card-template\.webp|qr-robaty\.png|fonts\/[^/]+)$/;
+// ملفات بطاقة المشاركة (robaty-card-*.webp/png/ttf/woff: القالب + الـ QR + الخطوط ~1 ميغا): ثابتة، كتتحمل مرة وحدة وكتبقى فالهاتف.
+// قاعدة: إلا بدلتي أي ملف من ملفات robaty-card-*، بدل رقم CARD_CACHE (v1 ← v2) باش تتحمل النسخة الجديدة.
+const CARD_CACHE = 'robaty-card-v2';
+const CARD_RE = /\/robaty-card-[^/]+\.(webp|png|ttf|woff)$/;
 const POSTS_MAX = 160;   // آخر 160 صورة كتبقى فالهاتف، الأقدم كيتمسح (وكيتعاود تحميلو ملي توصل ليه المستخدمة)
 
 function trimPostsCache(cache) {

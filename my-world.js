@@ -41,7 +41,7 @@
             edit_title: 'ملفي الشخصي', f_name: 'الاسم', f_city: 'المدينة (اختياري)', f_cover: 'الغلاف', save: 'حفظ', cancel: 'إلغاء',
             cov_riad: 'رياض', cov_brass: 'نحاس', cov_carpet: 'زربية', cov_ornaments: 'زخارف', cov_pottery: 'فخار', cov_dark: 'ليل',
             saved: 'تم الحفظ ✨', card_saved: 'تم حفظ البطاقة في هاتفك 💛', card_err: 'تعذر إنشاء البطاقة، حاولي مرة أخرى',
-            link_copied: 'تم نسخ الرابط ✓', back: 'رجوع', settings: 'الإعدادات'
+            link_copied: 'تم نسخ الرابط ✓', gold_name: 'البطاقة الذهبية', gold_sub: 'حصلتِ عليها في {d}', back: 'رجوع', settings: 'الإعدادات'
         },
         en: {
             page: 'My Moroccan World', tagline: 'Your Moroccan story starts here', add_name: 'Add your name',
@@ -59,7 +59,7 @@
             edit_title: 'My profile', f_name: 'Name', f_city: 'City (optional)', f_cover: 'Cover', save: 'Save', cancel: 'Cancel',
             cov_riad: 'Riad', cov_brass: 'Brass', cov_carpet: 'Carpet', cov_ornaments: 'Ornaments', cov_pottery: 'Pottery', cov_dark: 'Night',
             saved: 'Saved ✨', card_saved: 'Card saved to your phone 💛', card_err: 'Could not create the card, please try again',
-            link_copied: 'Link copied ✓', back: 'Back', settings: 'Settings'
+            link_copied: 'Link copied ✓', gold_name: 'Golden Card', gold_sub: 'Earned on {d}', back: 'Back', settings: 'Settings'
         },
         fr: {
             page: 'Mon monde marocain', tagline: 'Ton histoire avec le Maroc commence ici', add_name: 'Ajoute ton prénom',
@@ -77,7 +77,7 @@
             edit_title: 'Mon profil', f_name: 'Prénom', f_city: 'Ville (facultatif)', f_cover: 'Couverture', save: 'Enregistrer', cancel: 'Annuler',
             cov_riad: 'Riad', cov_brass: 'Cuivre', cov_carpet: 'Tapis', cov_ornaments: 'Ornements', cov_pottery: 'Poterie', cov_dark: 'Nuit',
             saved: 'Enregistré ✨', card_saved: 'Carte enregistrée sur ton téléphone 💛', card_err: 'Impossible de créer la carte, réessaie',
-            link_copied: 'Lien copié ✓', back: 'Retour', settings: 'Réglages'
+            link_copied: 'Lien copié ✓', gold_name: 'Carte dorée', gold_sub: 'Obtenue le {d}', back: 'Retour', settings: 'Réglages'
         },
         es: {
             page: 'Mi mundo marroquí', tagline: 'Aquí empieza tu historia con Marruecos', add_name: 'Añade tu nombre',
@@ -95,7 +95,7 @@
             edit_title: 'Mi perfil', f_name: 'Nombre', f_city: 'Ciudad (opcional)', f_cover: 'Portada', save: 'Guardar', cancel: 'Cancelar',
             cov_riad: 'Riad', cov_brass: 'Latón', cov_carpet: 'Alfombra', cov_ornaments: 'Ornamentos', cov_pottery: 'Cerámica', cov_dark: 'Noche',
             saved: 'Guardado ✨', card_saved: 'Tarjeta guardada en tu teléfono 💛', card_err: 'No se pudo crear la tarjeta, inténtalo de nuevo',
-            link_copied: 'Enlace copiado ✓', back: 'Volver', settings: 'Ajustes'
+            link_copied: 'Enlace copiado ✓', gold_name: 'Tarjeta Dorada', gold_sub: 'Obtenida el {d}', back: 'Volver', settings: 'Ajustes'
         },
         ru: {
             page: 'Мой марокканский мир', tagline: 'Здесь начинается твоя история с Марокко', add_name: 'Добавь имя',
@@ -113,7 +113,7 @@
             edit_title: 'Мой профиль', f_name: 'Имя', f_city: 'Город (необязательно)', f_cover: 'Обложка', save: 'Сохранить', cancel: 'Отмена',
             cov_riad: 'Риад', cov_brass: 'Латунь', cov_carpet: 'Ковёр', cov_ornaments: 'Орнаменты', cov_pottery: 'Керамика', cov_dark: 'Ночь',
             saved: 'Сохранено ✨', card_saved: 'Карточка сохранена на телефоне 💛', card_err: 'Не удалось создать карточку, попробуй ещё раз',
-            link_copied: 'Ссылка скопирована ✓', back: 'Назад', settings: 'Настройки'
+            link_copied: 'Ссылка скопирована ✓', gold_name: 'Золотая карта', gold_sub: 'Получена {d}', back: 'Назад', settings: 'Настройки'
         }
     };
 
@@ -371,20 +371,65 @@
 
     function renderStories() {
         var saves = readSaves(), ids = Object.keys(saves).filter(function (k) { return saves[k]; });
+        var gold = readContest().gold, goldEl = gold ? goldPost(gold) : null;
         var feed = $('feed'); feed.textContent = '';
-        setStoriesCount(ids.length);
-        if (!ids.length) { showEmpty(true); return; }
+        setStoriesCount(ids.length + (gold ? 1 : 0));
+        if (!ids.length && !gold) { showEmpty(true); return; }
         showEmpty(false);
+        if (goldEl) feed.appendChild(goldEl);
+        if (!ids.length) return;
 
         ensureMoments().then(function (RM) {
-            if (!RM) { showEmpty(true); return; }
+            if (!RM) return;
             /* فقط المنشورات اللي حان وقتها (ما كنبينوش منشورات مستقبلية) */
             var list = RM.getPublished().filter(function (p) { return saves['post-' + p.id]; });
             feed.textContent = '';
-            setStoriesCount(list.length);
-            if (!list.length) { showEmpty(true); return; }
+            if (goldEl) feed.appendChild(goldEl);
+            setStoriesCount(list.length + (gold ? 1 : 0));
+            if (!list.length && !gold) { showEmpty(true); return; }
             list.forEach(function (p) { feed.appendChild(storyCard(p, RM)); });
         });
+    }
+
+    /* بطاقة الفوز (البطاقة الذهبية): كتبان كمنشور أول فحكايتي، بالاسم والنقاط ديال لحظة الفوز */
+    function goldBlob(g) {
+        return window.drawShareCard({
+            name: g.n || userName(), points: g.p,
+            title: { titleAr: 'تحدي سفيرة التراث المغربي', titleEn: 'Moroccan Heritage Ambassador Challenge', ribbonAr: 'البطاقة الذهبية' }
+        });
+    }
+    function goldPost(g) {
+        var card = el('article', 'post gold-post');
+        var nm = g.n || userName(), when = '';
+        try { when = new Date(g.t).toLocaleDateString(lang(), { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+
+        var head = el('div', 'post-head');
+        var photo = lsGet('robaty_photo');
+        if (photo && /^https:\/\//.test(photo)) {
+            var av = document.createElement('img'); av.alt = ''; av.referrerPolicy = 'no-referrer'; av.src = photo; av.width = 38; av.height = 38; head.appendChild(av);
+        } else { head.appendChild(el('div', 'mini-ava', initial(nm))); }
+        var who = el('div');
+        who.appendChild(el('div', 'who', '👑 ' + s('gold_name')));
+        who.appendChild(el('div', 'where', when ? s('gold_sub', { d: when }) : ''));
+        head.appendChild(who);
+
+        var imgBox = el('div', 'post-img gold');
+        var blob = null;
+        var ready = (window.drawShareCard ? goldBlob(g) : Promise.reject(new Error('card.js'))).then(function (b) {
+            blob = b;
+            var im = document.createElement('img'); im.alt = s('gold_name'); im.src = URL.createObjectURL(b);
+            imgBox.appendChild(im);
+            return b;
+        }).catch(function (e) { console.warn('gold post', e); imgBox.appendChild(el('div', 'gold-fallback', '👑 ' + s('gold_name') + ' · ' + nf(g.p))); return null; });
+
+        var acts = el('div', 'post-acts');
+        var bShare = el('button', 'act'); bShare.type = 'button'; bShare.innerHTML = ICON_SHARE; bShare.appendChild(el('span', '', s('share_post')));
+        bShare.addEventListener('click', function () {
+            ready.then(function (b) { if (b && window.shareCard) return window.shareCard(b).then(function (r) { if (r && r.downloaded) toast(s('card_saved')); }); toast(s('card_err')); }).catch(function () { toast(s('card_err')); });
+        });
+        acts.appendChild(bShare);
+        card.appendChild(head); card.appendChild(imgBox); card.appendChild(acts);
+        return card;
     }
 
     function storyCard(p, RM) {

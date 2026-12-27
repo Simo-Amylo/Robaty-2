@@ -69,11 +69,15 @@
             history.replaceState(null, '', location.pathname);
         }
     } catch (e) {}
-    /* TEMP (للتجارب فقط): concours.html?gold=1 كيعرض البطاقة الذهبية فورا بالنقط الحالية */
+    /* TEMP (للتجارب فقط): concours.html?gold=1 كيعرض البطاقة الذهبية فورا بالنقط الحالية، و ?gold=0 كيمسح البطاقة المسجلة */
     try {
         if (new URLSearchParams(location.search).get('gold') === '1') {
             history.replaceState(null, '', location.pathname);
+            delete S.gold; save();                    /* تجربة: كنمسحو اللقطة القديمة باش تتسجل بالنقط الحالية */
             setTimeout(function () { showGoldCard(); }, 1200);
+        } else if (new URLSearchParams(location.search).get('gold') === '0') {
+            history.replaceState(null, '', location.pathname);
+            delete S.gold; save();                    /* ?gold=0 كيمسح البطاقة المسجلة */
         }
     } catch (e) {}
     var toastEl = null, toastTm = 0;
@@ -107,7 +111,7 @@
         }
     }
 
-    /* ---------- البطاقة الذهبية: كتبان فشاشة كاملة عند بلوغ GOLD_AT نقطة (بطاقة المشاركة robaty-card/card.js) ---------- */
+    /* ---------- البطاقة الذهبية: كتبان فشاشة كاملة عند بلوغ GOLD_AT نقطة (بطاقة المشاركة robaty-card.js) ---------- */
     var GOLD_AT = 2000;   /* TEMP للتجربة: رجّعيها 100000 قبل الإطلاق */
     var GOLD_STR = {
         ar: { title: 'مبروك! حصلتِ على البطاقة الذهبية 👑', share: 'مشاركة', close: 'إغلاق' },
@@ -123,15 +127,17 @@
     function loadCardLib() {
         if (window.drawShareCard) return Promise.resolve();
         return new Promise(function (res, rej) {
-            var s = document.createElement('script'); s.src = 'robaty-card/card.js'; s.onload = res; s.onerror = rej;
+            var s = document.createElement('script'); s.src = 'robaty-card.js'; s.onload = res; s.onerror = rej;
             document.head.appendChild(s);
         });
     }
     function showGoldCard() {
         if (document.getElementById('cGold')) return;
         loadCardLib().then(function () {
+            /* لقطة وقت الفوز: الاسم والنقاط كيتسجلو مرة وحدة وكتبقى البطاقة بيهم (كتبان فصفحة «عالمي المغربي» وفشاشة التحدي) */
+            if (!S.gold) { S.gold = { p: S.points, n: userName() || '', t: Date.now() }; save(); }
             return window.drawShareCard({
-                name: userName() || '', points: S.points,
+                name: S.gold.n || userName() || '', points: S.gold.p,
                 title: { titleAr: 'تحدي سفيرة التراث المغربي', titleEn: 'Moroccan Heritage Ambassador Challenge', ribbonAr: 'البطاقة الذهبية' }
             });
         }).then(function (blob) {
