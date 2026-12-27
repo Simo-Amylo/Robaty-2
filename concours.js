@@ -73,13 +73,14 @@
     try {
         if (new URLSearchParams(location.search).get('gold') === '1') {
             history.replaceState(null, '', location.pathname);
-            delete S.gold; save();                    /* تجربة: كنمسحو اللقطة القديمة باش تتسجل بالنقط الحالية */
+            delete S.gold; goldBlobP = null; save();  /* تجربة: كنمسحو اللقطة القديمة باش تتسجل بالنقط الحالية */
             setTimeout(function () { showGoldCard(); }, 1200);
         } else if (new URLSearchParams(location.search).get('gold') === '0') {
             history.replaceState(null, '', location.pathname);
-            delete S.gold; save();                    /* ?gold=0 كيمسح البطاقة المسجلة */
+            delete S.gold; goldBlobP = null; save();  /* ?gold=0 كيمسح البطاقة المسجلة */
         }
     } catch (e) {}
+    setTimeout(function () { if (S.gold) paintGoldSlot(); }, 500);
     var toastEl = null, toastTm = 0;
     function hideToast() {
         if (!toastEl) return; var n = toastEl; toastEl = null; clearTimeout(toastTm);
@@ -111,19 +112,18 @@
         }
     }
 
-    /* ---------- البطاقة الذهبية: كتبان فشاشة كاملة عند بلوغ GOLD_AT نقطة (بطاقة المشاركة robaty-card.js) ---------- */
+    /* ---------- البطاقة الذهبية: كتبان فشاشة كاملة عند بلوغ GOLD_AT نقطة، وكتبقى فخانة خاصة فشاشة التحدي (robaty-card.js) ---------- */
     var GOLD_AT = 2000;   /* TEMP للتجربة: رجّعيها 100000 قبل الإطلاق */
     var GOLD_STR = {
-        ar: { title: 'مبروك! حصلتِ على البطاقة الذهبية 👑', share: 'مشاركة', close: 'إغلاق' },
-        en: { title: 'Congratulations! You earned the Golden Card 👑', share: 'Share', close: 'Close' },
-        fr: { title: 'Bravo ! Tu as gagné la Carte dorée 👑', share: 'Partager', close: 'Fermer' },
-        es: { title: '¡Felicidades! Has ganado la Tarjeta Dorada 👑', share: 'Compartir', close: 'Cerrar' },
-        ru: { title: 'Поздравляем! Ты получила Золотую карту 👑', share: 'Поделиться', close: 'Закрыть' }
+        ar: { title: 'مبروك! حصلتِ على البطاقة الذهبية 👑', share: 'مشاركة', close: 'إغلاق', name: 'البطاقة الذهبية', pts: 'نقطة', open: 'اضغطي على البطاقة لعرضها' },
+        en: { title: 'Congratulations! You earned the Golden Card 👑', share: 'Share', close: 'Close', name: 'Golden Card', pts: 'points', open: 'Tap the card to view it' },
+        fr: { title: 'Bravo ! Tu as gagné la Carte dorée 👑', share: 'Partager', close: 'Fermer', name: 'Carte dorée', pts: 'points', open: 'Touche la carte pour la voir' },
+        es: { title: '¡Felicidades! Has ganado la Tarjeta Dorada 👑', share: 'Compartir', close: 'Cerrar', name: 'Tarjeta Dorada', pts: 'puntos', open: 'Toca la tarjeta para verla' },
+        ru: { title: 'Поздравляем! Ты получила Золотую карту 👑', share: 'Поделиться', close: 'Закрыть', name: 'Золотая карта', pts: 'очков', open: 'Нажми на карту, чтобы открыть' }
     };
-    function goldT(k) {
-        var l = 'ar'; try { l = window.RobatyI18n.getCurrentLang(); } catch (e) {}
-        return (GOLD_STR[l] || GOLD_STR.ar)[k];
-    }
+    function goldLang() { var l = 'ar'; try { l = window.RobatyI18n.getCurrentLang(); } catch (e) {} return GOLD_STR[l] ? l : 'ar'; }
+    function goldT(k) { return GOLD_STR[goldLang()][k]; }
+    var goldBlobP = null;
     function loadCardLib() {
         if (window.drawShareCard) return Promise.resolve();
         return new Promise(function (res, rej) {
@@ -131,50 +131,94 @@
             document.head.appendChild(s);
         });
     }
-    function showGoldCard() {
+    function ensureGoldCss() {
+        if (document.getElementById('cGoldCss')) return;
+        var st = document.createElement('style'); st.id = 'cGoldCss';
+        st.textContent =
+            '.c-gold{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .35s ease}' +
+            '.c-gold.on{opacity:1}' +
+            '.c-gold-box{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%;width:100%}' +
+            '.c-gold-t{color:#f8d77b;font-weight:800;font-size:18px;text-align:center;line-height:1.5}' +
+            '.c-gold-img{max-height:66vh;max-width:100%;width:auto;height:auto;border-radius:18px;box-shadow:0 0 40px rgba(229,179,92,.55);transform:scale(.86);transition:transform .65s cubic-bezier(.2,.9,.3,1.2)}' +
+            '.c-gold.on .c-gold-img{transform:scale(1)}' +
+            '.c-gold-row{display:flex;gap:10px;width:100%;max-width:340px}' +
+            '.c-gold-b{flex:1;min-height:46px;border-radius:23px;border:1px solid rgba(229,179,92,.5);background:transparent;color:#f6f0e1;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}' +
+            '.c-gold-b.gold{background:#e5b35c;color:#14100c;border-color:#e5b35c}' +
+            /* الخانة الدائمة فشاشة التحدي */
+            '.c-gold-slot{display:flex;align-items:center;gap:14px;margin:14px 12px 8px;padding:10px;border:1px solid rgba(229,179,92,.45);border-radius:18px;background:rgba(0,0,0,.35);box-shadow:0 0 18px rgba(229,179,92,.12)}' +
+            '.c-gold-thumb{flex:0 0 auto;width:96px;aspect-ratio:9/16;padding:0;border:1px solid #e5b35c;border-radius:10px;overflow:hidden;background:#0b2a22;cursor:pointer;box-shadow:0 0 14px rgba(229,179,92,.4)}' +
+            '.c-gold-thumb img{width:100%;height:100%;display:block;object-fit:cover}' +
+            '.c-gold-info{display:flex;flex-direction:column;gap:4px;min-width:0}' +
+            '.c-gold-info b{color:#f8d77b;font-size:15px}' +
+            '.c-gold-info span{color:#cfc7b2;font-size:12.5px;line-height:1.5}' +
+            '.c-gold-info button{margin-top:6px;align-self:flex-start;min-height:38px;padding:0 18px;border-radius:19px;border:1px solid rgba(229,179,92,.6);background:transparent;color:#f6f0e1;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}';
+        document.head.appendChild(st);
+    }
+    /* لقطة وقت الفوز: الاسم والنقاط كيتسجلو مرة وحدة وكتبقى البطاقة بيهم (فشاشة التحدي وفصفحة «عالمي المغربي») */
+    function getGoldBlob() {
+        if (!S.gold) { S.gold = { p: S.points, n: userName() || '', t: Date.now() }; save(); }
+        var g = S.gold;
+        if (!goldBlobP) {
+            goldBlobP = loadCardLib().then(function () {
+                return window.drawShareCard({
+                    name: g.n || userName() || '', points: g.p,
+                    title: { titleAr: 'تحدي سفيرة التراث المغربي', titleEn: 'Moroccan Heritage Ambassador Challenge', ribbonAr: 'البطاقة الذهبية' }
+                });
+            }).catch(function (e) { goldBlobP = null; throw e; });
+        }
+        return goldBlobP;
+    }
+    function openGoldOverlay(blob) {
         if (document.getElementById('cGold')) return;
-        loadCardLib().then(function () {
-            /* لقطة وقت الفوز: الاسم والنقاط كيتسجلو مرة وحدة وكتبقى البطاقة بيهم (كتبان فصفحة «عالمي المغربي» وفشاشة التحدي) */
-            if (!S.gold) { S.gold = { p: S.points, n: userName() || '', t: Date.now() }; save(); }
-            return window.drawShareCard({
-                name: S.gold.n || userName() || '', points: S.gold.p,
-                title: { titleAr: 'تحدي سفيرة التراث المغربي', titleEn: 'Moroccan Heritage Ambassador Challenge', ribbonAr: 'البطاقة الذهبية' }
-            });
-        }).then(function (blob) {
-            if (!document.getElementById('cGoldCss')) {
-                var st = document.createElement('style'); st.id = 'cGoldCss';
-                st.textContent =
-                    '.c-gold{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .35s ease}' +
-                    '.c-gold.on{opacity:1}' +
-                    '.c-gold-box{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%;width:100%}' +
-                    '.c-gold-t{color:#f8d77b;font-weight:800;font-size:18px;text-align:center;line-height:1.5}' +
-                    '.c-gold-img{max-height:66vh;max-width:100%;width:auto;height:auto;border-radius:18px;box-shadow:0 0 40px rgba(229,179,92,.55);transform:scale(.86);transition:transform .65s cubic-bezier(.2,.9,.3,1.2)}' +
-                    '.c-gold.on .c-gold-img{transform:scale(1)}' +
-                    '.c-gold-row{display:flex;gap:10px;width:100%;max-width:340px}' +
-                    '.c-gold-b{flex:1;min-height:46px;border-radius:23px;border:1px solid rgba(229,179,92,.5);background:transparent;color:#f6f0e1;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}' +
-                    '.c-gold-b.gold{background:#e5b35c;color:#14100c;border-color:#e5b35c}';
-                document.head.appendChild(st);
-            }
-            var url = URL.createObjectURL(blob);
-            var ov = el('div', 'c-gold'); ov.id = 'cGold'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-            var box = el('div', 'c-gold-box');
-            box.appendChild(el('div', 'c-gold-t', goldT('title')));
-            var img = document.createElement('img'); img.className = 'c-gold-img'; img.alt = ''; img.src = url;
-            box.appendChild(img);
-            var row = el('div', 'c-gold-row');
-            var bs = el('button', 'c-gold-b gold', goldT('share')); bs.type = 'button';
-            var bc = el('button', 'c-gold-b', goldT('close')); bc.type = 'button';
-            row.appendChild(bs); row.appendChild(bc); box.appendChild(row); ov.appendChild(box);
-            function close() { document.removeEventListener('keydown', onKey); if (ov.parentNode) ov.parentNode.removeChild(ov); URL.revokeObjectURL(url); }
-            function onKey(ev) { if (ev.key === 'Escape') close(); }
-            bs.addEventListener('click', function () { if (window.shareCard) window.shareCard(blob).catch(function () {}); });
-            bc.addEventListener('click', close);
-            ov.addEventListener('click', function (ev) { if (ev.target === ov) close(); });
-            document.addEventListener('keydown', onKey);
-            document.body.appendChild(ov); void ov.offsetWidth; ov.classList.add('on');
+        ensureGoldCss();
+        var url = URL.createObjectURL(blob);
+        var ov = el('div', 'c-gold'); ov.id = 'cGold'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+        var box = el('div', 'c-gold-box');
+        box.appendChild(el('div', 'c-gold-t', goldT('title')));
+        var img = document.createElement('img'); img.className = 'c-gold-img'; img.alt = ''; img.src = url;
+        box.appendChild(img);
+        var row = el('div', 'c-gold-row');
+        var bs = el('button', 'c-gold-b gold', goldT('share')); bs.type = 'button';
+        var bc = el('button', 'c-gold-b', goldT('close')); bc.type = 'button';
+        row.appendChild(bs); row.appendChild(bc); box.appendChild(row); ov.appendChild(box);
+        function close() { document.removeEventListener('keydown', onKey); if (ov.parentNode) ov.parentNode.removeChild(ov); URL.revokeObjectURL(url); }
+        function onKey(ev) { if (ev.key === 'Escape') close(); }
+        bs.addEventListener('click', function () { if (window.shareCard) window.shareCard(blob).catch(function () {}); });
+        bc.addEventListener('click', close);
+        ov.addEventListener('click', function (ev) { if (ev.target === ov) close(); });
+        document.addEventListener('keydown', onKey);
+        document.body.appendChild(ov); void ov.offsetWidth; ov.classList.add('on');
+    }
+    function showGoldCard() {
+        getGoldBlob().then(function (blob) {
+            openGoldOverlay(blob);
+            paintGoldSlot();
             try { confetti(); } catch (e) {}
             vibrate([40, 50, 40, 50, 120]);
         }).catch(function (e) { console.warn('gold card', e); });
+    }
+    /* الخانة الدائمة: صورة صغيرة للبطاقة فآخر شاشة التحدي (كتبان غير إلى كانت البطاقة مربوحة) */
+    function paintGoldSlot() {
+        var g = S.gold, slot = document.getElementById('cGoldSlot');
+        if (!g) { if (slot && slot.parentNode) slot.parentNode.removeChild(slot); return; }
+        var main = document.querySelector('.s-scroll'); if (!main) return;
+        ensureGoldCss();
+        if (!slot) { slot = el('section', 'c-gold-slot'); slot.id = 'cGoldSlot'; main.appendChild(slot); }
+        slot.textContent = '';
+        var thumb = el('button', 'c-gold-thumb'); thumb.type = 'button'; thumb.setAttribute('aria-label', goldT('name'));
+        var info = el('div', 'c-gold-info');
+        var when = ''; try { when = new Date(g.t).toLocaleDateString(goldLang(), { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+        info.appendChild(el('b', '', '👑 ' + goldT('name')));
+        info.appendChild(el('span', '', g.p.toLocaleString('en-US') + ' ' + goldT('pts') + (when ? ' · ' + when : '')));
+        info.appendChild(el('span', '', goldT('open')));
+        var bs = el('button', '', goldT('share')); bs.type = 'button'; info.appendChild(bs);
+        slot.appendChild(thumb); slot.appendChild(info);
+        var blobP = getGoldBlob();
+        blobP.then(function (blob) {
+            var im = document.createElement('img'); im.alt = ''; im.src = URL.createObjectURL(blob); thumb.appendChild(im);
+        }).catch(function () {});
+        thumb.addEventListener('click', function () { blobP.then(openGoldOverlay).catch(function () {}); });
+        bs.addEventListener('click', function () { blobP.then(function (b) { return window.shareCard(b); }).catch(function () {}); });
     }
     /* بعد 10 إجابات صحيحة متتالية تتضاعف نقاط الربح (×2) إلى أن تخطئ أو ينتهي الوقت */
     function mult() { return S.streak >= 10 ? 2 : 1; }
