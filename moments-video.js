@@ -1,4 +1,4 @@
-/* Robaty — فيديو Reel داخل Moments (تجربة) */
+/* Robaty — فيديوهات Reel داخل Moments */
 (function () {
     // نص الفيديو: ستة أسطر بصوت Robaty
     var TANGIER = {
@@ -9,9 +9,36 @@
         ru: 'Танжер — красавец-город, где Средиземное море обнимает Атлантику 🌊\nЕго белые дома и улочки Касбы заставляют забыть о времени.\nОт мыса Спартель до пещер Геракла у каждого уголка своя история ✨\nИнтересный факт: в 1821 году султан Мулай Слиман подарил США здание Американской миссии в Танжере.\nЭто была первая государственная собственность США за границей, сейчас там музей 🏛️\nРасскажите, девушки: что вам больше всего нравится в Танжере? 💙'
     };
 
+    var MARRAKECH = {
+        ar: 'حديقة ماجوريل، جنة زرقا فقلب مراكش الحمرا 💙🌵\nبداها الرسام الفرنسي جاك ماجوريل فالعشرينيات، ومنو جا سميت «أزرق ماجوريل».\nوفسنة 1980 شراوها إيف سان لوران وبيير بيرجي وحماوها من الضياع.\nومراكش أسسها المرابطون حوالي 1070. شنو عجبكم فيها البنات؟ 🌴',
+        en: 'Majorelle Garden, a blue paradise in the heart of red Marrakech 💙🌵\nFrench painter Jacques Majorelle began it in the 1920s and gave his name to “Majorelle blue”.\nIn 1980 Yves Saint Laurent and Pierre Bergé bought it and saved it.\nMarrakech was founded by the Almoravids around 1070. What do you love here, girls? 🌴',
+        fr: 'Le jardin Majorelle, un paradis bleu au cœur de Marrakech la rouge 💙🌵\nLe peintre français Jacques Majorelle l’a créé dès les années 1920 et a donné son nom au « bleu Majorelle ».\nEn 1980, Yves Saint Laurent et Pierre Bergé l’ont racheté et sauvé.\nMarrakech fut fondée par les Almoravides vers 1070. Qu’aimez-vous ici, les filles ? 🌴',
+        es: 'El Jardín Majorelle, un paraíso azul en el corazón de la Marrakech roja 💙🌵\nEl pintor francés Jacques Majorelle lo comenzó en los años 1920 y dio nombre al «azul Majorelle».\nEn 1980 Yves Saint Laurent y Pierre Bergé lo compraron y lo salvaron.\nLos almorávides fundaron Marrakech hacia 1070. ¿Qué les gusta de aquí, chicas? 🌴',
+        ru: 'Сад Мажорель — синий рай в сердце красного Марракеша 💙🌵\nФранцузский художник Жак Мажорель заложил его в 1920-х и дал имя цвету «синий Мажорель».\nВ 1980 году Ив Сен-Лоран и Пьер Берже купили и спасли сад.\nМарракеш основали Альморавиды около 1070 года. Что вам здесь нравится, девушки? 🌴'
+    };
+
+    var SAFI = {
+        ar: 'آسفي، مدينة البحر والطين 🌊🏺\nمن أقدم مراسي المغرب على المحيط الأطلسي.\nالبرتغاليين حكموها فبداية القرن 16 وخلاو فيها «قصر البحر».\nوفتل الفخار المعلمين كيورثو الصنعة جيل على جيل. شكون عندها شي طاجين من آسفي؟ 💙',
+        en: 'Safi, city of the sea and clay 🌊🏺\nIt is one of Morocco’s old ports on the Atlantic.\nThe Portuguese held it in the early 16th century and left the “Sea Castle”.\nOn the Potters’ Hill the craft passes down the generations. Who has a tagine from Safi? 💙',
+        fr: 'Safi, la ville de la mer et de l’argile 🌊🏺\nC’est l’un des anciens ports du Maroc sur l’Atlantique.\nLes Portugais l’ont occupée au début du XVIe siècle et ont laissé le « Château de la Mer ».\nSur la colline des potiers, le métier se transmet de génération en génération. Qui a un tajine de Safi ? 💙',
+        es: 'Safí, la ciudad del mar y del barro 🌊🏺\nEs uno de los antiguos puertos de Marruecos en el Atlántico.\nLos portugueses la ocuparon a comienzos del siglo XVI y dejaron el «Castillo del Mar».\nEn la colina de los alfareros el oficio pasa de generación en generación. ¿Quién tiene un tajín de Safí? 💙',
+        ru: 'Сафи — город моря и глины 🌊🏺\nОдин из старинных портов Марокко на Атлантике.\nПортугальцы владели им в начале XVI века и оставили «Морской замок».\nНа холме гончаров ремесло передаётся из поколения в поколение. У кого есть тажин из Сафи? 💙'
+    };
+
+    var ESSAOUIRA = {
+        ar: 'الصويرة، مدينة الريح والنوارس 🌬️💙\nكانت معروفة بسمية «موكادور»، ومن جزرها كان كيخرج الصباغ الأرجواني فالقديم.\nالسلطان سيدي محمد بن عبد الله بنى المدينة الحالية فستينيات القرن 18.\nوالمدينة العتيقة مصنفة تراث عالمي فاليونسكو من 2001. شكون زارتها؟ ⚓',
+        en: 'Essaouira, city of wind and seagulls 🌬️💙\nOnce known as Mogador, its islands supplied purple dye in ancient times.\nSultan Sidi Mohammed ben Abdallah built the present city in the 1760s.\nIts medina has been a UNESCO World Heritage site since 2001. Who has visited? ⚓',
+        fr: 'Essaouira, la ville du vent et des mouettes 🌬️💙\nJadis appelée Mogador, ses îles fournissaient la pourpre dans l’Antiquité.\nLe sultan Sidi Mohammed ben Abdallah a bâti la ville actuelle dans les années 1760.\nSa médina est inscrite au patrimoine mondial de l’UNESCO depuis 2001. Qui l’a visitée ? ⚓',
+        es: 'Esauira, la ciudad del viento y las gaviotas 🌬️💙\nAntes llamada Mogador, sus islas daban tinte púrpura en la Antigüedad.\nEl sultán Sidi Mohammed ben Abdalá construyó la ciudad actual en la década de 1760.\nSu medina es Patrimonio Mundial de la UNESCO desde 2001. ¿Quién la ha visitado? ⚓',
+        ru: 'Эс-Сувейра — город ветра и чаек 🌬️💙\nКогда-то её называли Могадор, а на её островах в древности добывали пурпур.\nСултан Сиди Мухаммед бен Абдалла построил нынешний город в 1760-х годах.\nМедина внесена в список Всемирного наследия ЮНЕСКО в 2001 году. Кто здесь бывал? ⚓'
+    };
+
     // لإضافة فيديو جديد: سطر هنا. after = المنشور اللي كيجي الفيديو موراه فالتمرير
     var VIDEOS = [
-        { id: 'post-day02-reel', after: 'post-day02-pm', src: 'reel-tanger.mp4', poster: 'day02-tangier-morning.jpg', caption: TANGIER }
+        { id: 'post-day02-reel', after: 'post-day02-pm', src: 'reel-tanger.mp4', caption: TANGIER },
+        { id: 'post-day07-reel', after: 'post-day07-pm', src: 'reel-marrakech.mp4', caption: MARRAKECH },
+        { id: 'post-day09-reel', after: 'post-day09-pm', src: 'reel-essaouira.mp4', caption: ESSAOUIRA },
+        { id: 'post-day13-reel', after: 'post-day13-pm', src: 'reel-safi.mp4', caption: SAFI }
     ];
 
     var feed = document.getElementById('momentsFeed');
@@ -98,9 +125,21 @@
 
         var video = card.querySelector('video');
         video.muted = true;   // الصوت ديال الفيديو مطفي: موسيقى Moments هي اللي كتخدم
-        video.poster = v.poster;
         video.src = v.src;
         anchor.parentNode.insertBefore(card, anchor.nextSibling);
+
+        // نحملو الفيديو مسبقاً ملي المستخدمة تقرب ليه، باش يبدا بلا انتظار
+        if (window.IntersectionObserver) {
+            var preloader = new IntersectionObserver(function (entries) {
+                if (!entries[0].isIntersecting) return;
+                preloader.disconnect();
+                video.preload = 'auto';
+                video.load();
+            }, { root: feed, rootMargin: '200% 0px' });
+            preloader.observe(card);
+        } else {
+            video.preload = 'auto';
+        }
 
         function play() {
             var p = video.play();
