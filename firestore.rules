@@ -53,6 +53,17 @@ service cloud.firestore {
         && request.resource.data.authorUid == get(/databases/$(database)/documents/comments/$(request.resource.data.commentId)).data.uid;
     }
 
+    // اشتراكات الإشعارات: التطبيق يكتب فقط، القراءة غير من السيرفر
+    match /pushTokens/{token} {
+      allow create, update:
+        if request.resource.data.keys().hasOnly(['token','lang','updatedAt'])
+        && request.resource.data.token == token
+        && token.size() < 500
+        && request.resource.data.lang in ['ar','en','fr','es','ru']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if true;
+    }
+
     // عدادات المنشورات (القواعد الأصلية بلا تغيير)
     match /postStats/{postId} {
       function delta(f) {

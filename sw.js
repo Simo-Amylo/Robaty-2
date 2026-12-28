@@ -206,3 +206,22 @@ self.addEventListener('fetch', function (event) {
   // باقي ملفات الموقع (js/css/صور/بيانات): كنتأكدو من السيرفر فكل مرة، بلا تخزين
   event.respondWith(fetch(event.request, { cache: 'no-cache' }));
 });
+
+// ---------------- الإشعارات (FCM) ----------------
+self.addEventListener('push', function (event) {
+  var j = {};
+  try { j = event.data.json(); } catch (e) {}
+  var d = Object.assign({}, j.data, j.notification);
+  event.waitUntil(self.registration.showNotification(d.title || 'Robaty', {
+    body: d.body || '',
+    icon: './icon-192.png',
+    data: { url: (j.data && j.data.url) || './moments.html' }
+  }));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var url = new URL((event.notification.data && event.notification.data.url) || './moments.html', self.location.href);
+  if (url.origin !== self.location.origin) url = new URL('./moments.html', self.location.href);
+  event.waitUntil(self.clients.openWindow(url.href));
+});
