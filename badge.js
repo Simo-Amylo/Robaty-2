@@ -1,0 +1,43 @@
+// رقم الإشعارات اللي مازال ما تحلات على زر «شوفي تصاوري»
+(function () {
+    if (!('serviceWorker' in navigator) || !('Notification' in window)) return;
+    var onMoments = /moments\.html$/.test(location.pathname);
+    var btn = document.querySelector('a.gold-pill-btn[href="moments.html"]');
+    var dot = null;
+
+    function show(n) {
+        if (!btn) return;
+        if (!n) { if (dot) { dot.remove(); dot = null; } return; }
+        if (!dot) {
+            dot = document.createElement('span');
+            dot.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;margin-inline-end:8px;border-radius:11px;background:#e5252a;color:#fff;font:700 13px Cairo,Roboto,sans-serif';
+            btn.insertBefore(dot, btn.firstChild);
+        }
+        dot.textContent = n > 9 ? '9+' : n;
+    }
+
+    function list() {
+        return navigator.serviceWorker.ready.then(function (reg) {
+            return reg.getNotifications ? reg.getNotifications() : [];
+        });
+    }
+
+    // مسح الإشعارات = كيمشي الرقم حتى من أيقونة التطبيق
+    function clear() {
+        show(0);
+        if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+        list().then(function (all) { all.forEach(function (n) { n.close(); }); }).catch(function () {});
+    }
+
+    function refresh() {
+        if (document.visibilityState !== 'visible') return;
+        if (onMoments) { clear(); return; }
+        list().then(function (all) { show(all.length); }).catch(function () {});
+    }
+
+    if (btn) btn.addEventListener('click', clear);
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('pageshow', refresh);
+    setInterval(refresh, 20000);
+    refresh();
+})();
