@@ -117,9 +117,9 @@
             <!-- 4) التنبيهات + 5) الاهتزاز -->
             <section class="s-card">
                 <div class="s-row">
-                    <span><span data-i18n="st_notif">🔔 التنبيهات والرسائل</span> <span class="s-soon" data-i18n="st_soon">قريباً</span></span>
+                    <span><span data-i18n="st_notif">🔔 التنبيهات والرسائل</span></span>
                     <button type="button" class="s-toggle" role="switch" aria-checked="false"
-                            aria-label="Notifications" disabled></button>
+                            aria-label="Notifications" id="notifToggle"></button>
                 </div>
                 <div class="s-row" id="vibrationRow">
                     <span data-i18n="st_vibration">📳 الاهتزاز</span>
@@ -257,12 +257,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="moderation.js"></script>
 <script src="settings.js?v=20261221"></script>
 <script src="robaty-auth.js?v=20261221"></script>
 <script src="settings-account.js?v=20261221"></script>
 <script src="settings-extra.js?v=20261221"></script>
+<script src="settings-notif.js?v=1"></script>
 
 </body>
 </html>
