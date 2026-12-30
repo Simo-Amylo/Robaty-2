@@ -10,8 +10,9 @@
         if (!n) { if (dot) { dot.remove(); dot = null; } return; }
         if (!dot) {
             dot = document.createElement('span');
-            dot.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:16px;height:16px;padding:0 4px;margin-inline-end:8px;border-radius:8px;background:#f56a0f;color:#fff;font:400 11px/16px Roboto,sans-serif;vertical-align:middle';
-            btn.insertBefore(dot, btn.firstChild);
+            dot.style.cssText = 'position:absolute;top:1px;right:5px;pointer-events:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#f56a0f;color:#fff;font:400 11px/16px Roboto,sans-serif;';
+            btn.style.position = 'relative';
+            btn.appendChild(dot);
         }
         dot.textContent = n > 9 ? '9+' : n;
     }
