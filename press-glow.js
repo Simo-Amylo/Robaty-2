@@ -8,10 +8,10 @@
     var waiting = false;
     var replaying = false;
 
-    /* توهج ثابت، بنفس قيم زر "جاهزة للتحدي" */
+    /* توهج ثابت وخفيف */
     var style = document.createElement('style');
     style.textContent = SELECTOR.split(', ').map(function (s) { return 'html body ' + s; }).join(', ') +
-        '{box-shadow:0 0 11px rgba(229,179,92,0.5),0 0 24px rgba(229,179,92,0.2);-webkit-tap-highlight-color:transparent;}';
+        '{box-shadow:0 0 6px rgba(229,179,92,0.25),0 0 12px rgba(229,179,92,0.1);-webkit-tap-highlight-color:transparent;}';
     document.head.appendChild(style);
 
     function beat(btn) {
@@ -19,8 +19,7 @@
         var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         btn.animate([
             { transform: 'scale(1)' },
-            { transform: still ? 'scale(1)' : 'scale(1.1)', boxShadow: '0 0 22px rgba(255,196,100,1), 0 0 44px rgba(229,179,92,0.7)', offset: 0.35 },
-            { transform: still ? 'scale(1)' : 'scale(0.96)', offset: 0.7 },
+            { transform: still ? 'scale(1)' : 'scale(0.95)', boxShadow: '0 0 11px rgba(255,196,100,0.5), 0 0 22px rgba(229,179,92,0.35)', offset: 0.4 },
             { transform: 'scale(1)' }
         ], { duration: DURATION, easing: 'ease-out' });
     }
